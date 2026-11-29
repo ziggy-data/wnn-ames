@@ -1,0 +1,20 @@
+<!-- wnn-ames/CHANGELOG.md -->
+# Histórico de mudanças
+
+## 0.2.0 — 29/11/2026
+
+- Execução paralela sem o `max_tasks_per_child` do `ProcessPoolExecutor`, que trava no Python 3.14:
+  cada lote de tarefas roda num executor próprio, e um vigia aborta se houver tarefa pendente sem
+  processo vivo (`wnn_ames/pool.py`). Testes do pool e um teste ponta a ponta (paralelo = serial).
+- Execução de referência versionada (`results/experimento`) e `.gitattributes` com LF.
+- Versões fixadas em `requirements-lock.txt` (instalação com `-c`).
+- Pacote instalável (`pyproject.toml`, `pip install -e .`), ruff (E, F, W, B) e `zip(strict=True)`.
+- CI no GitHub Actions: Windows com Python 3.14 e Linux com Python 3.13.
+- Instalação no Windows com Python 3.14, `.venv` e Build Tools 2026 (README).
+- Experimento completo reproduzido no Windows: 8 de 9 modelos iguais à referência; o XGBoost muda
+  pouco por causa do sorteio de `subsample`/`colsample_bytree` (README).
+
+## 0.1.0 — 24/11/2026
+
+- Entrega do trabalho individual: código, configurações, testes, execução de referência
+  (10 × 5-fold), notebook do relatório e README.

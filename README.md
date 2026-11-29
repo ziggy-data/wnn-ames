@@ -41,7 +41,8 @@ wnn-ames/
 │   └── analysis.py        # tabelas, testes e figuras (usado também pelo notebook)
 ├── pyproject.toml         # pacote (pip install -e .), pytest e ruff
 ├── requirements.txt       # dependências
-└── requirements-lock.txt  # versões exatas que reproduziram os resultados (usar com -c)
+├── requirements-lock.txt  # versões exatas que reproduziram os resultados (usar com -c)
+└── CHANGELOG.md           # histórico de mudanças
 ```
 
 ## Instalação no Windows (PowerShell)
@@ -93,7 +94,8 @@ antes dos comandos abaixo.
 ## Resultados já incluídos
 
 `results/experimento/` traz a execução de referência completa (450 resultados = 9 modelos × 50 folds),
-e o notebook `notebooks/relatorio.ipynb` já vem executado sobre ela (há também a versão HTML).
+e o notebook `notebooks/relatorio.ipynb` já vem executado sobre ela (versão HTML:
+`jupyter nbconvert --to html notebooks/relatorio.ipynb`).
 Para analisar ou abrir o notebook não é preciso o CSV nem a wisardpkg.
 
 Para rodar de novo na sua máquina, use outra pasta e aponte o notebook para ela:
@@ -165,6 +167,14 @@ ponto onde parou. Cada linha guarda o hash da configuração **daquele modelo**:
 ReW não invalida os baselines. Se a configuração de um modelo mudar, o programa para e lista os
 arquivos que você deve apagar à mão para recalcular só esse modelo (a ClusReW herda da ReW, então
 entra junto). O log completo vai para `results/<nome>/execucao.log`.
+
+## Desenvolvimento
+
+- Mudanças em uma branch própria, com commits pequenos; antes de juntar ao `main`, rode
+  `python -m ruff check .` e `python -m pytest -q` (o CI repete os dois no Windows e no Linux).
+- Para atualizar dependências, gere o `requirements-lock.txt` de novo (o cabeçalho do arquivo diz
+  como), rode a config rápida e compare com `results/experimento` antes de fazer o commit.
+- A versão do pacote fica em `wnn_ames/__init__.py`; registre as mudanças no `CHANGELOG.md`.
 
 ## Protocolo
 
