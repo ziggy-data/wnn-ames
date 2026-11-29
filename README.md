@@ -1,0 +1,201 @@
+<!-- wnn-ames/README.md -->
+# Redes neurais sem peso para regressão tabular — Ames Housing
+
+Trabalho individual da disciplina de Redes Neurais Sem Peso (PESC/COPPE/UFRJ),
+Profa. Priscila Machado Vieira Lima. Autor: Reinaldo A. Simoes (rsimoes@cos.ufrj.br).
+
+Compara a **Regression WiSARD (ReW)** e a **ClusRegression WiSARD (ClusReW)**
+da `wisardpkg` (branch develop) com modelos com pesos na previsão de
+`log(SalePrice)` do Ames Housing, e mede o efeito da binarização.
+
+Perguntas da proposta:
+
+1. ReW e ClusReW competem com modelos com pesos em dados tabulares?
+2. Qual é o custo de treino e de inferência de cada modelo?
+3. Qual é o impacto da binarização (termômetro linear × termômetro por quantis × one-hot)?
+
+## Estrutura
+
+```
+wnn-ames/
+├── configs/
+│   ├── experimento.toml   # experimento completo (10 x 5-fold, grades completas)
+│   └── rapido.toml        # teste do ambiente em ~1 min (números NÃO vão para o relatório)
+├── data/LEIA-ME.md        # onde colocar o CSV do Kaggle
+├── notebooks/relatorio.ipynb
+├── tests/                 # pytest: dados, configuração, binarização, wrappers da wisardpkg, estatística
+└── wnn_ames/
+    ├── data.py            # carga e limpeza (aceita o CSV do De Cock e o train.csv do Kaggle)
+    ├── preprocess.py      # imputação + indicadores + one-hot, ajustados só no treino do fold
+    ├── binarize.py        # termômetro linear, termômetro por quantis, one-hot por quantis
+    ├── wnn.py             # wrappers fail-fast da ReW e da ClusReW (mapeamento com semente)
+    ├── models.py          # modelos comparados e grades de hiperparâmetros
+    ├── protocol.py        # CV repetida + busca interna + métricas
+    ├── stats.py           # t corrigido de Nadeau-Bengio, Holm, Friedman/Nemenyi
+    ├── run.py             # execução paralela, fail-fast, retomada por modelo
+    ├── worker.py          # código dos processos de trabalho
+    └── analysis.py        # tabelas, testes e figuras (usado também pelo notebook)
+```
+
+## Instalação no Windows (PowerShell)
+
+Use um venv **fora do OneDrive**, com Python 3.12:
+
+```powershell
+py -3.12 -m venv C:\venvs\wnn-ames
+C:\venvs\wnn-ames\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+cd <pasta do projeto>\wnn-ames
+pip install -r requirements.txt
+```
+
+Se o `Activate.ps1` for bloqueado: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+A `wisardpkg` é compilada a partir do fonte (precisa do Visual Studio Build Tools com
+o compilador C++). O commit fixado é o mesmo da branch develop usada na disciplina
+(`c51b395`, versão 2.0.0a7):
+
+```powershell
+pip install --no-build-isolation "wisardpkg @ https://github.com/IAZero/wisardpkg/archive/c51b395c0e85ae007bb7f8699515a3136356ef65.zip"
+python -c "import wisardpkg; print(wisardpkg.__version__)"
+```
+
+O `--no-build-isolation` exige `pybind11` e `setuptools` já instalados (estão no
+`requirements.txt`).
+
+**Alternativa: Colab.** Envie a pasta do projeto (ou clone do seu GitHub) e rode
+`!pip install pybind11 && pip install --no-build-isolation git+https://github.com/IAZero/wisardpkg.git@c51b395c0e85ae007bb7f8699515a3136356ef65`
+antes dos comandos abaixo.
+
+## Resultados já incluídos
+
+`results/experimento/` traz a execução de referência completa (450 resultados = 9 modelos × 50 folds),
+e o notebook `notebooks/relatorio.ipynb` já vem executado sobre ela (há também a versão HTML).
+Para analisar ou abrir o notebook não é preciso o CSV nem a wisardpkg.
+
+Para rodar de novo na sua máquina, use outra pasta e aponte o notebook para ela:
+
+```powershell
+python -m wnn_ames.run --config configs/experimento.toml --workers 6 --saida results/experimento_local
+```
+
+e, no notebook, troque `PASTA = RAIZ / "results" / "experimento_local"`. O `execucao.log` da
+execução de referência registra também a primeira rodada, interrompida para ampliar a grade das ReWs
+(os baselines foram reaproveitados; as ReWs foram recalculadas com a grade final).
+
+## Dados
+
+Baixe o CSV de <https://www.kaggle.com/datasets/shashanknecrothapa/ames-housing-dataset>
+e salve como `data/AmesHousing.csv` (detalhes em `data/LEIA-ME.md`).
+
+## Execução
+
+```powershell
+python -m pytest -q                                              # 30 testes, ~2 s
+python -m wnn_ames.run --config configs/rapido.toml              # teste do ambiente, ~1 min
+python -m wnn_ames.run --config configs/experimento.toml --workers 6
+python -m wnn_ames.analysis results/experimento                  # resumo, testes e figuras
+jupyter notebook notebooks/relatorio.ipynb                       # relatório
+```
+
+`--workers` = processos em paralelo (cada um usa 1 thread). Deixe 1–2 núcleos livres.
+A fase da ClusReW usa `workers_crew` processos (padrão 2 no TOML; `--workers-crew` na linha de
+comando), porque cada tarefa dela pode passar de 1 GB de RAM por causa de um vazamento da biblioteca.
+Uma ReW com 512 bits por variável ocupa ~250 MB enquanto treina.
+Tempo de referência: a execução incluída no projeto levou ~1h50 num ambiente Linux de 2 núcleos com
+2 processos (~3h05 de CPU no total, ~80% dela nas ReWs/ClusReW de 512 bits). Com 6 processos (e 2 na
+fase da ClusReW), espere algo entre 45 min e 1 h.
+
+A execução é **fail-fast**: qualquer erro em qualquer tarefa aparece no console na hora,
+com o traceback do processo de trabalho, as tarefas restantes são canceladas e o
+programa sai com código 1. Tudo o que já terminou fica salvo, um arquivo por modelo, em
+`results/<nome>/resultados/<modelo>.jsonl` (métricas, hiperparâmetros, busca interna) e
+`results/<nome>/predicoes/<modelo>.jsonl` (predições de teste); repetir o mesmo comando retoma do
+ponto onde parou. Cada linha guarda o hash da configuração **daquele modelo**: mudar a grade da
+ReW não invalida os baselines. Se a configuração de um modelo mudar, o programa para e lista os
+arquivos que você deve apagar à mão para recalcular só esse modelo (a ClusReW herda da ReW, então
+entra junto). O log completo vai para `results/<nome>/execucao.log`.
+
+## Protocolo
+
+- **Dados:** 2930 vendas; 5 casas com área habitável > 4000 ft² removidas (recomendação
+  do De Cock); alvo `log(SalePrice)`; 17 variáveis ordinais (qualidade, acabamento...)
+  convertidas para escala numérica; um erro de digitação conhecido corrigido
+  (`Garage Yr Blt` 2207 → 2007).
+- **Mesma entrada para todos os modelos:** numéricas imputadas pela mediana +
+  indicadores de ausência + one-hot das categóricas, tudo ajustado só no treino de cada
+  fold. Nas WNNs, as numéricas passam pela binarização; indicadores e one-hot entram
+  como bits.
+- **Avaliação:** 5-fold repetido 10 vezes (50 folds externos), as mesmas partições para
+  todos os modelos. Em cada fold externo, uma busca 3-fold **só no treino** escolhe os
+  hiperparâmetros; o modelo é retreinado no treino externo e avaliado uma vez no teste.
+- **Métricas:** RMSE, MAE e R² em log; MAE em US$; tempo de treino (pipeline completo,
+  com pré-processamento e binarização), tempo de predição por amostra, tamanho do modelo
+  serializado, taxa de amostras sem voto (WNNs).
+- **Estatística:** teste t corrigido para CV repetida (Nadeau & Bengio, 2003; Bouckaert &
+  Frank, 2004) em todos os pares, com correção de Holm. Friedman + Nemenyi entram só
+  como ranking descritivo: foram pensados para vários datasets, e folds de um mesmo
+  dataset não são independentes.
+
+## Modelos e grades
+
+| modelo | hiperparâmetros buscados |
+|---|---|
+| Média (trivial) | — |
+| Ridge | α em 16 valores de 0,01 a 1000 (RidgeCV, leave-one-out) |
+| Random Forest | max_features ∈ {0,2; 0,33; 0,5}, 300 árvores |
+| XGBoost | profundidade ∈ {3, 5} × árvores ∈ {800, 1500}, lr 0,03 |
+| MLP | camadas ∈ {(128), (256, 128)} × α ∈ {0,1; 1; 10}, early stopping |
+| ReW termômetro linear | bits ∈ {64, 128, 256, 512} × tupla ∈ {32, 40, 48, 56, 64} × média ∈ {simples, potência 2, harmônica, exponencial} |
+| ReW termômetro quantis | bits ∈ {64, 128, 256, 512} × tupla ∈ {24, 32, 40, 48} × média |
+| ReW one-hot quantis | limiares ∈ {2, 3, 4, 6, 8} (a variável ocupa limiares + 1 bits) × tupla ∈ {16, 24, 32, 40, 48} × média |
+| ClusReW termômetro quantis | herda codificação, bits, tupla e média da ReW (quantis) escolhida **no mesmo fold**; busca limite ∈ {2, 5} × threshold ∈ {100, 10000}, min_score = 0 |
+
+As faixas vieram de um piloto em 2 folds. Nos termômetros o erro continua caindo até 512 bits
+por variável (o máximo testado: ~18 mil bits de entrada e ~570 RAMs com tupla 32), então o ótimo
+pode estar além da grade; o limite foi custo de memória e tempo. A tupla ótima fica entre 32 e 64:
+acima disso muitas amostras ficam sem voto. A função de média da ReW é trocada com `setMeanFunc`
+sem retreinar, então as 4 médias custam um treino só. Na ClusReW o limite de ReWs sempre satura,
+minScore ≥ 0,1 não muda nada (os scores típicos ficam abaixo de 0,1) e 0,05 ficou igual a 0 no
+piloto.
+
+## Comportamentos da wisardpkg (develop, c51b395) que afetam este trabalho
+
+Verificados no código C++ e com testes (ver `tests/test_wnn.py`):
+
+1. **Mapeamento semeado por `time(NULL)`**: dois modelos criados no mesmo segundo saem
+   iguais. Aqui o mapeamento é gerado com numpy (semente derivada de repetição, fold e
+   etapa) e passado em `mapping=`; os resultados são reprodutíveis, e a execução paralela
+   dá exatamente os mesmos números da serial.
+2. **ClusReW** passa o mesmo `mapping` para todas as ReWs internas.
+3. **Sem voto**: se nenhuma RAM conhece o endereço, todas as médias devolvem `0.0`.
+   Como o alvo é log(preço) ≈ 10–13,5, `0.0` identifica o caso sem ambiguidade; a
+   amostra recebe a média do treino e é contada (`sem_voto_pct` no resumo). Com
+   `sem_voto = "erro"` no TOML, o programa para.
+4. **`Median()`**: devolve NaN quando alguma RAM não votou e tem erro de índice (a
+   mediana de [25, 20, 10] sai 25). Fora da grade.
+5. **`GeometricMean()`**: multiplica as médias das RAMs e estoura para `inf` com ~285+
+   RAMs quando y ≈ 12. Fora da grade.
+6. **`ExponentialMean()`**: começa a soma em 1 em vez de 0 (viés desprezível aqui).
+7. **Tupla > 64**: o endereço é `unsigned long long` e estoura em silêncio. O wrapper recusa.
+8. **`getVotes` não é exposto em Python** para a ReW; por isso o "sem voto" é detectado
+   pelo `0.0`.
+9. **`ClusRegressionWisard` não libera as ReWs internas**: de poucos MB a ~250 MB vazados por
+   modelo treinado (cresce com os bits e com o limite). As tarefas da ClusReW rodam cada uma num
+   processo novo, e o vazamento some com o processo.
+11. **Conversão para `DataSet`**: lista de listas de `int` é lenta (2,1 s para 2340 × 18 mil
+    bits). O wrapper monta cada linha no formato serializado do `BinInput` (bits empacotados em
+    base64) e a conversão cai para 0,05 s, com entrada idêntica (testado em `test_wnn.py`).
+10. **`ignoreZero=True`** ativa `minZero = 1`, que descarta endereços só com **uns**, o
+    contrário do nome. Não é usado aqui.
+
+## Decisões e limitações
+
+- Os tempos são medidos com vários processos rodando em paralelo (1 thread cada); servem
+  para comparar modelos entre si, não como tempo absoluto de uma máquina ociosa.
+- Tamanho da ReW = JSON da própria biblioteca (RAMs em base64, ~33% maior que binário)
+  + pré-processador; baselines = pickle do pipeline.
+- A busca da ClusReW é condicional (herda a configuração da ReW): mais barata e sem usar
+  o teste, mas não explora combinações que a ReW sozinha não escolheria.
+- As grades foram desenhadas com um piloto nos mesmos dados (prática comum, com um leve
+  otimismo possível para todos os modelos).

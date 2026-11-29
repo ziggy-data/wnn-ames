@@ -1,0 +1,305 @@
+# wnn-ames/wnn_ames/models.py
+"""Especificacao dos modelos comparados e das grades de hiperparametros.
+
+Cada modelo vira um `ModelSpec` com:
+- candidates(context): lista de Candidate. `fit_params` exigem treino novo;
+  `predict_params` sao variantes avaliadas a partir do MESMO treino (ex.: a
+  funcao de media da ReW, trocada com setMeanFunc sem retreinar);
+- fit / predict: pipeline completo (pre-processamento ajustado so no treino);
+- describe: tamanho serializado e informacoes extras.
+
+Todos os modelos recebem exatamente a mesma tabela de preditores.
+"""
+from __future__ import annotations
+
+import itertools
+import pickle
+from dataclasses import dataclass, field
+from typing import Any
+
+import numpy as np
+import pandas as pd
+from sklearn.compose import TransformedTargetRegressor
+from sklearn.dummy import DummyRegressor
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import RidgeCV
+from sklearn.neural_network import MLPRegressor
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+
+from .binarize import ENCODINGS, Binarizer
+from .preprocess import AmesPreprocessor
+from .wnn import MEANS, UNSUPPORTED_MEANS, CReWRegressor, ReWRegressor
+
+
+@dataclass(frozen=True)
+class Candidate:
+    fit_params: dict[str, Any]
+    predict_params: tuple[dict[str, Any], ...] = ({},)
+
+
+class ModelSpec:
+    kind = "base"                 # "baseline" ou "wnn"
+    parent: str | None = None     # modelo de quem herda hiperparametros (fase 2)
+
+    def __init__(self, name: str, numeric: list[str], categorical: list[str], opts: dict[str, Any]):
+        self.name = name
+        self.numeric = list(numeric)
+        self.categorical = list(categorical)
+        self.opts = opts
+
+    def candidates(self, context: dict[str, Any] | None) -> list[Candidate]:
+        raise NotImplementedError
+
+    def fit(self, X: pd.DataFrame, y: np.ndarray, fit_params: dict, seed: int):
+        raise NotImplementedError
+
+    def predict(self, fitted, X: pd.DataFrame, predict_params: dict) -> np.ndarray:
+        return np.asarray(fitted.predict(X), dtype=float)
+
+    def describe(self, fitted) -> dict[str, Any]:
+        return {"tamanho_bytes": len(pickle.dumps(fitted, protocol=pickle.HIGHEST_PROTOCOL))}
+
+    def _prep(self) -> AmesPreprocessor:
+        return AmesPreprocessor(self.numeric, self.categorical)
+
+
+def _check_keys(name: str, opts: dict, required: set[str], optional: set[str] = frozenset()) -> None:
+    keys = set(opts) - {"tipo"}
+    unknown = keys - required - set(optional)
+    if unknown:
+        raise ValueError(f"[modelos.{name}] chaves desconhecidas: {sorted(unknown)}")
+    missing = required - keys
+    if missing:
+        raise ValueError(f"[modelos.{name}] chaves faltando: {sorted(missing)}")
+
+
+def _grid(**listas) -> list[dict[str, Any]]:
+    nomes = list(listas)
+    for n, v in listas.items():
+        if not isinstance(v, list) or not v:
+            raise ValueError(f"grade '{n}' precisa ser lista nao vazia, veio {v!r}")
+    return [dict(zip(nomes, combo)) for combo in itertools.product(*listas.values())]
+
+
+# --------------------------------------------------------------------------- #
+# Baselines
+# --------------------------------------------------------------------------- #
+class MeanSpec(ModelSpec):
+    kind = "baseline"
+
+    def __init__(self, name, numeric, categorical, opts):
+        super().__init__(name, numeric, categorical, opts)
+        _check_keys(name, opts, set())
+
+    def candidates(self, context):
+        return [Candidate({})]
+
+    def fit(self, X, y, fit_params, seed):
+        return Pipeline([("prep", self._prep()), ("modelo", DummyRegressor(strategy="mean"))]).fit(X, y)
+
+
+class RidgeSpec(ModelSpec):
+    """Ridge com alpha escolhido por validacao cruzada leave-one-out eficiente (RidgeCV),
+    so com os dados de treino do fold."""
+    kind = "baseline"
+
+    def __init__(self, name, numeric, categorical, opts):
+        super().__init__(name, numeric, categorical, opts)
+        _check_keys(name, opts, {"alphas"})
+        self.alphas = [float(a) for a in opts["alphas"]]
+
+    def candidates(self, context):
+        return [Candidate({})]
+
+    def fit(self, X, y, fit_params, seed):
+        return Pipeline([("prep", self._prep()), ("modelo", RidgeCV(alphas=self.alphas))]).fit(X, y)
+
+    def describe(self, fitted):
+        d = super().describe(fitted)
+        d["alpha_escolhido"] = float(fitted.named_steps["modelo"].alpha_)
+        return d
+
+
+class RandomForestSpec(ModelSpec):
+    kind = "baseline"
+
+    def __init__(self, name, numeric, categorical, opts):
+        super().__init__(name, numeric, categorical, opts)
+        _check_keys(name, opts, {"n_estimators", "max_features", "min_samples_leaf"})
+        self.grid = _grid(max_features=opts["max_features"], min_samples_leaf=opts["min_samples_leaf"])
+
+    def candidates(self, context):
+        return [Candidate(g) for g in self.grid]
+
+    def fit(self, X, y, fit_params, seed):
+        rf = RandomForestRegressor(n_estimators=int(self.opts["n_estimators"]), n_jobs=1,
+                                   random_state=seed, **fit_params)
+        return Pipeline([("prep", self._prep()), ("modelo", rf)]).fit(X, y)
+
+
+class XGBoostSpec(ModelSpec):
+    kind = "baseline"
+
+    def __init__(self, name, numeric, categorical, opts):
+        super().__init__(name, numeric, categorical, opts)
+        _check_keys(name, opts, {"max_depth", "n_estimators", "learning_rate", "subsample", "colsample_bytree"})
+        self.grid = _grid(max_depth=opts["max_depth"], n_estimators=opts["n_estimators"])
+
+    def candidates(self, context):
+        return [Candidate(g) for g in self.grid]
+
+    def fit(self, X, y, fit_params, seed):
+        from xgboost import XGBRegressor  # import tardio: so quem usa paga o custo
+        xgb = XGBRegressor(learning_rate=float(self.opts["learning_rate"]), subsample=float(self.opts["subsample"]),
+                           colsample_bytree=float(self.opts["colsample_bytree"]), tree_method="hist",
+                           n_jobs=1, random_state=seed, **fit_params)
+        return Pipeline([("prep", self._prep()), ("modelo", xgb)]).fit(X, y)
+
+
+class MLPSpec(ModelSpec):
+    kind = "baseline"
+
+    def __init__(self, name, numeric, categorical, opts):
+        super().__init__(name, numeric, categorical, opts)
+        _check_keys(name, opts, {"camadas", "alpha", "max_iter"})
+        camadas = [tuple(int(n) for n in c) for c in opts["camadas"]]
+        self.grid = _grid(hidden_layer_sizes=camadas, alpha=[float(a) for a in opts["alpha"]])
+
+    def candidates(self, context):
+        return [Candidate(g) for g in self.grid]
+
+    def fit(self, X, y, fit_params, seed):
+        mlp = MLPRegressor(early_stopping=True, max_iter=int(self.opts["max_iter"]), random_state=seed, **fit_params)
+        # alvo padronizado: log(preco) ~ 12 atrapalha a inicializacao da rede
+        modelo = TransformedTargetRegressor(regressor=mlp, transformer=StandardScaler())
+        return Pipeline([("prep", self._prep()), ("modelo", modelo)]).fit(X, y)
+
+
+# --------------------------------------------------------------------------- #
+# Redes sem peso
+# --------------------------------------------------------------------------- #
+@dataclass
+class FittedWNN:
+    prep: AmesPreprocessor
+    binarizer: Binarizer
+    model: Any
+    extras: dict = field(default_factory=dict)
+
+
+def _check_means(name: str, medias: list[str]) -> list[str]:
+    for m in medias:
+        if m in UNSUPPORTED_MEANS:
+            raise ValueError(f"[modelos.{name}] media '{m}' nao suportada: {UNSUPPORTED_MEANS[m]}")
+        if m not in MEANS:
+            raise ValueError(f"[modelos.{name}] media desconhecida '{m}'; use {sorted(MEANS)}")
+    return list(medias)
+
+
+class _WNNSpec(ModelSpec):
+    kind = "wnn"
+
+    def __init__(self, name, numeric, categorical, opts, no_vote: str):
+        super().__init__(name, numeric, categorical, opts)
+        self.no_vote = no_vote
+
+    def _binarize_fit(self, X, encoding, bits):
+        prep = self._prep().fit(X)
+        blocos = prep.transform_blocks(X)
+        binz = Binarizer(encoding, bits).fit(blocos)
+        return prep, binz, binz.transform(blocos)
+
+    def predict(self, fitted: FittedWNN, X, predict_params):
+        B = fitted.binarizer.transform(fitted.prep.transform_blocks(X))
+        p = fitted.model.predict(B, mean=predict_params.get("media"))
+        fitted.extras["sem_voto"] = fitted.model.last_no_vote_
+        fitted.extras["n_predito"] = fitted.model.last_n_
+        return p
+
+    def describe(self, fitted: FittedWNN):
+        auxiliares = len(pickle.dumps((fitted.prep, fitted.binarizer), protocol=pickle.HIGHEST_PROTOCOL))
+        d = {"tamanho_bytes": fitted.model.size_bytes() + auxiliares,
+             "memoria_biblioteca_bytes": fitted.model.memory_bytes()}
+        d.update(fitted.model.describe())
+        return d
+
+
+class ReWSpec(_WNNSpec):
+    def __init__(self, name, numeric, categorical, opts, no_vote):
+        super().__init__(name, numeric, categorical, opts, no_vote)
+        _check_keys(name, opts, {"codificacao", "bits", "tupla", "media"})
+        if opts["codificacao"] not in ENCODINGS:
+            raise ValueError(f"[modelos.{name}] codificacao desconhecida; use {ENCODINGS}")
+        self.encoding = opts["codificacao"]
+        self.grid = _grid(bits=opts["bits"], tupla=opts["tupla"])
+        self.means = _check_means(name, opts["media"])
+
+    def candidates(self, context):
+        variantes = tuple({"media": m} for m in self.means)
+        return [Candidate(g, variantes) for g in self.grid]
+
+    def fit(self, X, y, fit_params, seed):
+        prep, binz, B = self._binarize_fit(X, self.encoding, int(fit_params["bits"]))
+        modelo = ReWRegressor(int(fit_params["tupla"]), mean=self.means[0], seed=seed, no_vote=self.no_vote).fit(B, y)
+        return FittedWNN(prep, binz, modelo)
+
+
+class CReWSpec(_WNNSpec):
+    """ClusReW: herda codificacao, bits, tupla e media da ReW escolhida no MESMO fold
+    externo (busca condicional) e busca so os parametros de agrupamento."""
+
+    def __init__(self, name, numeric, categorical, opts, no_vote):
+        super().__init__(name, numeric, categorical, opts, no_vote)
+        _check_keys(name, opts, {"herda_de", "limite", "min_score", "threshold"})
+        self.parent = opts["herda_de"]
+        self.grid = _grid(limite=opts["limite"], min_score=opts["min_score"], threshold=opts["threshold"])
+
+    def candidates(self, context):
+        if not context or not {"codificacao", "bits", "tupla", "media"} <= set(context):
+            raise ValueError(f"{self.name}: contexto herdado de '{self.parent}' incompleto: {context}")
+        return [Candidate({**g, **context}) for g in self.grid]
+
+    def fit(self, X, y, fit_params, seed):
+        prep, binz, B = self._binarize_fit(X, fit_params["codificacao"], int(fit_params["bits"]))
+        modelo = CReWRegressor(int(fit_params["tupla"]), min_score=float(fit_params["min_score"]),
+                               threshold=int(fit_params["threshold"]), limit=int(fit_params["limite"]),
+                               mean=fit_params["media"], seed=seed, no_vote=self.no_vote).fit(B, y)
+        return FittedWNN(prep, binz, modelo)
+
+
+SPECS = {
+    "media": MeanSpec,
+    "ridge": RidgeSpec,
+    "random_forest": RandomForestSpec,
+    "xgboost": XGBoostSpec,
+    "mlp": MLPSpec,
+    "rew": ReWSpec,
+    "crew": CReWSpec,
+}
+
+
+def build_specs(modelos: dict[str, dict], numeric: list[str], categorical: list[str], no_vote: str) -> dict[str, ModelSpec]:
+    specs: dict[str, ModelSpec] = {}
+    for nome, opts in modelos.items():
+        tipo = opts.get("tipo")
+        if tipo not in SPECS:
+            raise ValueError(f"[modelos.{nome}] tipo desconhecido '{tipo}'; use {sorted(SPECS)}")
+        cls = SPECS[tipo]
+        if issubclass(cls, _WNNSpec):
+            specs[nome] = cls(nome, numeric, categorical, opts, no_vote)
+        else:
+            specs[nome] = cls(nome, numeric, categorical, opts)
+    for nome, spec in specs.items():
+        if spec.parent is not None:
+            pai = specs.get(spec.parent)
+            if pai is None or not isinstance(pai, ReWSpec):
+                raise ValueError(f"[modelos.{nome}] herda_de='{spec.parent}' precisa apontar para um modelo tipo 'rew'")
+    return specs
+
+
+def inherited_context(parent_spec: ModelSpec, parent_best: dict[str, Any]) -> dict[str, Any]:
+    """Hiperparametros que a CReW herda da ReW escolhida no mesmo fold."""
+    if not isinstance(parent_spec, ReWSpec):
+        raise TypeError("so ReW pode ser pai de CReW")
+    return {"codificacao": parent_spec.encoding, "bits": int(parent_best["bits"]),
+            "tupla": int(parent_best["tupla"]), "media": parent_best["media"]}

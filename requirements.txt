@@ -1,0 +1,16 @@
+# wnn-ames/requirements.txt
+# Python >= 3.11 (tomllib e max_tasks_per_child). Testado com Python 3.13.
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+scipy>=1.13
+xgboost>=2.0
+matplotlib>=3.8
+pytest>=8
+notebook>=7
+ipykernel>=6
+nbconvert>=7
+
+# Necessarios para COMPILAR a wisardpkg (instalada a parte, ver README):
+pybind11>=2.12
+setuptools>=69

@@ -1,0 +1,76 @@
+# wnn-ames/configs/rapido.toml
+# Teste rapido do ambiente (poucos minutos): mesma estrutura do experimento,
+# grades minimas e uma unica repeticao. Os numeros daqui NAO vao para o relatorio.
+
+[dados]
+caminho = "data/AmesHousing.csv"
+remover_area_acima_de = 4000
+
+[protocolo]
+folds = 5
+repeticoes = 1
+folds_internos = 2
+semente = 2026
+
+[execucao]
+workers = 2
+tarefas_por_processo = 4
+saida = "results/rapido"
+
+[wnn]
+sem_voto = "media_treino"
+
+[modelos.media]
+tipo = "media"
+
+[modelos.ridge]
+tipo = "ridge"
+alphas = [1.0, 10.0, 100.0]
+
+[modelos.random_forest]
+tipo = "random_forest"
+n_estimators = 50
+max_features = [0.33]
+min_samples_leaf = [1]
+
+[modelos.xgboost]
+tipo = "xgboost"
+max_depth = [3]
+n_estimators = [200]
+learning_rate = 0.1
+subsample = 0.8
+colsample_bytree = 0.5
+
+[modelos.mlp]
+tipo = "mlp"
+camadas = [[64]]
+alpha = [1.0]
+max_iter = 500
+
+[modelos.rew_termo_linear]
+tipo = "rew"
+codificacao = "termometro_linear"
+bits = [32]
+tupla = [24, 32]
+media = ["simples", "potencia2"]
+
+[modelos.rew_termo_quantis]
+tipo = "rew"
+codificacao = "termometro_quantis"
+bits = [32, 64]
+tupla = [24, 32]
+media = ["simples", "potencia2"]
+
+[modelos.rew_onehot_quantis]
+tipo = "rew"
+codificacao = "onehot_quantis"
+bits = [8]
+tupla = [48, 64]
+media = ["simples", "potencia2"]
+
+[modelos.crew_termo_quantis]
+tipo = "crew"
+herda_de = "rew_termo_quantis"
+limite = [2, 5]
+min_score = [0.0]
+threshold = [100]

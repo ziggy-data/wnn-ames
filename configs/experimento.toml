@@ -1,0 +1,88 @@
+# wnn-ames/configs/experimento.toml
+# Experimento completo: ReW / ClusReW x baselines no Ames Housing.
+# Qualquer chave desconhecida ou faltando interrompe a execucao antes de comecar.
+
+[dados]
+caminho = "data/AmesHousing.csv"
+remover_area_acima_de = 4000          # recomendacao do De Cock (5 casas)
+
+[protocolo]
+folds = 5                             # CV externa: 5-fold ...
+repeticoes = 10                       # ... repetida 10 vezes = 50 folds externos pareados
+folds_internos = 3                    # busca de hiperparametros so no treino de cada fold externo
+semente = 2026
+
+[execucao]
+workers = 4                           # processos em paralelo (ajuste ao numero de nucleos)
+workers_crew = 2                      # fase da CReW: cada tarefa pode passar de 1 GB (vazamento da biblioteca)
+tarefas_por_processo = 4              # processo reciclado depois de N tarefas
+saida = "results/experimento"
+
+[wnn]
+sem_voto = "media_treino"             # amostra sem voto de nenhuma RAM recebe a media do treino (e e contada)
+
+# --------------------------------------------------------------------------- #
+# Baselines (mesma tabela de preditores das WNNs)
+# --------------------------------------------------------------------------- #
+[modelos.media]
+tipo = "media"
+
+[modelos.ridge]
+tipo = "ridge"
+alphas = [0.01, 0.0215, 0.0464, 0.1, 0.215, 0.464, 1.0, 2.15, 4.64, 10.0, 21.5, 46.4, 100.0, 215.0, 464.0, 1000.0]
+
+[modelos.random_forest]
+tipo = "random_forest"
+n_estimators = 300
+max_features = [0.2, 0.33, 0.5]
+min_samples_leaf = [1]
+
+[modelos.xgboost]
+tipo = "xgboost"
+max_depth = [3, 5]
+n_estimators = [800, 1500]
+learning_rate = 0.03
+subsample = 0.8
+colsample_bytree = 0.5
+
+[modelos.mlp]
+tipo = "mlp"
+camadas = [[128], [256, 128]]
+alpha = [0.1, 1.0, 10.0]
+max_iter = 2000
+
+# --------------------------------------------------------------------------- #
+# Redes sem peso (wisardpkg develop)
+# bits = bits por variavel numerica; tupla = bits de endereco por RAM (<= 64)
+# media: simples | potencia2 | harmonica | exponencial  (mediana/geometrica: bugs na biblioteca)
+# Faixas definidas por piloto em 2 folds: o erro dos termometros cai ate 512 bits (o maximo testado;
+# 512 bits ~ 18 mil bits de entrada, ~250 MB de RAM por modelo) e a tupla otima fica entre 32 e 64.
+# No one-hot o melhor fica no extremo oposto: poucas faixas por variavel e tupla menor.
+# --------------------------------------------------------------------------- #
+[modelos.rew_termo_linear]
+tipo = "rew"
+codificacao = "termometro_linear"
+bits = [64, 128, 256, 512]
+tupla = [32, 40, 48, 56, 64]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+
+[modelos.rew_termo_quantis]
+tipo = "rew"
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512]
+tupla = [24, 32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+
+[modelos.rew_onehot_quantis]
+tipo = "rew"
+codificacao = "onehot_quantis"             # bits = numero de limiares; a variavel ocupa bits + 1 posicoes
+bits = [2, 3, 4, 6, 8]
+tupla = [16, 24, 32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+
+[modelos.crew_termo_quantis]
+tipo = "crew"
+herda_de = "rew_termo_quantis"        # codificacao, bits, tupla e media da ReW escolhida no mesmo fold
+limite = [2, 5]                       # maximo de ReWs no agrupamento (no piloto o limite sempre satura)
+min_score = [0.0]                     # scores tipicos < 0.1: minScore >= 0.1 nao muda nada; 0.05 ~ 0 no piloto
+threshold = [100, 10000]
