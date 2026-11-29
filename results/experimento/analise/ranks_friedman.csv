@@ -1,0 +1,10 @@
+,rank_medio
+XGBoost,1.24
+Ridge,2.02
+MLP,2.76
+Random Forest,3.98
+ReW termometro quantis,5.4
+ClusReW termometro quantis,5.96
+ReW termometro linear,6.64
+ReW one-hot quantis,8.0
+Media (trivial),9.0

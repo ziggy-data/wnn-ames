@@ -1,0 +1,4 @@
+# wnn-ames/.gitattributes
+# texto sempre com LF no repositorio e no checkout (Windows e Linux)
+* text=auto eol=lf
+*.png binary

@@ -4,6 +4,8 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 data/*.csv
-results/
+# resultados: so a execucao de referencia (base do relatorio) vai para o git
+results/*
+!results/experimento/
 *.wdpkg
 .venv/
