@@ -23,10 +23,16 @@ wnn-ames/
 │   ├── experimento.toml   # experimento completo (10 x 5-fold, grades completas)
 │   └── rapido.toml        # teste do ambiente em ~1 min (números NÃO vão para o relatório)
 ├── data/LEIA-ME.md        # onde colocar o CSV do Kaggle
+├── docs/
+│   ├── proximos-passos.md # triagem das ideias dos próximos passos (exploratório)
+│   └── relatos-wisardpkg.md # rascunhos de issues para a wisardpkg (não enviados)
+├── experimentos/
+│   ├── proximos_passos.py   # triagem: calibração, comitê, minOne, bits por importância
+│   └── reproducoes_wisardpkg.py # reproduções mínimas dos relatos
 ├── notebooks/relatorio.ipynb
 ├── results/experimento/   # execução de referência do relatório (as outras ficam fora do git)
 ├── tests/                 # pytest: dados, configuração, binarização, wrappers da wisardpkg, estatística,
-│                          #         execução paralela (pool e ponta a ponta)
+│                          #         execução paralela (pool e ponta a ponta) e funções da triagem
 ├── wnn_ames/
 │   ├── data.py            # carga e limpeza (aceita o CSV do De Cock e o train.csv do Kaggle)
 │   ├── preprocess.py      # imputação + indicadores + one-hot, ajustados só no treino do fold
@@ -248,6 +254,9 @@ Verificados no código C++ e com testes (ver `tests/test_wnn.py`):
 11. **Conversão para `DataSet`**: lista de listas de `int` é lenta (2,1 s para 2340 × 18 mil
     bits). O wrapper monta cada linha no formato serializado do `BinInput` (bits empacotados em
     base64) e a conversão cai para 0,05 s, com entrada idêntica (testado em `test_wnn.py`).
+
+Rascunhos de issues em inglês, com reprodução mínima e o trecho do fonte de cada item:
+`docs/relatos-wisardpkg.md` e `experimentos/reproducoes_wisardpkg.py` (nada foi enviado).
 
 ## Decisões e limitações
 

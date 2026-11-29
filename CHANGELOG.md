@@ -1,6 +1,13 @@
 <!-- wnn-ames/CHANGELOG.md -->
 # Histórico de mudanças
 
+## Não lançado (branch experimentos-proximos-passos)
+
+- Triagem exploratória dos próximos passos da ReW (`experimentos/proximos_passos.py`,
+  resultados em `docs/proximos-passos.md`); nada entra no pacote nem no relatório.
+- Rascunhos de issues para a wisardpkg com reproduções mínimas (`docs/relatos-wisardpkg.md`,
+  `experimentos/reproducoes_wisardpkg.py`).
+
 ## 0.2.0 — 29/11/2026
 
 - Execução paralela sem o `max_tasks_per_child` do `ProcessPoolExecutor`, que trava no Python 3.14:
