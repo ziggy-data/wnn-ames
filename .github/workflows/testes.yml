@@ -1,0 +1,61 @@
+# wnn-ames/.github/workflows/testes.yml
+# Testes nos dois ambientes do trabalho: Windows com Python 3.14 (PC) e Linux com
+# Python 3.13 (execucao de referencia). Versoes fixadas pelo requirements-lock.txt.
+name: testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            python: "3.14"
+          - os: ubuntu-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-lock.txt
+
+      - name: Dependencias (versoes do lock)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --only-binary=:all: -r requirements.txt -c requirements-lock.txt
+
+      - name: wisardpkg (develop, commit c51b395)
+        run: python -m pip install --no-build-isolation "wisardpkg @ https://github.com/IAZero/wisardpkg/archive/c51b395c0e85ae007bb7f8699515a3136356ef65.zip"
+
+      - name: Projeto (modo editavel)
+        run: |
+          python -m pip install --no-build-isolation --no-deps -e .
+          python -m pip check
+
+      - name: ruff
+        run: python -m ruff check .
+
+      - name: pytest
+        run: python -m pytest -q
+
+      - name: Notebook reexecutado sobre results/experimento
+        if: runner.os == 'Linux'
+        run: python -m jupyter nbconvert --to notebook --execute notebooks/relatorio.ipynb --output-dir "${{ runner.temp }}" --output relatorio_exec.ipynb

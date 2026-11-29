@@ -18,6 +18,7 @@ Perguntas da proposta:
 
 ```
 wnn-ames/
+├── .github/workflows/testes.yml  # CI: ruff, pytest e notebook no Windows (3.14) e no Linux (3.13)
 ├── configs/
 │   ├── experimento.toml   # experimento completo (10 x 5-fold, grades completas)
 │   └── rapido.toml        # teste do ambiente em ~1 min (números NÃO vão para o relatório)
@@ -126,6 +127,10 @@ python -m wnn_ames.run --config configs/experimento.toml --workers 6
 python -m wnn_ames.analysis results/experimento                  # resumo, testes e figuras
 jupyter notebook notebooks/relatorio.ipynb                       # relatório
 ```
+
+A cada push no `main` (e em pull requests), o GitHub Actions roda o ruff e os testes no Windows
+com Python 3.14 e no Linux com Python 3.13, com as versões do `requirements-lock.txt`, e
+reexecuta o notebook sobre `results/experimento` (`.github/workflows/testes.yml`).
 
 `--workers` = processos em paralelo (cada um usa 1 thread). Deixe 1–2 núcleos livres.
 A fase da ClusReW usa `workers_crew` processos (padrão 2 no TOML; `--workers-crew` na linha de
