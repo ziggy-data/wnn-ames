@@ -76,7 +76,8 @@ def load_predictions(pasta: str | Path) -> pd.DataFrame:
     partes = {}
     for r in _jsonl(Path(pasta) / "predicoes"):
         partes[(r["modelo"], r["rep"], r["fold"])] = pd.DataFrame(
-            {"modelo": r["modelo"], "rep": r["rep"], "fold": r["fold"], "idx": r["idx"], "y": r["y"], "pred": r["pred"]})
+            {"modelo": r["modelo"], "rep": r["rep"], "fold": r["fold"],
+             "idx": r["idx"], "y": r["y"], "pred": r["pred"]})
     return pd.concat(partes.values(), ignore_index=True)
 
 
@@ -175,7 +176,7 @@ def plot_rmse_box(df: pd.DataFrame, ax=None, excluir: tuple[str, ...] = ("media"
     versao = tuple(int(x) for x in matplotlib.__version__.split(".")[:2])
     horizontal = {"orientation": "horizontal"} if versao >= (3, 10) else {"vert": False}
     bp = ax.boxplot(dados, patch_artist=True, widths=0.6, **horizontal)
-    for patch, cor in zip(bp["boxes"], _cores(ordem, sub)):
+    for patch, cor in zip(bp["boxes"], _cores(ordem, sub), strict=True):
         patch.set_facecolor(cor)
         patch.set_alpha(0.35)
     ax.set_yticks(range(1, len(ordem) + 1), [nome(m) for m in ordem])

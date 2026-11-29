@@ -101,7 +101,8 @@ def _load_done(saida: Path, cfg: Config, dados_hash: str) -> dict[tuple[str, int
         for r in linhas:
             feitos[(r["modelo"], r["rep"], r["fold"])] = r
     if desatualizados:
-        arquivos = "\n".join(f"  {saida / d / (m + '.jsonl')}" for m in desatualizados for d in (DIR_RESULTADOS, DIR_PREDICOES))
+        arquivos = "\n".join(f"  {saida / d / (m + '.jsonl')}"
+                             for m in desatualizados for d in (DIR_RESULTADOS, DIR_PREDICOES))
         raise SystemExit(
             "ERRO: a configuracao (ou os dados) destes modelos mudou desde que os resultados foram gravados: "
             f"{desatualizados}.\nPara recalcular so eles, apague manualmente:\n{arquivos}\n"

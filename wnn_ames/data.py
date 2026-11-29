@@ -119,7 +119,8 @@ def load_ames(caminho: str | Path, remover_area_acima_de: float | None = 4000) -
             raise DataError("remover_area_acima_de exige a coluna 'Gr Liv Area'")
         mask = df["grlivarea"] > remover_area_acima_de
         df = df.loc[~mask].reset_index(drop=True)
-        log.append(f"removidas {int(mask.sum())} casas com area habitavel > {remover_area_acima_de:g} ft2 (recomendacao do De Cock)")
+        log.append(f"removidas {int(mask.sum())} casas com area habitavel > {remover_area_acima_de:g} ft2 "
+                   "(recomendacao do De Cock)")
 
     # 5) erro de digitacao conhecido no ano da garagem
     if {"garageyrblt", "yrsold"} <= set(df.columns):

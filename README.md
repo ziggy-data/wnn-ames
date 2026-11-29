@@ -120,6 +120,7 @@ e salve como `data/AmesHousing.csv` (detalhes em `data/LEIA-ME.md`).
 
 ```powershell
 python -m pytest -q                                              # 38 testes, ~10 s
+python -m ruff check .                                           # verificação do código
 python -m wnn_ames.run --config configs/rapido.toml              # teste do ambiente, ~1 min
 python -m wnn_ames.run --config configs/experimento.toml --workers 6
 python -m wnn_ames.analysis results/experimento                  # resumo, testes e figuras

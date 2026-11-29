@@ -39,7 +39,8 @@ def init_worker(config_path: str, data_path: str, area_limit: float | None, expe
     data = load_ames(data_path, area_limit)
     fp = data_fingerprint(data)
     if fp != expected_fingerprint:
-        raise RuntimeError(f"dados lidos pelo processo de trabalho diferem dos do processo principal ({fp} != {expected_fingerprint})")
+        raise RuntimeError("dados lidos pelo processo de trabalho diferem dos do processo principal "
+                           f"({fp} != {expected_fingerprint})")
     specs = build_specs(cfg.modelos, data.numeric, data.categorical, cfg.wnn.sem_voto)
     _STATE.clear()
     _STATE.update(cfg=cfg, data=data, specs=specs)

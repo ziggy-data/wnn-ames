@@ -37,7 +37,7 @@ class AmesPreprocessor(BaseEstimator, TransformerMixin):
         Xn = X[self.numeric].to_numpy(dtype=float)
         todos_nan = np.isnan(Xn).all(axis=0)
         if todos_nan.any():
-            cols = [c for c, t in zip(self.numeric, todos_nan) if t]
+            cols = [c for c, t in zip(self.numeric, todos_nan, strict=True) if t]
             raise ValueError(f"colunas numericas sem nenhum valor no treino deste fold: {cols}")
         self.medians_ = np.nanmedian(Xn, axis=0)
         self.indicator_idx_ = np.flatnonzero(np.isnan(Xn).any(axis=0))

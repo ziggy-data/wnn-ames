@@ -88,7 +88,8 @@ def check_binary(B) -> np.ndarray:
 
 def check_address_size(address_size: int, n_bits: int) -> None:
     if not (2 <= address_size <= MAX_ADDRESS_BITS):
-        raise ValueError(f"tupla precisa estar entre 2 e {MAX_ADDRESS_BITS} (enderecos de 64 bits); veio {address_size}")
+        raise ValueError(f"tupla precisa estar entre 2 e {MAX_ADDRESS_BITS} (enderecos de 64 bits); "
+                         f"veio {address_size}")
     if address_size > n_bits:
         raise ValueError(f"tupla ({address_size}) maior que o numero de bits da entrada ({n_bits})")
 

@@ -58,4 +58,4 @@ def test_particoes_cobrem_tudo_uma_vez_por_repeticao():
         assert np.array_equal(np.sort(teste), np.arange(103))
     assert not np.array_equal(splits[0].test_idx, splits[5].test_idx)        # repeticoes diferentes
     again = make_splits(103, folds=5, repeticoes=3, semente=7)
-    assert all(np.array_equal(a.test_idx, b.test_idx) for a, b in zip(splits, again))
+    assert all(np.array_equal(a.test_idx, b.test_idx) for a, b in zip(splits, again, strict=True))

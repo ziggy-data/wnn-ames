@@ -79,7 +79,7 @@ def _grid(**listas) -> list[dict[str, Any]]:
     for n, v in listas.items():
         if not isinstance(v, list) or not v:
             raise ValueError(f"grade '{n}' precisa ser lista nao vazia, veio {v!r}")
-    return [dict(zip(nomes, combo)) for combo in itertools.product(*listas.values())]
+    return [dict(zip(nomes, combo, strict=True)) for combo in itertools.product(*listas.values())]
 
 
 # --------------------------------------------------------------------------- #
@@ -278,7 +278,8 @@ SPECS = {
 }
 
 
-def build_specs(modelos: dict[str, dict], numeric: list[str], categorical: list[str], no_vote: str) -> dict[str, ModelSpec]:
+def build_specs(modelos: dict[str, dict], numeric: list[str], categorical: list[str],
+                no_vote: str) -> dict[str, ModelSpec]:
     specs: dict[str, ModelSpec] = {}
     for nome, opts in modelos.items():
         tipo = opts.get("tipo")
