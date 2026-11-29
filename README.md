@@ -23,7 +23,8 @@ wnn-ames/
 │   └── rapido.toml        # teste do ambiente em ~1 min (números NÃO vão para o relatório)
 ├── data/LEIA-ME.md        # onde colocar o CSV do Kaggle
 ├── notebooks/relatorio.ipynb
-├── tests/                 # pytest: dados, configuração, binarização, wrappers da wisardpkg, estatística
+├── tests/                 # pytest: dados, configuração, binarização, wrappers da wisardpkg, estatística,
+│                          #         execução paralela (pool e ponta a ponta)
 └── wnn_ames/
     ├── data.py            # carga e limpeza (aceita o CSV do De Cock e o train.csv do Kaggle)
     ├── preprocess.py      # imputação + indicadores + one-hot, ajustados só no treino do fold
@@ -33,6 +34,7 @@ wnn-ames/
     ├── protocol.py        # CV repetida + busca interna + métricas
     ├── stats.py           # t corrigido de Nadeau-Bengio, Holm, Friedman/Nemenyi
     ├── run.py             # execução paralela, fail-fast, retomada por modelo
+    ├── pool.py            # processos reciclados a cada N tarefas, fail-fast e vigia de travamento
     ├── worker.py          # código dos processos de trabalho
     └── analysis.py        # tabelas, testes e figuras (usado também pelo notebook)
 ```
@@ -108,7 +110,17 @@ fase da ClusReW), espere algo entre 45 min e 1 h.
 
 A execução é **fail-fast**: qualquer erro em qualquer tarefa aparece no console na hora,
 com o traceback do processo de trabalho, as tarefas restantes são canceladas e o
-programa sai com código 1. Tudo o que já terminou fica salvo, um arquivo por modelo, em
+programa sai com código 1. O mesmo vale se um processo morrer no meio (falta de memória, falha no
+C++) e se a execução travar: um vigia aborta quando há tarefa pendente sem nenhum processo vivo por
+mais de 60 s.
+
+Os processos são reciclados a cada `tarefas_por_processo` tarefas (1 na ClusReW): cada lote roda
+num executor próprio, com um processo, encerrado quando o lote termina (`wnn_ames/pool.py`). O
+projeto não usa o `max_tasks_per_child` do `ProcessPoolExecutor`: no Python 3.14 ele deixa a
+execução parada, sem erro, quando um processo atinge o limite (CPython gh-115634; reproduzido no
+3.14.3 do Windows e no 3.14.6 do Linux).
+
+Tudo o que já terminou fica salvo, um arquivo por modelo, em
 `results/<nome>/resultados/<modelo>.jsonl` (métricas, hiperparâmetros, busca interna) e
 `results/<nome>/predicoes/<modelo>.jsonl` (predições de teste); repetir o mesmo comando retoma do
 ponto onde parou. Cada linha guarda o hash da configuração **daquele modelo**: mudar a grade da

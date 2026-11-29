@@ -8,12 +8,13 @@
   mesmo fold externo.
 
 Cada tarefa = (modelo, repeticao, fold externo), com busca interna completa.
-As tarefas rodam em processos que sao reciclados a cada N tarefas: a
-ClusRegressionWisard vaza memoria e o vazamento morre com o processo.
+As tarefas rodam em processos que sao reciclados a cada N tarefas (ver
+pool.py): a ClusRegressionWisard vaza memoria e o vazamento morre com o processo.
 
 Fail-fast: a primeira excecao em qualquer tarefa e impressa com o traceback
-do processo de trabalho, as demais tarefas sao canceladas e o programa sai
-com codigo 1. Resultados ja concluidos ficam salvos (um arquivo por modelo em
+do processo de trabalho, os processos sao encerrados e o programa sai com
+codigo 1. O mesmo vale se um processo morrer sem terminar suas tarefas ou se a
+execucao travar. Resultados ja concluidos ficam salvos (um arquivo por modelo em
 <saida>/resultados/ e <saida>/predicoes/) e a execucao retoma de onde parou
 quando o comando e repetido. Cada linha guarda o hash da configuracao DAQUELE
 modelo: mudar a grade da ReW nao invalida os baselines; resultados de um
@@ -27,11 +28,9 @@ from . import worker  # noqa: F401  (define as variaveis de threads antes do num
 import argparse
 import json
 import logging
-import multiprocessing as mp
 import sys
-import traceback
 from collections import Counter, defaultdict
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -39,6 +38,7 @@ from typing import Any
 
 import pandas as pd
 
+from . import pool
 from .analysis import flatten, summary_table
 from .config import Config, load_config
 from .data import load_ames
@@ -114,15 +114,6 @@ def _params_str(params: dict) -> str:
     return " ".join(f"{k}={v}" for k, v in params.items()) or "-"
 
 
-def _abort(ex: ProcessPoolExecutor) -> None:
-    # pega os processos ANTES do shutdown (ele zera ex._processes)
-    processos = list((getattr(ex, "_processes", None) or {}).values())
-    ex.shutdown(wait=False, cancel_futures=True)
-    for proc in processos:
-        if proc.is_alive():
-            proc.terminate()
-
-
 def _record(res: dict, saida: Path, cfg: Config, dados_hash: str) -> dict:
     modelo = res["modelo"]
     pred = res.pop("_pred")
@@ -165,45 +156,36 @@ def _progress_line(i: int, total: int, res: dict, minutos_restantes: float) -> s
             f"treino {res['tempo_treino_s']:.2f}s{extra}  faltam ~{minutos_restantes:.0f} min")
 
 
-def _run_phase(nome: str, tasks: list[Task], args_init: tuple, workers: int, max_tasks: int,
+def _run_phase(nome: str, tasks: list[Task], args_init: tuple, workers: int, por_processo: int,
                saida: Path, cfg: Config, dados_hash: str, serial: bool) -> list[dict]:
     if not tasks:
         log.info(f"{nome}: nada a fazer (tudo concluido)")
         return []
-    log.info(f"{nome}: {len(tasks)} tarefas, {1 if serial else workers} processo(s)")
+    if serial:
+        log.info(f"{nome}: {len(tasks)} tarefas, 1 processo(s)")
+        worker.init_worker(*args_init)
+        resultados = ((t, worker.work(*t.args())) for t in tasks)
+    else:
+        log.info(f"{nome}: {len(tasks)} tarefas, {workers} processo(s), processo novo a cada {por_processo} tarefa(s)")
+        resultados = pool.executar(tasks, worker.work, Task.args, processos=workers, por_processo=por_processo,
+                                   inicializador=worker.init_worker, args_inicializador=args_init)
     eta = _ETA(tasks, 1 if serial else workers)
     saidas = []
-    if serial:
-        worker.init_worker(*args_init)
-        for i, t in enumerate(tasks, 1):
-            res = _record(worker.work(*t.args()), saida, cfg, dados_hash)
-            saidas.append(res)
-            log.info(_progress_line(i, len(tasks), res, eta.update(res)))
-        return saidas
-
-    ctx = mp.get_context("spawn")
-    ex = ProcessPoolExecutor(max_workers=workers, mp_context=ctx, max_tasks_per_child=max_tasks,
-                             initializer=worker.init_worker, initargs=args_init)
     try:
-        futures = {ex.submit(worker.work, *t.args()): t for t in tasks}
-        for i, fut in enumerate(as_completed(futures), 1):
-            t = futures[fut]
-            try:
-                res = fut.result()
-            except BaseException as exc:  # inclui erros de inicializacao do processo
-                detalhe = "".join(traceback.format_exception(exc))
-                log.error(f"FALHA na tarefa {t.key}:\n{detalhe}")
-                _abort(ex)
-                raise SystemExit(1) from None
-            res = _record(res, saida, cfg, dados_hash)
-            saidas.append(res)
-            log.info(_progress_line(i, len(tasks), res, eta.update(res)))
+        with closing(resultados):
+            for i, (_, res) in enumerate(resultados, 1):
+                res = _record(res, saida, cfg, dados_hash)
+                saidas.append(res)
+                log.info(_progress_line(i, len(tasks), res, eta.update(res)))
+    except pool.TarefaFalhou as exc:  # inclui erro na inicializacao e processo que morreu
+        log.error(f"FALHA na tarefa {exc.tarefa.key}:\n{exc.detalhe}")
+        raise SystemExit(1) from None
+    except pool.ExecucaoTravada as exc:
+        log.error(f"FALHA: {exc}")
+        raise SystemExit(1) from None
     except KeyboardInterrupt:
         log.error("interrompido pelo usuario; resultados ja concluidos foram salvos")
-        _abort(ex)
         raise SystemExit(130) from None
-    finally:
-        ex.shutdown(wait=True, cancel_futures=True)
     return saidas
 
 
