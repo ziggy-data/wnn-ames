@@ -1,5 +1,6 @@
 # wnn-ames/requirements.txt
 # Python >= 3.11 (tomllib). Testado com Python 3.13 (Linux) e 3.14 (Windows).
+# Versoes exatas que reproduziram os resultados: requirements-lock.txt (usar com -c).
 numpy>=1.26
 pandas>=2.2
 scikit-learn>=1.5
@@ -7,6 +8,7 @@ scipy>=1.13
 xgboost>=2.0
 matplotlib>=3.8
 pytest>=8
+ruff>=0.17
 notebook>=7
 ipykernel>=6
 nbconvert>=7

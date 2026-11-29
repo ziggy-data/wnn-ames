@@ -49,12 +49,13 @@ cd <pasta do projeto>\wnn-ames
 py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install --only-binary=:all: -r requirements.txt
+pip install --only-binary=:all: -r requirements.txt -c requirements-lock.txt
 ```
 
-O `--only-binary=:all:` faz o pip parar na hora se não houver pacote pronto (wheel) para a sua
-versão do Python, em vez de tentar compilar do fonte por minutos. Se o `Activate.ps1` for
-bloqueado: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+O `-c requirements-lock.txt` fixa as versões exatas que reproduziram os resultados (o arquivo
+explica como atualizar). O `--only-binary=:all:` faz o pip parar na hora se não houver pacote
+pronto (wheel) para a sua versão do Python, em vez de tentar compilar do fonte por minutos.
+Se o `Activate.ps1` for bloqueado: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
 A `wisardpkg` é compilada a partir do fonte e precisa do compilador C++ do Visual Studio Build
 Tools (a instalação pede permissão de administrador):
