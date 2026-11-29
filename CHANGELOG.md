@@ -9,6 +9,8 @@
 - Execução de referência versionada (`results/experimento`) e `.gitattributes` com LF.
 - Versões fixadas em `requirements-lock.txt` (instalação com `-c`).
 - Pacote instalável (`pyproject.toml`, `pip install -e .`), ruff (E, F, W, B) e `zip(strict=True)`.
+- `resultados.csv` igual numa execução nova e numa retomada (parâmetros em tupla, como as camadas
+  do MLP, saíam `(128,)` numa e `[128]` na outra).
 - CI no GitHub Actions: Windows com Python 3.14 e Linux com Python 3.13.
 - Instalação no Windows com Python 3.14, `.venv` e Build Tools 2026 (README).
 - Experimento completo reproduzido no Windows: 8 de 9 modelos iguais à referência; o XGBoost muda
