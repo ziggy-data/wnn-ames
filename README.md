@@ -23,20 +23,24 @@ wnn-ames/
 │   └── rapido.toml        # teste do ambiente em ~1 min (números NÃO vão para o relatório)
 ├── data/LEIA-ME.md        # onde colocar o CSV do Kaggle
 ├── notebooks/relatorio.ipynb
+├── results/experimento/   # execução de referência do relatório (as outras ficam fora do git)
 ├── tests/                 # pytest: dados, configuração, binarização, wrappers da wisardpkg, estatística,
 │                          #         execução paralela (pool e ponta a ponta)
-└── wnn_ames/
-    ├── data.py            # carga e limpeza (aceita o CSV do De Cock e o train.csv do Kaggle)
-    ├── preprocess.py      # imputação + indicadores + one-hot, ajustados só no treino do fold
-    ├── binarize.py        # termômetro linear, termômetro por quantis, one-hot por quantis
-    ├── wnn.py             # wrappers fail-fast da ReW e da ClusReW (mapeamento com semente)
-    ├── models.py          # modelos comparados e grades de hiperparâmetros
-    ├── protocol.py        # CV repetida + busca interna + métricas
-    ├── stats.py           # t corrigido de Nadeau-Bengio, Holm, Friedman/Nemenyi
-    ├── run.py             # execução paralela, fail-fast, retomada por modelo
-    ├── pool.py            # processos reciclados a cada N tarefas, fail-fast e vigia de travamento
-    ├── worker.py          # código dos processos de trabalho
-    └── analysis.py        # tabelas, testes e figuras (usado também pelo notebook)
+├── wnn_ames/
+│   ├── data.py            # carga e limpeza (aceita o CSV do De Cock e o train.csv do Kaggle)
+│   ├── preprocess.py      # imputação + indicadores + one-hot, ajustados só no treino do fold
+│   ├── binarize.py        # termômetro linear, termômetro por quantis, one-hot por quantis
+│   ├── wnn.py             # wrappers fail-fast da ReW e da ClusReW (mapeamento com semente)
+│   ├── models.py          # modelos comparados e grades de hiperparâmetros
+│   ├── protocol.py        # CV repetida + busca interna + métricas
+│   ├── stats.py           # t corrigido de Nadeau-Bengio, Holm, Friedman/Nemenyi
+│   ├── run.py             # execução paralela, fail-fast, retomada por modelo
+│   ├── pool.py            # processos reciclados a cada N tarefas, fail-fast e vigia de travamento
+│   ├── worker.py          # código dos processos de trabalho
+│   └── analysis.py        # tabelas, testes e figuras (usado também pelo notebook)
+├── pyproject.toml         # pacote (pip install -e .), pytest e ruff
+├── requirements.txt       # dependências
+└── requirements-lock.txt  # versões exatas que reproduziram os resultados (usar com -c)
 ```
 
 ## Instalação no Windows (PowerShell)
@@ -73,6 +77,13 @@ python -c "import wisardpkg; print(wisardpkg.__version__)"
 
 O `--no-build-isolation` exige `pybind11` e `setuptools` já instalados (estão no
 `requirements.txt`).
+
+Por fim, instale o próprio projeto em modo editável (o código continua nesta pasta; editar
+não exige reinstalar):
+
+```powershell
+pip install --no-build-isolation --no-deps -e .
+```
 
 **Alternativa: Colab.** Envie a pasta do projeto (ou clone do seu GitHub) e rode
 `!pip install pybind11 && pip install --no-build-isolation git+https://github.com/IAZero/wisardpkg.git@c51b395c0e85ae007bb7f8699515a3136356ef65`

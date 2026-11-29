@@ -1,0 +1,24 @@
+# wnn-ames/pyproject.toml
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wnn-ames"
+description = "ReW e ClusReW (wisardpkg) contra modelos com pesos na regressao do Ames Housing"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Reinaldo A. Simoes", email = "rsimoes@cos.ufrj.br" }]
+dynamic = ["version", "dependencies"]
+
+[tool.setuptools]
+packages = ["wnn_ames"]
+
+[tool.setuptools.dynamic]
+version = { attr = "wnn_ames.__version__" }
+# uma lista so: o requirements.txt (a wisardpkg e compilada a parte, ver README)
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

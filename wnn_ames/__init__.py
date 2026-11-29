@@ -4,4 +4,4 @@
 Trabalho individual da disciplina de Redes Neurais Sem Peso (PESC/COPPE/UFRJ).
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

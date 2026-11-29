@@ -1,5 +1,7 @@
 # wnn-ames/.gitignore
 __pycache__/
+*.egg-info/
+build/
 *.pyc
 .ipynb_checkpoints/
 .pytest_cache/
