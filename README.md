@@ -41,21 +41,29 @@ wnn-ames/
 
 ## Instalação no Windows (PowerShell)
 
-Use um venv **fora do OneDrive**, com Python 3.12:
+Testado com Python 3.14 (Windows 11) e 3.13 (Linux). O venv fica na pasta do projeto, em
+`.venv` (o git ignora); se o projeto estiver no OneDrive, crie o venv fora dele.
 
 ```powershell
-py -3.12 -m venv C:\venvs\wnn-ames
-C:\venvs\wnn-ames\Scripts\Activate.ps1
-python -m pip install --upgrade pip
 cd <pasta do projeto>\wnn-ames
-pip install -r requirements.txt
+py -3.14 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install --only-binary=:all: -r requirements.txt
 ```
 
-Se o `Activate.ps1` for bloqueado: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+O `--only-binary=:all:` faz o pip parar na hora se não houver pacote pronto (wheel) para a sua
+versão do Python, em vez de tentar compilar do fonte por minutos. Se o `Activate.ps1` for
+bloqueado: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
-A `wisardpkg` é compilada a partir do fonte (precisa do Visual Studio Build Tools com
-o compilador C++). O commit fixado é o mesmo da branch develop usada na disciplina
-(`c51b395`, versão 2.0.0a7):
+A `wisardpkg` é compilada a partir do fonte e precisa do compilador C++ do Visual Studio Build
+Tools (a instalação pede permissão de administrador):
+
+```powershell
+winget install --id Microsoft.VisualStudio.BuildTools -e --source winget --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
+
+O commit fixado é o mesmo da branch develop usada na disciplina (`c51b395`, versão 2.0.0a7):
 
 ```powershell
 pip install --no-build-isolation "wisardpkg @ https://github.com/IAZero/wisardpkg/archive/c51b395c0e85ae007bb7f8699515a3136356ef65.zip"
@@ -85,6 +93,12 @@ e, no notebook, troque `PASTA = RAIZ / "results" / "experimento_local"`. O `exec
 execução de referência registra também a primeira rodada, interrompida para ampliar a grade das ReWs
 (os baselines foram reaproveitados; as ReWs foram recalculadas com a grade final).
 
+Com as versões do `requirements.txt`, rodar de novo reproduz a execução de referência (Linux) com
+uma exceção: o XGBoost sorteia linhas e colunas (`subsample`, `colsample_bytree`) com um gerador
+que, com a mesma semente, dá sequências diferentes no Linux e no Windows. Na config rápida, o RMSE
+dele foi 0,1149 no Linux e 0,1138 no Windows; sem o sorteio, os dois sistemas dão o mesmo modelo. Os
+outros oito modelos saíram idênticos (ReW e ClusReW até a 15ª casa decimal).
+
 ## Dados
 
 Baixe o CSV de <https://www.kaggle.com/datasets/shashanknecrothapa/ames-housing-dataset>
@@ -93,7 +107,7 @@ e salve como `data/AmesHousing.csv` (detalhes em `data/LEIA-ME.md`).
 ## Execução
 
 ```powershell
-python -m pytest -q                                              # 30 testes, ~2 s
+python -m pytest -q                                              # 38 testes, ~10 s
 python -m wnn_ames.run --config configs/rapido.toml              # teste do ambiente, ~1 min
 python -m wnn_ames.run --config configs/experimento.toml --workers 6
 python -m wnn_ames.analysis results/experimento                  # resumo, testes e figuras
@@ -195,11 +209,11 @@ Verificados no código C++ e com testes (ver `tests/test_wnn.py`):
 9. **`ClusRegressionWisard` não libera as ReWs internas**: de poucos MB a ~250 MB vazados por
    modelo treinado (cresce com os bits e com o limite). As tarefas da ClusReW rodam cada uma num
    processo novo, e o vazamento some com o processo.
+10. **`ignoreZero=True`** ativa `minZero = 1`, que descarta endereços só com **uns**, o
+    contrário do nome. Não é usado aqui.
 11. **Conversão para `DataSet`**: lista de listas de `int` é lenta (2,1 s para 2340 × 18 mil
     bits). O wrapper monta cada linha no formato serializado do `BinInput` (bits empacotados em
     base64) e a conversão cai para 0,05 s, com entrada idêntica (testado em `test_wnn.py`).
-10. **`ignoreZero=True`** ativa `minZero = 1`, que descarta endereços só com **uns**, o
-    contrário do nome. Não é usado aqui.
 
 ## Decisões e limitações
 
