@@ -106,11 +106,16 @@ e, no notebook, troque `PASTA = RAIZ / "results" / "experimento_local"`. O `exec
 execução de referência registra também a primeira rodada, interrompida para ampliar a grade das ReWs
 (os baselines foram reaproveitados; as ReWs foram recalculadas com a grade final).
 
-Com as versões do `requirements.txt`, rodar de novo reproduz a execução de referência (Linux) com
-uma exceção: o XGBoost sorteia linhas e colunas (`subsample`, `colsample_bytree`) com um gerador
-que, com a mesma semente, dá sequências diferentes no Linux e no Windows. Na config rápida, o RMSE
-dele foi 0,1149 no Linux e 0,1138 no Windows; sem o sorteio, os dois sistemas dão o mesmo modelo. Os
-outros oito modelos saíram idênticos (ReW e ClusReW até a 15ª casa decimal).
+Com as versões do `requirements-lock.txt`, rodar de novo reproduz a execução de referência (Linux,
+Python 3.13), com uma exceção: o XGBoost sorteia linhas e colunas (`subsample`, `colsample_bytree`)
+com um gerador que, com a mesma semente, dá sequências diferentes no Linux e no Windows. O
+experimento completo rodado no Windows (Python 3.14, em 29/11/2026) confirmou:
+
+- os outros oito modelos escolheram os mesmos hiperparâmetros nos 50 folds e deram o mesmo RMSE
+  até a 15ª casa decimal (ReW e ClusReW diferem só no último bit de algumas predições);
+- o XGBoost passou de 0,11005 para 0,11038 de RMSE médio e escolheu outros hiperparâmetros em 1 dos
+  50 folds; sem o sorteio, ele também sai igual nos dois sistemas;
+- as 36 comparações do teste t corrigido com Holm chegaram às mesmas conclusões.
 
 ## Dados
 
@@ -138,7 +143,8 @@ comando), porque cada tarefa dela pode passar de 1 GB de RAM por causa de um vaz
 Uma ReW com 512 bits por variável ocupa ~250 MB enquanto treina.
 Tempo de referência: a execução incluída no projeto levou ~1h50 num ambiente Linux de 2 núcleos com
 2 processos (~3h05 de CPU no total, ~80% dela nas ReWs/ClusReW de 512 bits). Com 6 processos (e 2 na
-fase da ClusReW), espere algo entre 45 min e 1 h.
+fase da ClusReW), espere algo entre 45 min e 1 h. No Windows 11 com um Ryzen 9 7900 (12 núcleos),
+com 4 processos (2 na fase da ClusReW) e prioridade abaixo do normal, levou 41 min.
 
 A execução é **fail-fast**: qualquer erro em qualquer tarefa aparece no console na hora,
 com o traceback do processo de trabalho, as tarefas restantes são canceladas e o
