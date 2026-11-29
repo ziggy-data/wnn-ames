@@ -124,9 +124,11 @@ def _record(res: dict, saida: Path, cfg: Config, dados_hash: str) -> dict:
         f.write(json.dumps({"modelo": modelo, "rep": res["rep"], "fold": res["fold"], **pred}) + "\n")
     res.update(config_hash=cfg.model_hash(modelo), dados_hash=dados_hash,
                concluido_em=datetime.now().isoformat(timespec="seconds"))
+    linha = json.dumps(res, ensure_ascii=False)
     with (saida / DIR_RESULTADOS / f"{modelo}.jsonl").open("a", encoding="utf-8") as f:
-        f.write(json.dumps(res, ensure_ascii=False) + "\n")
-    return res
+        f.write(linha + "\n")
+    # devolve o registro como ele fica gravado (tupla vira lista), igual ao que _load_done le ao retomar
+    return json.loads(linha)
 
 
 class _ETA:
