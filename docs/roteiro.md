@@ -83,8 +83,9 @@ com combinação, online, boosting) ficam possíveis e baratos.
       e o viés nas pontas.
 - [x] 3.3 Outras médias: mediana correta, média aparada, RAMs ponderadas pela contagem (kernel).
       H: médias robustas ou ponderadas reduzem o erro. **Resultado: não; nenhuma bate a exponencial.**
-- [ ] 3.4 ClusReW própria: mapeamento e tupla por discriminador, predição combinando os discriminadores
+- [x] 3.4 ClusReW própria: mapeamento e tupla por discriminador, predição combinando os discriminadores
       (média ponderada pelos scores) contra o vencedor único. H: a combinação supera o vencedor único.
+      **Resultado: supera o vencedor único, mas nenhuma variante agrupada bate a ReW única.**
 - [x] 3.5 Ensembles como a tese pede (bootstrap, poda por OOB, membros diversos). H: pouco ganho,
       porque a variância do mapeamento não é a fonte principal de erro; só se 3.2 não resolver.
       **Resultado: o comitê de mapeamentos não ganhou (−0,0013, n.s.) e o boosting de 3.2 resolve o

@@ -64,7 +64,43 @@ estágios, porque com η = 0,5 cada estágio dá metade do passo.
    primeiro modelo com rede sem peso que chega ao nível dos baselines neste problema: o Ridge pega a
    tendência global e a ReW corrige o que é local, que é o que ela faz bem.
 
-## 2. Protocolo completo
+## 2. ClusReW própria (configuração fixa, 50 folds)
+
+```powershell
+python experimentos/triagem_clusrew.py --processos 6 --saida results/triagem_clusrew
+```
+
+A tese pede, como trabalho futuro da ClusReW, tupla diferente por discriminador e políticas de predição
+que combinem os discriminadores. A ClusReW da biblioteca não permite nenhuma das duas (e dá o mesmo
+mapeamento a todas as ReWs internas), então ela foi refeita em `ClusReWNumpy`: grupos por k-means nas
+variáveis padronizadas, uma ReW por grupo com mapeamento próprio, e predição pelos scores da ClusReW
+(soma dos contadores / (maior contador × número de RAMs)) elevados a β. Mesmos folds, termômetro por
+quantis, 512 bits, média exponencial; base: a ReW única com tupla 40 (0,1545). No contêiner, 2 processos,
+9 min.
+
+| Grupos | Tuplas | β = 0 (média) | β = 1 | β = 4 | Vencedor único |
+|---|---|---|---|---|---|
+| 2 | 40, 40 | 0,2457 | 0,1677 | **0,1618** | 0,1673 |
+| 2 | 32, 48 | 0,2423 | 0,1750 | 0,1688 | 0,1750 |
+| 3 | 40, 40, 40 | 0,2334 | 0,1636 | 0,1624 | 0,1728 |
+| 3 | 32, 40, 48 | 0,2444 | 0,1739 | 0,1737 | 0,1864 |
+| 5 | 40 × 5 | 0,2223 | 0,1632 | 0,1621 | 0,1719 |
+| 5 | 24 a 56 | 0,2314 | 0,1738 | 0,1752 | 0,1895 |
+
+RMSE médio nos 50 folds. Todas as variantes ficam acima da ReW única (0,1545), com p de Holm < 0,02;
+nenhuma ganha dela em mais de 3 dos 50 folds. Com 2 grupos o maior fica com 56% das casas; com 5 grupos o
+menor chega a 8 casas.
+
+1. **Combinar os discriminadores é melhor que escolher um** (β = 4 contra o vencedor único: −0,005 a
+   −0,014), como a tese supõe. A média simples (β = 0) é a pior de todas: um discriminador que não
+   reconhece a casa vota com a média do grupo dele.
+2. **Tupla diferente por discriminador piora** em todos os casos: as ReWs com tupla menor generalizam
+   demais e as com tupla maior ficam sem voto.
+3. **Mesmo com as duas mudanças, separar as casas em grupos perde da ReW única** (+0,007 no melhor
+   caso). Cada ReW vê menos exemplos, e na regressão o que conta é ter vizinhos suficientes em cada
+   endereço; na classificação a ClusWiSARD ganha porque os grupos separam subestilos de uma classe.
+
+## 3. Protocolo completo
 
 Em andamento: `configs/trabalhos_futuros.toml` (busca interna, mesmos 50 folds) com a ReW com bits por
 importância na busca, a ReW calibrada no leave-one-out, Ridge + ReW nos resíduos e o boosting de ReWs.
