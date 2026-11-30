@@ -65,9 +65,23 @@ Previsão mês a mês em ordem de venda (2007–2010), antes de treinar com o m�
 - Ridge e XGBoost, mesmo estáticos, erram menos que a ReW atualizada: a vantagem de custo da ReW não
   compensa a distância de erro num problema deste tamanho.
 
-## 5. Protocolo completo das extensões
+## 5. Protocolo completo das extensões (`docs/trabalhos-futuros.md`, seção 3)
 
-Em andamento (`configs/trabalhos_futuros.toml`).
+Mesmo protocolo do experimento principal (busca interna, 50 folds pareados), RMSE:
+
+| Modelo | RMSE | vs Ridge | vs XGBoost |
+|---|---|---|---|
+| XGBoost (referência) | 0,1101 | | |
+| **Ridge + ReW nos resíduos** | **0,1111** | −0,0019, melhor em 50/50 (p < 0,001) | +0,0011 (p = 0,51) |
+| Ridge (referência) | 0,1131 | | |
+| Boosting de ReWs | 0,1421 | | |
+| ReW calibrada | 0,1443 | | |
+| ReW com bits por importância | 0,1481 | | |
+| ReW (referência) | 0,1547 | | |
+
+As três extensões só com ReW melhoram a ReW de referência em 49 ou 50 dos 50 folds, mas continuam longe
+dos baselines. A ReW como corretora dos resíduos do Ridge bate o Ridge em todos os folds e empata com o
+XGBoost: a rede sem peso funciona como corretor local de um modelo global.
 
 ## 6. O que falta
 

@@ -21,6 +21,9 @@
 - Extensões da ReW (`wnn_ames/extensoes.py`): calibração no leave-one-out, ReW nos resíduos de um
   Ridge e boosting de ReWs.
 - Avaliação online prequencial (`experimentos/online_prequencial.py`, resultados em `docs/online.md`).
+- Tipos de modelo `rew_calibrada`, `rew_residuo` e `rew_boost`; ClusReW própria (`ClusReWNumpy`);
+  `configs/trabalhos_futuros.toml` e `experimentos/comparar_com_referencia.py`. Resultados em
+  `docs/trabalhos-futuros.md` e resumo geral em `docs/resumo-extensoes.md`.
 
 ## 0.2.0 — 29/11/2026
 

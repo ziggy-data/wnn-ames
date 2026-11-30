@@ -100,7 +100,44 @@ menor chega a 8 casas.
    caso). Cada ReW vê menos exemplos, e na regressão o que conta é ter vizinhos suficientes em cada
    endereço; na classificação a ClusWiSARD ganha porque os grupos separam subestilos de uma classe.
 
-## 3. Protocolo completo
+## 3. Protocolo completo (busca interna, 50 folds)
 
-Em andamento: `configs/trabalhos_futuros.toml` (busca interna, mesmos 50 folds) com a ReW com bits por
-importância na busca, a ReW calibrada no leave-one-out, Ridge + ReW nos resíduos e o boosting de ReWs.
+```powershell
+python -m wnn_ames.run --config configs/trabalhos_futuros.toml
+python experimentos/comparar_com_referencia.py results/trabalhos_futuros
+```
+
+O mesmo protocolo do experimento principal (10 × 5-fold externo, busca em 3 folds internos, semente
+2026), com as extensões que passaram na triagem. Os folds são os mesmos, então cada modelo pareia fold
+a fold com `results/experimento`; o Ridge refeito bate com o de lá (diferença máxima 4e-15). No PC,
+com 6 processos, levou 52 min.
+
+| Modelo | RMSE | MAE (US$) | vs ReW de referência | vs Ridge | vs XGBoost | Escolha mais comum na busca |
+|---|---|---|---|---|---|---|
+| XGBoost (referência) | 0,1101 | 12.334 | | | | |
+| **Ridge + ReW nos resíduos** | **0,1111** | 12.580 | −0,0436 (50/50) | **−0,0019 (50/50; p < 0,001)** | +0,0011 (16/50; p = 0,51) | 512 bits, tupla 32, γ = 2, média simples |
+| Ridge (referência) | 0,1131 | 13.033 | | | | |
+| Boosting de ReWs | 0,1421 | 16.334 | −0,0126 (50/50) | +0,0290 | +0,0321 | 512 bits, tupla 40, γ = 2, 5 estágios |
+| ReW calibrada (isotônica, LOO) | 0,1443 | 16.975 | −0,0104 (50/50) | +0,0313 | +0,0343 | 512 bits, tupla 32, γ = 2, exponencial |
+| ReW com bits por importância | 0,1481 | 16.890 | −0,0066 (49/50) | +0,0350 | +0,0380 | 512 bits, tupla 40, γ = 2, exponencial |
+| ReW (referência) | 0,1547 | 17.851 | | | | |
+
+Diferenças de RMSE (modelo − referência) pelo t corrigido, com Holm sobre as 12 comparações; entre
+parênteses, em quantos folds o modelo errou menos. Todas as diferenças são significativas (p de Holm
+< 0,001), menos a de Ridge + ReW contra o XGBoost.
+
+- **A busca escolheu os bits por importância quase sempre:** γ = 2 em 50 de 50 folds na ReW, 48 na ReW
+  dos resíduos, 46 na calibrada e 40 no boosting.
+- **O boosting parou em 5 estágios** em 46 de 50 folds: com bits por importância, mais estágios
+  sobreajustam, como na triagem.
+- **Custo** (PC, por fold): treino de 0,9 s (ReW), 1,8 s (calibrada), 2,7 s (resíduos) e 25 s
+  (boosting); predição de 0,16 a 0,75 s para 585 casas. Os tempos da referência são de outra máquina.
+
+### Conclusão
+
+Dos trabalhos futuros do artigo, os que atacam o viés da ReW funcionam e se confirmam no protocolo
+completo: bits ajustados por variável (−0,0066), calibração (−0,0104) e boosting (−0,0126). Sozinha, a
+ReW continua bem atrás dos baselines (0,142 contra 0,110 a 0,113). Mas, usada para corrigir os
+resíduos de um modelo linear, ela **bate o Ridge em todos os 50 folds e empata com o XGBoost**
+(0,1111 contra 0,1101, diferença não significativa). É o resultado mais forte do trabalho: a rede sem
+peso não substitui um modelo global, mas é um bom corretor local dele, com treino em uma passada.

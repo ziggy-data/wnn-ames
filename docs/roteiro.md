@@ -76,9 +76,9 @@ com combinação, online, boosting) ficam possíveis e baratos.
   diferenças (variância zero entre rodadas, mediana, escala do alvo).
 
 ### Fase 3 — Trabalhos futuros do artigo
-- [ ] 3.1 Termômetro ajustado por variável: bits ∝ |Spearman|^γ, γ ∈ {0, 1, 2} na busca interna.
+- [x] 3.1 Termômetro ajustado por variável: bits ∝ |Spearman|^γ, γ ∈ {0, 1, 2} na busca interna.
       H: menor RMSE sem custo extra (a triagem deu −0,007).
-- [ ] 3.2 Novas políticas para o y parcial: ReW sobre os resíduos de um Ridge; gradient boosting com
+- [x] 3.2 Novas políticas para o y parcial: ReW sobre os resíduos de um Ridge; gradient boosting com
       ReW (M estágios, encolhimento η); calibração isotônica fora da amostra. H: reduzem o encolhimento
       e o viés nas pontas.
 - [x] 3.3 Outras médias: mediana correta, média aparada, RAMs ponderadas pela contagem (kernel).
@@ -105,6 +105,7 @@ com combinação, online, boosting) ficam possíveis e baratos.
 
 ### Fase 6 — Relatório
 - [ ] 6.1 Notebook: reprodução do artigo, extensões, online, limitações; slides.
+      (Feito o resumo em `docs/resumo-extensoes.md`; o notebook e os slides ficam para depois.)
 - [x] 6.2 Relatos da wisardpkg revisados com a saída do build do Windows.
 - [ ] 6.3 Mensagem para a professora: escala do alvo, divisão e versão da wisardpkg usadas no artigo.
 
@@ -124,3 +125,5 @@ com combinação, online, boosting) ficam possíveis e baratos.
 | 30/11/2026 | Relatos conferidos no Windows | mesma saída; vazamento da ClusReW maior (+110 MB) |
 | 30/11/2026 | Fase 4: online prequencial | `docs/online.md`: ReW online a 0,002 da retreinada com 1/6 do custo; esquecimento sem efeito (preços estáveis); Ridge/XGBoost estáticos ainda erram menos |
 | 30/11/2026 | Fase 3: triagem dos trabalhos futuros | `docs/trabalhos-futuros.md`: Ridge + ReW nos resíduos 0,1116 (bate o Ridge, empata com o XGBoost); boosting de ReWs 0,1416; calibração LOO = 5 folds com 1/3 do custo |
+| 30/11/2026 | Fase 3: ClusReW própria | combinação > vencedor único; nenhuma variante agrupada bate a ReW única |
+| 30/11/2026 | Fase 3: protocolo completo | Ridge + ReW nos resíduos 0,1111: bate o Ridge em 50/50 folds e empata com o XGBoost (0,1101, p = 0,51); boosting 0,1421, calibrada 0,1443, importância 0,1481 |
