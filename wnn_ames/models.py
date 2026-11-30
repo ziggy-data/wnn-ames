@@ -29,7 +29,10 @@ from sklearn.preprocessing import StandardScaler
 
 from .binarize import ENCODINGS, Binarizer
 from .preprocess import AmesPreprocessor
+from .rew import NUMPY_MEANS, ReWNumpy
 from .wnn import MEANS, UNSUPPORTED_MEANS, CReWRegressor, ReWRegressor
+
+BACKENDS = ("wisardpkg", "numpy")   # numpy: wnn_ames/rew.py, mesmas predicoes da biblioteca + medias novas
 
 
 @dataclass(frozen=True)
@@ -187,7 +190,12 @@ class FittedWNN:
     extras: dict = field(default_factory=dict)
 
 
-def _check_means(name: str, medias: list[str]) -> list[str]:
+def _check_means(name: str, medias: list[str], backend: str = "wisardpkg") -> list[str]:
+    if backend == "numpy":
+        desconhecidas = [m for m in medias if m not in NUMPY_MEANS]
+        if desconhecidas:
+            raise ValueError(f"[modelos.{name}] medias desconhecidas {desconhecidas}; use {list(NUMPY_MEANS)}")
+        return list(medias)
     for m in medias:
         if m in UNSUPPORTED_MEANS:
             raise ValueError(f"[modelos.{name}] media '{m}' nao suportada: {UNSUPPORTED_MEANS[m]}")
@@ -227,12 +235,15 @@ class _WNNSpec(ModelSpec):
 class ReWSpec(_WNNSpec):
     def __init__(self, name, numeric, categorical, opts, no_vote):
         super().__init__(name, numeric, categorical, opts, no_vote)
-        _check_keys(name, opts, {"codificacao", "bits", "tupla", "media"})
+        _check_keys(name, opts, {"codificacao", "bits", "tupla", "media"}, {"backend"})
         if opts["codificacao"] not in ENCODINGS:
             raise ValueError(f"[modelos.{name}] codificacao desconhecida; use {ENCODINGS}")
+        self.backend = opts.get("backend", "wisardpkg")
+        if self.backend not in BACKENDS:
+            raise ValueError(f"[modelos.{name}] backend desconhecido '{self.backend}'; use {BACKENDS}")
         self.encoding = opts["codificacao"]
         self.grid = _grid(bits=opts["bits"], tupla=opts["tupla"])
-        self.means = _check_means(name, opts["media"])
+        self.means = _check_means(name, opts["media"], self.backend)
 
     def candidates(self, context):
         variantes = tuple({"media": m} for m in self.means)
@@ -240,7 +251,8 @@ class ReWSpec(_WNNSpec):
 
     def fit(self, X, y, fit_params, seed):
         prep, binz, B = self._binarize_fit(X, self.encoding, int(fit_params["bits"]))
-        modelo = ReWRegressor(int(fit_params["tupla"]), mean=self.means[0], seed=seed, no_vote=self.no_vote).fit(B, y)
+        classe = ReWNumpy if self.backend == "numpy" else ReWRegressor
+        modelo = classe(int(fit_params["tupla"]), mean=self.means[0], seed=seed, no_vote=self.no_vote).fit(B, y)
         return FittedWNN(prep, binz, modelo)
 
 
@@ -295,6 +307,10 @@ def build_specs(modelos: dict[str, dict], numeric: list[str], categorical: list[
             pai = specs.get(spec.parent)
             if pai is None or not isinstance(pai, ReWSpec):
                 raise ValueError(f"[modelos.{nome}] herda_de='{spec.parent}' precisa apontar para um modelo tipo 'rew'")
+            sem_na_biblioteca = [m for m in pai.means if m not in MEANS]
+            if sem_na_biblioteca:
+                raise ValueError(f"[modelos.{nome}] herda de '{spec.parent}', que busca medias que a ClusReW da "
+                                 f"wisardpkg nao tem: {sem_na_biblioteca}")
     return specs
 
 

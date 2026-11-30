@@ -30,6 +30,15 @@ from typing import Callable
 
 import numpy as np
 
+from .rew import (  # noqa: F401  (reexportados: usados por quem importa de wnn)
+    MAX_ADDRESS_BITS,
+    NO_VOTE_POLICIES,
+    NoVoteError,
+    check_address_size,
+    check_binary,
+    make_mapping,
+)
+
 try:
     import wisardpkg as wp
 except ImportError as exc:  # pragma: no cover - mensagem de instalacao
@@ -37,8 +46,6 @@ except ImportError as exc:  # pragma: no cover - mensagem de instalacao
         "wisardpkg nao instalado. Veja o README (pip install --no-build-isolation "
         "git+https://github.com/IAZero/wisardpkg.git@develop)."
     ) from exc
-
-MAX_ADDRESS_BITS = 64
 
 MEANS: dict[str, Callable[[], object]] = {
     "simples": wp.SimpleMean,              # soma dos y / soma dos contadores (ponderada)
@@ -51,12 +58,6 @@ UNSUPPORTED_MEANS = {
     "geometrica": "GeometricMean() multiplica as medias e estoura (inf) com centenas de RAMs",
 }
 
-NO_VOTE_POLICIES = ("media_treino", "erro")
-
-
-class NoVoteError(RuntimeError):
-    """Amostra sem voto de nenhuma RAM com a politica sem_voto = 'erro'."""
-
 
 def make_mean(name: str):
     if name in UNSUPPORTED_MEANS:
@@ -64,34 +65,6 @@ def make_mean(name: str):
     if name not in MEANS:
         raise ValueError(f"media desconhecida '{name}'; use uma de {sorted(MEANS)}")
     return MEANS[name]()
-
-
-def make_mapping(n_bits: int, address_size: int, rng: np.random.Generator) -> list[int]:
-    """Mesmo esquema da biblioteca (completeAddressing): todos os bits uma vez,
-    mais posicoes aleatorias para completar a ultima RAM, tudo embaralhado."""
-    falta = (-n_bits) % address_size
-    extra = rng.integers(0, n_bits, size=falta)
-    return rng.permutation(np.concatenate([np.arange(n_bits), extra])).astype(int).tolist()
-
-
-def check_binary(B) -> np.ndarray:
-    B = np.asarray(B)
-    if B.ndim != 2 or B.shape[0] == 0:
-        raise ValueError(f"entrada binaria precisa ser matriz 2D nao vazia, veio forma {B.shape}")
-    if B.dtype.kind not in "biu":
-        raise ValueError(f"entrada binaria precisa ser inteira/bool, veio {B.dtype}")
-    if B.size and (B.min() < 0 or B.max() > 1):
-        # BinInput guarda bits: valor 2 viraria 0 e 3 ligaria o bit vizinho, sem erro
-        raise ValueError("entrada binaria contem valores diferentes de 0/1")
-    return B.astype(np.int8, copy=False)
-
-
-def check_address_size(address_size: int, n_bits: int) -> None:
-    if not (2 <= address_size <= MAX_ADDRESS_BITS):
-        raise ValueError(f"tupla precisa estar entre 2 e {MAX_ADDRESS_BITS} (enderecos de 64 bits); "
-                         f"veio {address_size}")
-    if address_size > n_bits:
-        raise ValueError(f"tupla ({address_size}) maior que o numero de bits da entrada ({n_bits})")
 
 
 def _pack_rows(B: np.ndarray) -> list[str]:

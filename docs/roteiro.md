@@ -52,14 +52,14 @@ mediano, R²); comparação com modelos profundos; aprendizado online (palavra-c
 Motivo: a wisardpkg não expõe os votos por RAM, tem bugs nas médias e vaza memória na ClusReW. Com
 uma ReW própria e comprovadamente igual à da biblioteca, os trabalhos futuros (médias novas, ClusReW
 com combinação, online, boosting) ficam possíveis e baratos.
-- [ ] 1.1 `wnn_ames/rew.py`: mesma semântica da wisardpkg (bit j da tupla vale 2^j no endereço,
+- [x] 1.1 `wnn_ames/rew.py`: mesma semântica da wisardpkg (bit j da tupla vale 2^j no endereço,
       contadores e somas acumulados na ordem do treino, minZero/minOne, médias da biblioteca no modo
       compatível, inclusive a exponencial com o +1).
-- [ ] 1.2 Médias corrigidas e novas: exponencial sem o +1, mediana correta, geométrica por logaritmos,
+- [x] 1.2 Médias corrigidas e novas: exponencial sem o +1, mediana correta, geométrica por logaritmos,
       média aparada.
-- [ ] 1.3 Votos por RAM expostos; "sem voto" detectado pela contagem, não pelo 0,0.
-- [ ] 1.4 `partial_fit` incremental, com o mesmo resultado de treinar tudo de uma vez.
-- [ ] 1.5 Integração: `backend = "numpy"` na ReW das configurações (o padrão continua `wisardpkg`).
+- [x] 1.3 Votos por RAM expostos; "sem voto" detectado pela contagem, não pelo 0,0.
+- [x] 1.4 `partial_fit` incremental, com o mesmo resultado de treinar tudo de uma vez.
+- [x] 1.5 Integração: `backend = "numpy"` na ReW das configurações (o padrão continua `wisardpkg`).
 - **Critério:** predições iguais às da wisardpkg em dados sintéticos e no Ames, para várias tuplas,
   médias e minZero/minOne (simples e harmônica bit a bit; potência e exponencial até 1e-12 relativo);
   `partial_fit` em blocos igual ao `fit`; treino pelo menos tão rápido quanto o da biblioteca.
@@ -116,3 +116,4 @@ com combinação, online, boosting) ficam possíveis e baratos.
 |---|---|---|
 | 29/11/2026 | Triagem dos próximos passos | `docs/proximos-passos.md` |
 | 29/11/2026 | Relatos da wisardpkg | `docs/relatos-wisardpkg.md` |
+| 30/11/2026 | Fase 1: ReW em numpy | igual à biblioteca no Ames (simples e harmônica bit a bit; potência e exponencial até 1 ULP), ~2× mais rápida, metade da memória |

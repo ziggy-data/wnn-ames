@@ -2,6 +2,7 @@
 """Execucao ponta a ponta numa base pequena: em paralelo ela termina (sem travar)
 e da exatamente os mesmos numeros da execucao serial."""
 import pandas as pd
+import pytest
 
 from wnn_ames import run
 
@@ -47,9 +48,9 @@ threshold = [100]
 """
 
 
-def _rodar(tmp_path, csv, nome, *extra):
-    config = tmp_path / "config.toml"
-    config.write_text(CONFIG, encoding="utf-8")
+def _rodar(tmp_path, csv, nome, *extra, texto=CONFIG):
+    config = tmp_path / f"{nome}.toml"
+    config.write_text(texto, encoding="utf-8")
     saida = tmp_path / nome
     try:
         run.main(["--config", str(config), "--dados", str(csv), "--saida", str(saida), *extra])
@@ -69,3 +70,28 @@ def test_paralelo_termina_e_da_os_mesmos_numeros_da_serial(tmp_path, ames_like_c
     assert sorted(paralelo["modelo"].unique()) == ["crew", "media", "rew", "ridge"]
     for coluna in ("rmse", "mae", "r2"):
         assert serial[coluna].tolist() == paralelo[coluna].tolist()
+
+
+def _config_rew(backend: str) -> str:
+    """So media e ReW, com as quatro medias da biblioteca e duas tuplas, no backend pedido."""
+    base = CONFIG.split("[modelos.rew]")[0]
+    return base + f"""[modelos.rew]
+tipo = "rew"
+codificacao = "termometro_quantis"
+bits = [8]
+tupla = [4, 8]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+backend = "{backend}"
+"""
+
+
+def test_rew_numpy_escolhe_e_prediz_como_a_biblioteca(tmp_path, ames_like_csv):
+    csv, _ = ames_like_csv
+    biblioteca = _rodar(tmp_path, csv, "biblioteca", "--serial", texto=_config_rew("wisardpkg"))
+    numpy = _rodar(tmp_path, csv, "numpy", "--serial", texto=_config_rew("numpy"))
+    rew_b, rew_n = (r[r["modelo"] == "rew"].reset_index(drop=True) for r in (biblioteca, numpy))
+    assert len(rew_b) == len(rew_n) == 2
+    for coluna in ("param_bits", "param_tupla", "param_media"):       # mesma escolha na busca interna
+        assert rew_b[coluna].tolist() == rew_n[coluna].tolist()
+    for coluna in ("rmse", "mae", "r2"):
+        assert rew_n[coluna].tolist() == pytest.approx(rew_b[coluna].tolist(), rel=1e-12)

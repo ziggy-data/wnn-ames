@@ -7,6 +7,11 @@
   resultados em `docs/proximos-passos.md`); nada entra no pacote nem no relatório.
 - Rascunhos de issues para a wisardpkg com reproduções mínimas (`docs/relatos-wisardpkg.md`,
   `experimentos/reproducoes_wisardpkg.py`).
+- Roteiro para reproduzir e estender o artigo da ReW (`docs/roteiro.md`).
+- ReW em numpy (`wnn_ames/rew.py`, `backend = "numpy"` nas configurações): mesmas predições da
+  wisardpkg (testes de igualdade e `experimentos/conferir_rew_numpy.py`), votos por RAM, "sem voto"
+  pela contagem, `partial_fit` e médias novas ou corrigidas. As funções de mapeamento e validação
+  passaram de `wnn.py` para `rew.py` (`wnn.py` continua exportando os mesmos nomes).
 
 ## 0.2.0 — 29/11/2026
 

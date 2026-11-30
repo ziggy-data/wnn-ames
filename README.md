@@ -38,6 +38,7 @@ wnn-ames/
 │   ├── preprocess.py      # imputação + indicadores + one-hot, ajustados só no treino do fold
 │   ├── binarize.py        # termômetro linear, termômetro por quantis, one-hot por quantis
 │   ├── wnn.py             # wrappers fail-fast da ReW e da ClusReW (mapeamento com semente)
+│   ├── rew.py             # ReW em numpy: mesmas predições da wisardpkg, votos por RAM, médias novas, treino incremental
 │   ├── models.py          # modelos comparados e grades de hiperparâmetros
 │   ├── protocol.py        # CV repetida + busca interna + métricas
 │   ├── stats.py           # t corrigido de Nadeau-Bengio, Holm, Friedman/Nemenyi
@@ -224,6 +225,15 @@ acima disso muitas amostras ficam sem voto. A função de média da ReW é troca
 sem retreinar, então as 4 médias custam um treino só. Na ClusReW o limite de ReWs sempre satura,
 minScore ≥ 0,1 não muda nada (os scores típicos ficam abaixo de 0,1) e 0,05 ficou igual a 0 no
 piloto.
+
+**ReW em numpy (`backend = "numpy"`).** A ReW também pode rodar com `wnn_ames/rew.py`, uma
+reimplementação em numpy com a mesma semântica da biblioteca: no Ames, as médias simples e harmônica
+saem iguais bit a bit e a potência 2 e a exponencial diferem no máximo no último bit
+(`experimentos/conferir_rew_numpy.py`), com treino e predição ~2× mais rápidos e metade da memória.
+Ela expõe os votos por RAM, detecta "sem voto" pela contagem (aceita alvo com sinal, como resíduos),
+treina de forma incremental (`partial_fit`) e tem médias que a biblioteca não tem ou erra
+(`exponencial_correta`, `mediana`, `geometrica`, `aparada10`, `aparada25`). O padrão continua
+`wisardpkg`, e a execução de referência não muda.
 
 ## Comportamentos da wisardpkg (develop, c51b395) que afetam este trabalho
 
