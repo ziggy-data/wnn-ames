@@ -33,7 +33,7 @@ NO_VOTE_POLICIES = ("media_treino", "erro")
 # medias iguais as da wisardpkg (mesmas operacoes, na mesma ordem)
 COMPAT_MEANS = ("simples", "potencia2", "harmonica", "exponencial")
 # medias novas ou corrigidas; 'aparadaP' = media aparada, P% de cada lado (0 < P < 50)
-NEW_MEANS = ("exponencial_correta", "mediana", "geometrica", "aparada10", "aparada25")
+NEW_MEANS = ("aritmetica", "exponencial_correta", "mediana", "geometrica", "aparada10", "aparada25")
 NUMPY_MEANS = COMPAT_MEANS + NEW_MEANS
 
 _ELEMENTOS_POR_BLOCO = 1 << 26   # limite de bits reunidos de uma vez (~64 MB em int8)
@@ -140,6 +140,16 @@ def _medias_por_ram(C: np.ndarray, S: np.ndarray) -> np.ndarray:
     return M
 
 
+def _aritmetica(C: np.ndarray, S: np.ndarray) -> np.ndarray:
+    # media das medias por RAM, cada RAM com o mesmo peso (PowerMean(1) da biblioteca); aceita alvo com sinal
+    M = _medias_por_ram(C, S)
+    p = np.zeros(C.shape[1])
+    v = np.any(~np.isnan(M), axis=0)
+    if v.any():
+        p[v] = np.nanmean(M[:, v], axis=0)
+    return p
+
+
 def _exponencial_correta(C: np.ndarray, S: np.ndarray) -> np.ndarray:
     # log(media de exp(m)) pelo truque do maximo (nao estoura com alvos grandes)
     M = _medias_por_ram(C, S)
@@ -192,6 +202,7 @@ _MEDIAS = {
     "potencia2": lambda C, S: _potencia(C, S, 2),
     "harmonica": _harmonica,
     "exponencial": _exponencial_compat,
+    "aritmetica": _aritmetica,
     "exponencial_correta": _exponencial_correta,
     "mediana": _mediana,
     "geometrica": _geometrica,
@@ -294,6 +305,7 @@ class ReWNumpy:
         self.tables_ = tabelas
         self._soma_y, self._n_y = float(np.sum(y)), int(len(y))
         self.y_mean_ = self._soma_y / self._n_y
+        self.decaido_ = False
         self.mean_ = self.mean
         self.last_no_vote_ = 0
         self.last_n_ = 0
@@ -325,9 +337,9 @@ class ReWNumpy:
         return self
 
     # ---- predicao ----
-    def votes(self, B) -> tuple[np.ndarray, np.ndarray]:
-        """Contador e soma dos y de cada RAM para cada amostra, forma (RAMs, amostras).
-        Enderecos ignorados por minZero/minOne contam como sem voto."""
+    def _raw_votes(self, B) -> tuple[np.ndarray, np.ndarray, np.ndarray | None]:
+        """Contador e soma guardados no endereco de cada RAM, sem aplicar minZero/minOne, e a
+        mascara dos enderecos que minZero/minOne mandam ignorar (None se nao houver)."""
         B = self._check_fitted(B)
         A, uns = self._addresses(B)
         C, S = np.zeros(A.shape), np.zeros(A.shape)
@@ -336,11 +348,63 @@ class ReWNumpy:
             achou = np.flatnonzero(u[i] == A[r])
             C[r, achou] = c[i[achou]]
             S[r, achou] = s[i[achou]]
+        ignora = None
         if uns is not None:
             ignora = (uns < self.min_one) | ((self.address_size - uns) < self.min_zero)
+        return C, S, ignora
+
+    def votes(self, B) -> tuple[np.ndarray, np.ndarray]:
+        """Contador e soma dos y de cada RAM para cada amostra, forma (RAMs, amostras).
+        Enderecos ignorados por minZero/minOne contam como sem voto."""
+        C, S, ignora = self._raw_votes(B)
+        if ignora is not None:
             C[ignora] = 0.0
             S[ignora] = 0.0
         return C, S
+
+    def votes_loo(self, B, y) -> tuple[np.ndarray, np.ndarray]:
+        """Votos leave-one-out dos exemplos de TREINO: tira de cada RAM a contribuicao do proprio
+        exemplo (contador - 1, soma - y). Equivale a predizer cada exemplo com um modelo treinado
+        sem ele, sem retreinar. Falha se alguma linha nao estiver no treino."""
+        if self.decaido_:
+            raise RuntimeError("votes_loo exige contadores inteiros: o modelo passou por decay()")
+        y = self._check_y(y, np.asarray(B).shape[0])
+        C, S, ignora = self._raw_votes(B)
+        if np.any(C < 1):
+            raise ValueError("votes_loo recebeu exemplo que nao esta no treino (endereco nunca visto)")
+        C -= 1.0
+        S -= y[None, :]
+        vazio = C == 0
+        S[vazio] = 0.0                      # sem o proprio exemplo, a RAM nao viu o endereco
+        if ignora is not None:
+            C[ignora] = 0.0
+            S[ignora] = 0.0
+        return C, S
+
+    def predict_loo(self, B, y, mean: str | None = None) -> np.ndarray:
+        """Predicao leave-one-out exata dos exemplos de treino (ver votes_loo)."""
+        nome = check_mean(mean or self.mean)
+        C, S = self.votes_loo(B, y)
+        p = calc_mean(nome, C, S)
+        sem_voto = ~np.any(C != 0, axis=0)
+        if sem_voto.any():
+            if self.no_vote == "erro":
+                raise NoVoteError(f"{int(sem_voto.sum())} exemplos sem voto no leave-one-out")
+            p[sem_voto] = self.y_mean_
+        if not np.all(np.isfinite(p)):
+            raise FloatingPointError(f"predicao leave-one-out nao finita com media '{nome}'")
+        return p
+
+    def decay(self, fator: float) -> "ReWNumpy":
+        """Esquecimento: multiplica contadores e somas guardados por `fator` (0 < fator <= 1). Exemplos
+        antigos passam a pesar menos que os novos nas medias (aprendizado online com mudanca de regime)."""
+        if self.tables_ is None:
+            raise RuntimeError("modelo usado antes do fit()")
+        if not (0.0 < fator <= 1.0):
+            raise ValueError(f"fator de esquecimento precisa estar em (0, 1], veio {fator}")
+        self.tables_ = [(u, c * fator, s * fator) for u, c, s in self.tables_]
+        self.decaido_ = self.decaido_ or fator < 1.0
+        return self
 
     def predict(self, B, mean: str | None = None) -> np.ndarray:
         nome = check_mean(mean or self.mean)

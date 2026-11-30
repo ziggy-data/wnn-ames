@@ -143,3 +143,39 @@ def test_entradas_invalidas_falham():
         ReWNumpy(4, mapping=[0, 1, 2]).fit(B, y)
     with pytest.raises(ValueError, match="positivas"):
         ReWNumpy(8, seed=1).fit(B, y - y.mean()).predict(Bt, mean="geometrica")
+
+
+# --------------------------------------------------------------------------- leave-one-out e esquecimento
+@pytest.mark.parametrize("media", ["simples", "harmonica", "exponencial", "aritmetica", "mediana", "aparada10"])
+@pytest.mark.parametrize("min_zero, min_one", [(0, 0), (1, 1)])
+def test_loo_igual_a_treinar_sem_o_exemplo(media, min_zero, min_one):
+    B, y, _ = _dados(n=120)
+    modelo = ReWNumpy(7, seed=2, min_zero=min_zero, min_one=min_one).fit(B, y)
+    loo = modelo.predict_loo(B, y, mean=media)
+    for i in (0, 17, 63, 119):
+        fora = np.arange(len(y)) != i
+        sem_i = ReWNumpy(7, seed=2, min_zero=min_zero, min_one=min_one, mapping=modelo.mapping_.tolist())
+        sem_i.fit(B[fora], y[fora])
+        sem_i.y_mean_ = modelo.y_mean_          # mesmo valor para "sem voto" nos dois
+        assert loo[i] == pytest.approx(sem_i.predict(B[i:i + 1], mean=media)[0], rel=1e-12)
+
+
+def test_loo_recusa_exemplo_fora_do_treino_e_modelo_com_esquecimento():
+    B, y, Bt = _dados(n=120)
+    modelo = ReWNumpy(16, seed=2).fit(B, y)
+    with pytest.raises(ValueError, match="nao esta no treino"):
+        modelo.predict_loo(Bt, np.zeros(len(Bt)))
+    modelo.decay(0.5)
+    with pytest.raises(RuntimeError, match="decay"):
+        modelo.predict_loo(B, y)
+
+
+def test_esquecimento_pesa_mais_os_exemplos_novos():
+    B = np.array([[1, 0, 1, 0]] * 3, dtype=np.int8)
+    modelo = ReWNumpy(2, mapping=[0, 1, 2, 3]).fit(B, [10.0, 10.0, 10.0])
+    assert modelo.decay(1.0).predict(B[:1])[0] == 10.0
+    modelo.decay(0.1).partial_fit(B, [20.0, 20.0, 20.0])
+    # por endereco: (0,1 * 30 + 60) / (0,1 * 3 + 3) = 63 / 3,3
+    assert modelo.predict(B[:1])[0] == pytest.approx(63 / 3.3)
+    with pytest.raises(ValueError, match="fator"):
+        modelo.decay(0.0)

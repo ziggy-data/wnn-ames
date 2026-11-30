@@ -230,10 +230,10 @@ class _WNNSpec(ModelSpec):
         super().__init__(name, numeric, categorical, opts)
         self.no_vote = no_vote
 
-    def _binarize_fit(self, X, encoding, bits):
+    def _binarize_fit(self, X, encoding, bits, y=None, importancia: float = 0.0):
         prep = self._prep().fit(X)
         blocos = prep.transform_blocks(X)
-        binz = Binarizer(encoding, bits).fit(blocos)
+        binz = Binarizer(encoding, bits, importancia=importancia).fit(blocos, y)
         return prep, binz, binz.transform(blocos)
 
     def predict(self, fitted: FittedWNN, X, predict_params):
@@ -254,14 +254,18 @@ class _WNNSpec(ModelSpec):
 class ReWSpec(_WNNSpec):
     def __init__(self, name, numeric, categorical, opts, no_vote):
         super().__init__(name, numeric, categorical, opts, no_vote)
-        _check_keys(name, opts, {"codificacao", "bits", "tupla", "media"}, {"backend"})
+        _check_keys(name, opts, {"codificacao", "bits", "tupla", "media"}, {"backend", "importancia"})
         if opts["codificacao"] not in ENCODINGS:
             raise ValueError(f"[modelos.{name}] codificacao desconhecida; use {ENCODINGS}")
         self.backend = opts.get("backend", "wisardpkg")
         if self.backend not in BACKENDS:
             raise ValueError(f"[modelos.{name}] backend desconhecido '{self.backend}'; use {BACKENDS}")
         self.encoding = opts["codificacao"]
-        self.grid = _grid(bits=opts["bits"], tupla=opts["tupla"])
+        if "importancia" in opts:     # bits por variavel ~ |Spearman|^gamma (gamma = 0: todas iguais)
+            self.grid = _grid(bits=opts["bits"], tupla=opts["tupla"],
+                              importancia=[float(g) for g in opts["importancia"]])
+        else:                         # sem a chave: grade e parametros identicos aos da referencia
+            self.grid = _grid(bits=opts["bits"], tupla=opts["tupla"])
         self.means = _check_means(name, opts["media"], self.backend)
 
     def candidates(self, context):
@@ -269,7 +273,8 @@ class ReWSpec(_WNNSpec):
         return [Candidate(g, variantes) for g in self.grid]
 
     def fit(self, X, y, fit_params, seed):
-        prep, binz, B = self._binarize_fit(X, self.encoding, int(fit_params["bits"]))
+        prep, binz, B = self._binarize_fit(X, self.encoding, int(fit_params["bits"]), y,
+                                           float(fit_params.get("importancia", 0.0)))
         classe = ReWNumpy if self.backend == "numpy" else ReWRegressor
         modelo = classe(int(fit_params["tupla"]), mean=self.means[0], seed=seed, no_vote=self.no_vote).fit(B, y)
         return FittedWNN(prep, binz, modelo)
@@ -291,7 +296,8 @@ class CReWSpec(_WNNSpec):
         return [Candidate({**g, **context}) for g in self.grid]
 
     def fit(self, X, y, fit_params, seed):
-        prep, binz, B = self._binarize_fit(X, fit_params["codificacao"], int(fit_params["bits"]))
+        prep, binz, B = self._binarize_fit(X, fit_params["codificacao"], int(fit_params["bits"]), y,
+                                           float(fit_params.get("importancia", 0.0)))
         modelo = CReWRegressor(int(fit_params["tupla"]), min_score=float(fit_params["min_score"]),
                                threshold=int(fit_params["threshold"]), limit=int(fit_params["limite"]),
                                mean=fit_params["media"], seed=seed, no_vote=self.no_vote).fit(B, y)
@@ -338,5 +344,8 @@ def inherited_context(parent_spec: ModelSpec, parent_best: dict[str, Any]) -> di
     """Hiperparametros que a CReW herda da ReW escolhida no mesmo fold."""
     if not isinstance(parent_spec, ReWSpec):
         raise TypeError("so ReW pode ser pai de CReW")
-    return {"codificacao": parent_spec.encoding, "bits": int(parent_best["bits"]),
-            "tupla": int(parent_best["tupla"]), "media": parent_best["media"]}
+    contexto = {"codificacao": parent_spec.encoding, "bits": int(parent_best["bits"]),
+                "tupla": int(parent_best["tupla"]), "media": parent_best["media"]}
+    if "importancia" in parent_best:
+        contexto["importancia"] = float(parent_best["importancia"])
+    return contexto

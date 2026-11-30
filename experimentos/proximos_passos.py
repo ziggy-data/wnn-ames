@@ -42,13 +42,12 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
 from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import KFold
 
 from wnn_ames import pool
-from wnn_ames.binarize import Binarizer
+from wnn_ames.binarize import Binarizer, bits_por_importancia
 from wnn_ames.data import load_ames
 from wnn_ames.preprocess import AmesPreprocessor
 from wnn_ames.protocol import ETAPA_REFIT, derive_seed, make_splits, metrics
@@ -88,29 +87,6 @@ class ReWComExtras(ReWRegressor):
         self.n_rams_ = len(mapping) // self.address_size
         self._finish_fit(B, y, self.mean)
         return self
-
-
-def bits_por_importancia(Xn: np.ndarray, y: np.ndarray, total: int, minimo: int, expoente: float = 1.0) -> np.ndarray:
-    """Divide `total` bits entre as variaveis: `minimo` para cada uma e o resto proporcional a
-    |Spearman(x, y)| ** expoente, com arredondamento pelos maiores restos (soma exatamente `total`)."""
-    p = Xn.shape[1]
-    if total < minimo * p:
-        raise ValueError(f"total de bits ({total}) menor que o minimo por variavel x {p} variaveis")
-    rho = np.zeros(p)
-    for j in range(p):
-        if np.ptp(Xn[:, j]) > 0:
-            rho[j] = abs(spearmanr(Xn[:, j], y).statistic)
-    if not np.all(np.isfinite(rho)) or rho.sum() <= 0:
-        raise ValueError("importancias invalidas (Spearman nao finito ou todas zero)")
-    peso = rho ** expoente
-    cota = (total - minimo * p) * peso / peso.sum()
-    bits = np.floor(cota).astype(int)
-    falta = (total - minimo * p) - bits.sum()
-    bits[np.argsort(-(cota - bits))[:falta]] += 1
-    bits += minimo
-    if bits.sum() != total:
-        raise AssertionError("divisao de bits inconsistente")
-    return bits
 
 
 class BinarizadorPorVariavel:

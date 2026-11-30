@@ -80,3 +80,39 @@ def test_preprocessador_ajusta_so_no_treino_e_trata_nivel_novo():
     assert blocos.ind[:, 0].tolist() == [1, 0]
     assert p.levels_["c"] == ["None", "x", "y"]
     assert blocos.cat.tolist() == [[0, 0, 0], [0, 1, 0]]     # 'z' nunca visto: so zeros
+
+
+# --------------------------------------------------------------------------- bits por importancia
+def test_bits_por_importancia_no_binarizer():
+    rng = np.random.default_rng(0)
+    num = rng.normal(size=(200, 3))
+    y = 3 * num[:, 0] + 0.5 * num[:, 1] + 0.05 * rng.normal(size=200)    # a 3a variavel nao importa
+    blocos = _blocks(num, np.zeros((200, 1)), np.zeros((200, 2)))
+    for codificacao in ("termometro_linear", "termometro_quantis"):
+        b = Binarizer(codificacao, 64, importancia=2.0).fit(blocos, y)
+        bits = b.bits_por_variavel_
+        assert bits.sum() == 64 * 3 and bits.min() >= 2 and bits[0] > bits[1] > bits[2]
+        B = b.transform(blocos)
+        assert B.shape == (200, 64 * 3 + 3) and set(np.unique(B)) <= {0, 1}
+        # termometro: dentro de cada variavel os bits sao monotonos (1s antes dos 0s)
+        inicio = 0
+        for nb in bits:
+            parte = B[:, inicio:inicio + nb]
+            assert np.all(np.diff(parte.astype(int), axis=1) <= 0)
+            inicio += nb
+
+
+def test_importancia_zero_igual_ao_binarizer_antigo_e_validacoes():
+    rng = np.random.default_rng(1)
+    num = rng.normal(size=(50, 2))
+    blocos = _blocks(num)
+    y = num[:, 0]
+    a = Binarizer("termometro_quantis", 8).fit(blocos)
+    b = Binarizer("termometro_quantis", 8, importancia=0.0).fit(blocos, y)
+    assert np.array_equal(a.transform(blocos), b.transform(blocos))
+    with pytest.raises(ValueError, match="precisa do alvo"):
+        Binarizer("termometro_quantis", 8, importancia=1.0).fit(blocos)
+    with pytest.raises(ValueError, match="so valem para os termometros"):
+        Binarizer("onehot_quantis", 8, importancia=1.0)
+    with pytest.raises(ValueError, match=">= 0"):
+        Binarizer("termometro_linear", 8, importancia=-1.0)
