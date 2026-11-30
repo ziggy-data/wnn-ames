@@ -21,14 +21,19 @@ wnn-ames/
 ├── .github/workflows/testes.yml  # CI: ruff, pytest e notebook no Windows (3.14) e no Linux (3.13)
 ├── configs/
 │   ├── experimento.toml   # experimento completo (10 x 5-fold, grades completas)
+│   ├── trabalhos_futuros.toml # extensões da ReW no protocolo completo (mesmos folds)
 │   └── rapido.toml        # teste do ambiente em ~1 min (números NÃO vão para o relatório)
 ├── data/LEIA-ME.md        # onde colocar o CSV do Kaggle
 ├── docs/
-│   ├── proximos-passos.md # triagem das ideias dos próximos passos (exploratório)
+│   ├── roteiro.md         # plano: reproduzir e estender o artigo da ReW (fases e andamento)
+│   ├── resumo-extensoes.md # resumo de tudo o que veio depois da entrega
+│   ├── protocolo-artigo.md # o protocolo do artigo no Ames
+│   ├── trabalhos-futuros.md # triagens e protocolo completo dos trabalhos futuros
+│   ├── online.md          # aprendizado online (prequencial)
+│   ├── proximos-passos.md # primeira triagem dos próximos passos
 │   └── relatos-wisardpkg.md # rascunhos de issues para a wisardpkg (não enviados)
-├── experimentos/
-│   ├── proximos_passos.py   # triagem: calibração, comitê, minOne, bits por importância
-│   └── reproducoes_wisardpkg.py # reproduções mínimas dos relatos
+├── experimentos/          # scripts exploratórios: protocolo do artigo, triagens, online,
+│                          #   conferência da ReW em numpy, reproduções dos relatos, comparação
 ├── notebooks/relatorio.ipynb
 ├── results/experimento/   # execução de referência do relatório (as outras ficam fora do git)
 ├── tests/                 # pytest: dados, configuração, binarização, wrappers da wisardpkg, estatística,
@@ -36,9 +41,10 @@ wnn-ames/
 ├── wnn_ames/
 │   ├── data.py            # carga e limpeza (aceita o CSV do De Cock e o train.csv do Kaggle)
 │   ├── preprocess.py      # imputação + indicadores + one-hot, ajustados só no treino do fold
-│   ├── binarize.py        # termômetro linear, termômetro por quantis, one-hot por quantis
+│   ├── binarize.py        # termômetros linear e por quantis, one-hot por quantis, bits por importância
 │   ├── wnn.py             # wrappers fail-fast da ReW e da ClusReW (mapeamento com semente)
-│   ├── rew.py             # ReW em numpy: mesmas predições da wisardpkg, votos por RAM, médias novas, treino incremental
+│   ├── rew.py             # ReW em numpy: mesmas predições da wisardpkg, votos, leave-one-out, treino incremental
+│   ├── extensoes.py       # calibração LOO, Ridge + ReW nos resíduos, boosting de ReWs, ClusReW própria
 │   ├── models.py          # modelos comparados e grades de hiperparâmetros
 │   ├── protocol.py        # CV repetida + busca interna + métricas
 │   ├── stats.py           # t corrigido de Nadeau-Bengio, Holm, Friedman/Nemenyi
