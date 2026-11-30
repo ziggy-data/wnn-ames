@@ -65,11 +65,11 @@ com combinação, online, boosting) ficam possíveis e baratos.
   `partial_fit` em blocos igual ao `fit`; treino pelo menos tão rápido quanto o da biblioteca.
 
 ### Fase 2 — Alinhamento com o artigo
-- [ ] 2.1 Métricas pedidas na tese: erro médio (viés), mediana do erro absoluto, MSLE, além de RMSE,
+- [x] 2.1 Métricas pedidas na tese: erro médio (viés), mediana do erro absoluto, MSLE, além de RMSE,
       MAE e R² (em log e em US$).
-- [ ] 2.2 Baselines do artigo: n-tuple Regression Network (a ReW com média simples é o estimador de
+- [x] 2.2 Baselines do artigo: n-tuple Regression Network (a ReW com média simples é o estimador de
       Kolcz e Allinson) e GradientBoosting do scikit-learn.
-- [ ] 2.3 Protocolo do artigo: divisão 2/3–1/3 em 10 rodadas (com sementes diferentes), MAE, termômetro
+- [x] 2.3 Protocolo do artigo: divisão 2/3–1/3 em 10 rodadas (com sementes diferentes), MAE, termômetro
       de 5 a 30 bits igual para todas as variáveis, one-hot nas categóricas, busca de tupla. Rodar no
       Ames completo e, se houver o `train.csv` do Kaggle, no subconjunto que o artigo usou.
 - **Critério:** tabela "protocolo do artigo × nosso protocolo" com os mesmos modelos e discussão das
@@ -102,7 +102,7 @@ com combinação, online, boosting) ficam possíveis e baratos.
 
 ### Fase 6 — Relatório
 - [ ] 6.1 Notebook: reprodução do artigo, extensões, online, limitações; slides.
-- [ ] 6.2 Relatos da wisardpkg revisados com a saída do build do Windows.
+- [x] 6.2 Relatos da wisardpkg revisados com a saída do build do Windows.
 - [ ] 6.3 Mensagem para a professora: escala do alvo, divisão e versão da wisardpkg usadas no artigo.
 
 ## O que depende do Reinaldo
@@ -117,3 +117,5 @@ com combinação, online, boosting) ficam possíveis e baratos.
 | 29/11/2026 | Triagem dos próximos passos | `docs/proximos-passos.md` |
 | 29/11/2026 | Relatos da wisardpkg | `docs/relatos-wisardpkg.md` |
 | 30/11/2026 | Fase 1: ReW em numpy | igual à biblioteca no Ames (simples e harmônica bit a bit; potência e exponencial até 1 ULP), ~2× mais rápida, metade da memória |
+| 30/11/2026 | Fase 2: métricas, GradientBoosting, protocolo do artigo | `docs/protocolo-artigo.md`: ReW bate a n-tuple; ClusReW piora a ReW (contra o artigo); grade do artigo corta a ReW na borda |
+| 30/11/2026 | Relatos conferidos no Windows | mesma saída; vazamento da ClusReW maior (+110 MB) |

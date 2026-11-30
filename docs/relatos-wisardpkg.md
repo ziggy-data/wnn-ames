@@ -4,9 +4,10 @@
 Comportamentos da `wisardpkg` (branch develop, commit `c51b395`, versão 2.0.0a7) encontrados neste
 trabalho, prontos para virar issues em <https://github.com/IAZero/wisardpkg/issues> ou para levar à
 Profa. Priscila. **Nada foi enviado.** Cada item tem a reprodução mínima em
-`experimentos/reproducoes_wisardpkg.py` (saída abaixo: Linux, Python 3.13, gcc 13; o build do Windows
-com MSVC 14.52 dá os mesmos valores nos itens que dependem de aritmética) e o trecho do fonte onde
-está a causa, conferido no commit `c51b395`.
+`experimentos/reproducoes_wisardpkg.py` (saída abaixo: Linux, Python 3.13, gcc 13) e o trecho do fonte
+onde está a causa, conferido no commit `c51b395`. No Windows (Python 3.14.3, MSVC 14.52) a saída é a
+mesma em todos os itens, menos o tamanho do vazamento do item 6: +110 MB em vez de +57 MB (o alocador
+de memória é outro).
 
 Os textos das issues estão em inglês, como o repositório da biblioteca. Os itens 1, 5 e 6 afetam
 diretamente quem usa ReW/ClusReW; os demais são casos de borda.

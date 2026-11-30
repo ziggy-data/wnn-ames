@@ -12,6 +12,14 @@
   wisardpkg (testes de igualdade e `experimentos/conferir_rew_numpy.py`), votos por RAM, "sem voto"
   pela contagem, `partial_fit` e médias novas ou corrigidas. As funções de mapeamento e validação
   passaram de `wnn.py` para `rew.py` (`wnn.py` continua exportando os mesmos nomes).
+- Métricas novas no protocolo: viés, mediana do erro absoluto, MSLE e MAPE; baseline
+  `gradient_boosting` (o GradientBoost do artigo).
+- Protocolo do artigo (`experimentos/protocolo_artigo.py`, resultados em `docs/protocolo-artigo.md`):
+  10 divisões 2/3–1/3 com a grade do artigo, escolha no teste contra escolha honesta.
+- Bits por importância no `Binarizer` (`importancia` na grade da ReW) e, na ReW em numpy,
+  predição leave-one-out exata, esquecimento (`decay`) e média aritmética.
+- Extensões da ReW (`wnn_ames/extensoes.py`): calibração no leave-one-out, ReW nos resíduos de um
+  Ridge e boosting de ReWs.
 
 ## 0.2.0 — 29/11/2026
 
