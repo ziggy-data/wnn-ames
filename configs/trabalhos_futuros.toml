@@ -1,0 +1,67 @@
+# wnn-ames/configs/trabalhos_futuros.toml
+# Trabalhos futuros do artigo da ReW no protocolo completo (fase 3 do roteiro): mesmos 50 folds
+# externos e mesma semente do experimento principal (configs/experimento.toml), entao os resultados
+# pareiam fold a fold com results/experimento. Grade das ReWs reduzida a regiao que a busca do
+# experimento principal escolheu (512 bits e tupla 40 em 43 de 50 folds).
+
+[dados]
+caminho = "data/AmesHousing.csv"
+remover_area_acima_de = 4000
+
+[protocolo]
+folds = 5
+repeticoes = 10
+folds_internos = 3
+semente = 2026
+
+[execucao]
+workers = 6
+tarefas_por_processo = 4
+saida = "results/trabalhos_futuros"
+
+[wnn]
+sem_voto = "media_treino"
+
+[modelos.ridge]
+tipo = "ridge"
+alphas = [0.01, 0.0215, 0.0464, 0.1, 0.215, 0.464, 1.0, 2.15, 4.64, 10.0, 21.5, 46.4, 100.0, 215.0, 464.0, 1000.0]
+
+# ReW em numpy com bits por importancia na busca (importancia 0 = a ReW do experimento principal)
+[modelos.rew_quantis_imp]
+tipo = "rew"
+backend = "numpy"
+codificacao = "termometro_quantis"
+bits = [256, 512]
+tupla = [32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial", "aritmetica", "mediana"]
+importancia = [0.0, 2.0]
+
+# ReW + calibracao isotonica nas predicoes leave-one-out do treino
+[modelos.rew_calibrada]
+tipo = "rew_calibrada"
+codificacao = "termometro_quantis"
+bits = [256, 512]
+tupla = [32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+importancia = [0.0, 2.0]
+calibracao = "isotonica"
+
+# Ridge + lambda * ReW nos residuos fora da amostra do Ridge
+[modelos.rew_residuo]
+tipo = "rew_residuo"
+codificacao = "termometro_quantis"
+bits = [256, 512]
+tupla = [32, 40, 48]
+media = ["simples", "aritmetica", "mediana"]
+alphas = [0.01, 0.0215, 0.0464, 0.1, 0.215, 0.464, 1.0, 2.15, 4.64, 10.0, 21.5, 46.4, 100.0, 215.0, 464.0, 1000.0]
+
+# boosting de ReWs (estagios como variante de predicao: um treino com 10 estagios)
+[modelos.rew_boost]
+tipo = "rew_boost"
+codificacao = "termometro_quantis"
+bits = [512]
+tupla = [40]
+media = ["simples"]
+estagios = [1, 2, 3, 5, 10]
+eta = [0.5]
+importancia = [0.0, 2.0]

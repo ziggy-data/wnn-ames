@@ -29,6 +29,7 @@ from sklearn.preprocessing import StandardScaler
 
 from .binarize import ENCODINGS, Binarizer
 from .preprocess import AmesPreprocessor
+from .extensoes import CALIBRACOES, SIGNED_MEANS, ReWBoost, ReWCalibrada, ReWResiduo
 from .rew import NUMPY_MEANS, ReWNumpy
 from .wnn import MEANS, UNSUPPORTED_MEANS, CReWRegressor, ReWRegressor
 
@@ -304,6 +305,103 @@ class CReWSpec(_WNNSpec):
         return FittedWNN(prep, binz, modelo)
 
 
+class _ExtensaoSpec(_WNNSpec):
+    """Base das extensoes da ReW (extensoes.py): ReW em numpy, codificacao fixa, grade de bits, tupla e
+    (opcional) importancia; medias como variantes de predicao quando a extensao permite."""
+    chaves: set[str] = set()
+    medias_com_sinal = False
+
+    def __init__(self, name, numeric, categorical, opts, no_vote):
+        super().__init__(name, numeric, categorical, opts, no_vote)
+        _check_keys(name, opts, {"codificacao", "bits", "tupla", "media", *self.chaves}, {"importancia"})
+        if opts["codificacao"] not in ENCODINGS:
+            raise ValueError(f"[modelos.{name}] codificacao desconhecida; use {ENCODINGS}")
+        self.encoding = opts["codificacao"]
+        self.means = _check_means(name, opts["media"], "numpy")
+        if self.medias_com_sinal:
+            ruins = [m for m in self.means if m not in SIGNED_MEANS]
+            if ruins:
+                raise ValueError(f"[modelos.{name}] medias {ruins} nao servem para residuos; use {list(SIGNED_MEANS)}")
+        self.importancias = [float(g) for g in opts.get("importancia", [0.0])]
+
+    def _grade(self, **extra):
+        return _grid(bits=self.opts["bits"], tupla=self.opts["tupla"], importancia=self.importancias, **extra)
+
+    def _binarizar(self, X, y, fit_params):
+        return self._binarize_fit(X, self.encoding, int(fit_params["bits"]), y, float(fit_params["importancia"]))
+
+
+class ReWCalibradaSpec(_ExtensaoSpec):
+    """ReW + calibracao (isotonica ou linear) nas predicoes leave-one-out do treino."""
+    chaves = {"calibracao"}
+
+    def __init__(self, name, numeric, categorical, opts, no_vote):
+        super().__init__(name, numeric, categorical, opts, no_vote)
+        if opts["calibracao"] not in CALIBRACOES:
+            raise ValueError(f"[modelos.{name}] calibracao desconhecida; use {CALIBRACOES}")
+
+    def candidates(self, context):
+        return [Candidate(g, tuple({"media": m} for m in self.means)) for g in self._grade()]
+
+    def fit(self, X, y, fit_params, seed):
+        prep, binz, B = self._binarizar(X, y, fit_params)
+        modelo = ReWCalibrada(int(fit_params["tupla"]), self.means, metodo=self.opts["calibracao"], seed=seed,
+                              no_vote=self.no_vote).fit(B, y)
+        return FittedWNN(prep, binz, modelo)
+
+
+class ReWResiduoSpec(_ExtensaoSpec):
+    """Ridge + lambda * ReW treinada nos residuos fora da amostra do Ridge."""
+    chaves = {"alphas"}
+    medias_com_sinal = True
+
+    def candidates(self, context):
+        return [Candidate(g, tuple({"media": m} for m in self.means)) for g in self._grade()]
+
+    def fit(self, X, y, fit_params, seed):
+        prep, binz, B = self._binarizar(X, y, fit_params)
+        modelo = ReWResiduo(int(fit_params["tupla"]), self.means, self.opts["alphas"], seed=seed,
+                            no_vote=self.no_vote).fit(prep.transform(X), B, y)
+        return FittedWNN(prep, binz, modelo)
+
+    def predict(self, fitted, X, predict_params):
+        B = fitted.binarizer.transform(fitted.prep.transform_blocks(X))
+        p = fitted.model.predict(fitted.prep.transform(X), B, mean=predict_params.get("media"))
+        fitted.extras["sem_voto"] = fitted.model.last_no_vote_
+        fitted.extras["n_predito"] = fitted.model.last_n_
+        return p
+
+
+class ReWBoostSpec(_ExtensaoSpec):
+    """Boosting de ReWs; o numero de estagios e variante de predicao (um treino com o maximo)."""
+    chaves = {"estagios", "eta"}
+    medias_com_sinal = True
+
+    def __init__(self, name, numeric, categorical, opts, no_vote):
+        super().__init__(name, numeric, categorical, opts, no_vote)
+        self.estagios = sorted(int(m) for m in opts["estagios"])
+        if not self.estagios or self.estagios[0] < 1:
+            raise ValueError(f"[modelos.{name}] estagios precisa ser lista de inteiros >= 1")
+
+    def candidates(self, context):
+        variantes = tuple({"estagios": m} for m in self.estagios)
+        return [Candidate(g, variantes) for g in self._grade(eta=[float(e) for e in self.opts["eta"]],
+                                                            media=self.means)]
+
+    def fit(self, X, y, fit_params, seed):
+        prep, binz, B = self._binarizar(X, y, fit_params)
+        modelo = ReWBoost(int(fit_params["tupla"]), estagios=self.estagios[-1], eta=float(fit_params["eta"]),
+                          mean=fit_params["media"], seed=seed, no_vote=self.no_vote).fit(B, y)
+        return FittedWNN(prep, binz, modelo)
+
+    def predict(self, fitted, X, predict_params):
+        B = fitted.binarizer.transform(fitted.prep.transform_blocks(X))
+        p = fitted.model.predict(B, estagios=predict_params.get("estagios"))
+        fitted.extras["sem_voto"] = fitted.model.last_no_vote_
+        fitted.extras["n_predito"] = fitted.model.last_n_
+        return p
+
+
 SPECS = {
     "media": MeanSpec,
     "ridge": RidgeSpec,
@@ -313,6 +411,9 @@ SPECS = {
     "mlp": MLPSpec,
     "rew": ReWSpec,
     "crew": CReWSpec,
+    "rew_calibrada": ReWCalibradaSpec,
+    "rew_residuo": ReWResiduoSpec,
+    "rew_boost": ReWBoostSpec,
 }
 
 

@@ -95,3 +95,39 @@ def test_rew_numpy_escolhe_e_prediz_como_a_biblioteca(tmp_path, ames_like_csv):
         assert rew_b[coluna].tolist() == rew_n[coluna].tolist()
     for coluna in ("rmse", "mae", "r2"):
         assert rew_n[coluna].tolist() == pytest.approx(rew_b[coluna].tolist(), rel=1e-12)
+
+
+def test_extensoes_da_rew_rodam_no_protocolo(tmp_path, ames_like_csv):
+    csv, _ = ames_like_csv
+    base = CONFIG.split("[modelos.rew]")[0]
+    texto = base + """[modelos.rew_cal]
+tipo = "rew_calibrada"
+codificacao = "termometro_quantis"
+bits = [8]
+tupla = [8]
+media = ["simples", "exponencial"]
+calibracao = "isotonica"
+importancia = [0.0, 2.0]
+
+[modelos.rew_res]
+tipo = "rew_residuo"
+codificacao = "termometro_quantis"
+bits = [8]
+tupla = [8]
+media = ["simples", "aritmetica"]
+alphas = [1.0, 10.0]
+
+[modelos.rew_boost]
+tipo = "rew_boost"
+codificacao = "termometro_quantis"
+bits = [8]
+tupla = [8]
+media = ["simples"]
+estagios = [1, 3]
+eta = [0.5]
+"""
+    r = _rodar(tmp_path, csv, "extensoes", "--serial", texto=texto)
+    assert sorted(r["modelo"].unique()) == ["media", "rew_boost", "rew_cal", "rew_res", "ridge"]
+    assert r["rmse"].notna().all() and (r["rmse"] > 0).all()
+    assert set(r.loc[r.modelo == "rew_boost", "param_estagios"]) <= {1.0, 3.0}
+    assert set(r.loc[r.modelo == "rew_cal", "param_importancia"]) <= {0.0, 2.0}
