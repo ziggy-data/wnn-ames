@@ -81,12 +81,14 @@ com combinação, online, boosting) ficam possíveis e baratos.
 - [ ] 3.2 Novas políticas para o y parcial: ReW sobre os resíduos de um Ridge; gradient boosting com
       ReW (M estágios, encolhimento η); calibração isotônica fora da amostra. H: reduzem o encolhimento
       e o viés nas pontas.
-- [ ] 3.3 Outras médias: mediana correta, média aparada, RAMs ponderadas pela contagem (kernel).
-      H: médias robustas ou ponderadas reduzem o erro.
+- [x] 3.3 Outras médias: mediana correta, média aparada, RAMs ponderadas pela contagem (kernel).
+      H: médias robustas ou ponderadas reduzem o erro. **Resultado: não; nenhuma bate a exponencial.**
 - [ ] 3.4 ClusReW própria: mapeamento e tupla por discriminador, predição combinando os discriminadores
       (média ponderada pelos scores) contra o vencedor único. H: a combinação supera o vencedor único.
-- [ ] 3.5 Ensembles como a tese pede (bootstrap, poda por OOB, membros diversos). H: pouco ganho,
+- [x] 3.5 Ensembles como a tese pede (bootstrap, poda por OOB, membros diversos). H: pouco ganho,
       porque a variância do mapeamento não é a fonte principal de erro; só se 3.2 não resolver.
+      **Resultado: o comitê de mapeamentos não ganhou (−0,0013, n.s.) e o boosting de 3.2 resolve o
+      viés; bagging não foi adiante.**
 
 ### Fase 4 — Aprendizado online
 - [x] 4.1 Ordem temporal da venda (2006–2010, atravessa 2008) e avaliação prequencial: cada mês é
@@ -120,3 +122,4 @@ com combinação, online, boosting) ficam possíveis e baratos.
 | 30/11/2026 | Fase 2: métricas, GradientBoosting, protocolo do artigo | `docs/protocolo-artigo.md`: ReW bate a n-tuple; ClusReW piora a ReW (contra o artigo); grade do artigo corta a ReW na borda |
 | 30/11/2026 | Relatos conferidos no Windows | mesma saída; vazamento da ClusReW maior (+110 MB) |
 | 30/11/2026 | Fase 4: online prequencial | `docs/online.md`: ReW online a 0,002 da retreinada com 1/6 do custo; esquecimento sem efeito (preços estáveis); Ridge/XGBoost estáticos ainda erram menos |
+| 30/11/2026 | Fase 3: triagem dos trabalhos futuros | `docs/trabalhos-futuros.md`: Ridge + ReW nos resíduos 0,1116 (bate o Ridge, empata com o XGBoost); boosting de ReWs 0,1416; calibração LOO = 5 folds com 1/3 do custo |
