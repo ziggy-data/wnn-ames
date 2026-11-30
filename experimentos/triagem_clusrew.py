@@ -57,7 +57,7 @@ def tarefa(rep: int, fold: int, idx_treino: list[int], idx_teste: list[int]) -> 
     tamanhos = {}
     for k, (iguais, variadas) in GRUPOS.items():
         for nome_t, tuplas in (("t40", iguais), ("tvar", variadas)):
-            modelo = ClusReWNumpy(tuplas, mean=MEDIA, seed=semente, min_exemplos=20).fit(prep.transform(Xtr), Btr, ytr)
+            modelo = ClusReWNumpy(tuplas, mean=MEDIA, seed=semente, min_exemplos=5).fit(prep.transform(Xtr), Btr, ytr)
             tamanhos[f"k{k}_{nome_t}"] = modelo.tamanhos_
             for nome_b, beta in BETAS.items():
                 pred[f"k{k}_{nome_t}_{nome_b}"] = modelo.predict(Bte, beta=beta)
@@ -121,7 +121,10 @@ def main(argv=None) -> int:
                 log.info("[%2d/%d] rep %d fold %d  rew %.4f  k3_tvar: b0 %+.4f  vencedor %+.4f", i, len(splits),
                          s.rep, s.fold, v["rew"]["rmse"], v["k3_tvar_b0"]["rmse"] - v["rew"]["rmse"],
                          v["k3_tvar_vencedor"]["rmse"] - v["rew"]["rmse"])
-    except (pool.TarefaFalhou, pool.ExecucaoTravada) as exc:
+    except pool.TarefaFalhou as exc:   # o traceback do processo vem em exc.detalhe
+        log.error("FALHA no fold %d/%d:\n%s", exc.tarefa.rep, exc.tarefa.fold, exc.detalhe)
+        return 1
+    except pool.ExecucaoTravada as exc:
         log.error("execucao interrompida: %s", exc)
         return 1
     resumo = resumir(registros)

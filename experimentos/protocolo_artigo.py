@@ -275,7 +275,10 @@ def main(argv=None) -> int:
             heranca = _heranca_crew(registros)
             fase2 = [(r, "crew", heranca[r]) for r in range(args.rodadas)]
             registros += _rodar(fase2, args.processos, 1, caminho, arquivo)   # 1 tarefa por processo: vazamento
-        except (pool.TarefaFalhou, pool.ExecucaoTravada) as exc:
+        except pool.TarefaFalhou as exc:   # o traceback do processo vem em exc.detalhe
+            log.error("execucao interrompida: %s\n%s", exc, exc.detalhe)
+            return 1
+        except pool.ExecucaoTravada as exc:
             log.error("execucao interrompida: %s", exc)
             return 1
     esc = escolhas(registros)

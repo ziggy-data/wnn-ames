@@ -227,7 +227,10 @@ def main(argv=None) -> int:
                              v["imp2_calib_iso_loo"]["rmse"] - v[BASE]["rmse"],
                              v["residuo_aritmetica"]["rmse"] - v[BASE]["rmse"],
                              v["boost10"]["rmse"] - v[BASE]["rmse"], v["ridge"]["rmse"])
-        except (pool.TarefaFalhou, pool.ExecucaoTravada) as exc:
+        except pool.TarefaFalhou as exc:   # o traceback do processo vem em exc.detalhe
+            log.error("FALHA no fold %d/%d:\n%s", exc.tarefa.rep, exc.tarefa.fold, exc.detalhe)
+            return 1
+        except pool.ExecucaoTravada as exc:
             log.error("execucao interrompida: %s", exc)
             return 1
     repeticoes = len({r["rep"] for r in registros})
