@@ -1,0 +1,118 @@
+<!-- wnn-ames/docs/roteiro.md -->
+# Roteiro: reproduzir e estender o artigo da ReW
+
+Plano de trabalho a partir de 29/11/2026. Cada etapa termina com testes, ruff, uma entrada no
+CHANGELOG e um commit na branch `desenvolvimento`. O `main` continua sendo a versão entregue
+(v0.2.0); o merge no `main` é decisão do Reinaldo, pelo pull request.
+
+## Base
+
+- **Artigo:** Lusquino Filho, L. A. D. et al. Extending the weightless WiSARD classifier for
+  regression. *Neurocomputing* 416, 280–291, 2020. ReW e ClusReW na produção de óleo de palma
+  (KDD18) e em três datasets clássicos de regressão.
+- **Origem:** Lusquino Filho et al. Prediction of palm oil production with an enhanced n-tuple
+  regression network. ESANN 2019.
+- **Tese do primeiro autor** (PESC/COPPE/UFRJ, 2021), capítulo 5: o mesmo estudo ampliado, com
+  House Prices (o `train.csv` do Kaggle, 1.460 casas do Ames), Parkinson's Telemonitoring e CalCOFI,
+  e ensembles de ReW (ingênuo, bagging, boosting).
+
+Protocolo do artigo, pelo que deu para ler: uma divisão treino/teste (973/480 no House Prices),
+10 rodadas, só MAE, termômetro de 5 a 30 bits igual para todas as variáveis numéricas, one-hot nas
+categóricas, baselines n-tuple Regression Network, GradientBoost e XGBoost. No House Prices:
+ReW 0,278 ± 0 (mediana), ClusReW 0,194 ± 0, n-tuple 0,302 ± 0; a escala do alvo não aparece no
+texto.
+
+Trabalhos futuros listados no artigo do ESANN e na tese: outros datasets; novas políticas de
+atualização do y parcial; tupla diferente (e suavização) por discriminador da ClusReW; políticas de
+predição da ClusReW que combinem os discriminadores; outras médias e kernels; outras combinações de
+pré-processamento (o termômetro não foi ajustado por variável "por falta de tempo"); ensembles com
+bootstrap, poda e membros diversos (AdaBoost); mais métricas (erro médio, MSLE, desvio absoluto
+mediano, R²); comparação com modelos profundos; aprendizado online (palavra-chave do artigo).
+
+## Regras de trabalho
+
+- **Hipótese e critério antes de rodar.** Cada experimento novo diz o que espera e o que conta como
+  sucesso antes de ver o resultado. Triagem (configuração fixa, mesmos folds) separa o que vale a
+  pena; só o que passa vai para o protocolo completo (10 × 5-fold, busca interna, t corrigido + Holm).
+- **Critério de passagem da triagem:** Δ RMSE < 0 com IC 95% inteiro abaixo de zero e p de Holm < 0,05.
+- **A referência não muda.** `results/experimento` continua reproduzível com a wisardpkg; experimentos
+  novos gravam em pastas próprias.
+- **Fail-fast, sementes e baseline** em tudo, como no resto do projeto.
+- **Rodadas longas:** primeiro a configuração rápida; o experimento completo roda no PC (Ryzen 9,
+  4+ processos) quando a ponte estiver disponível, senão no contêiner (2 processos).
+
+## Fases
+
+### Fase 0 — Versionamento
+- [ ] Repositório privado no GitHub (o Reinaldo cria) e acesso para esta sessão.
+- [ ] Push de `main`, das tags `v0.1.0` e `v0.2.0` e de `desenvolvimento`; CI verde.
+- [ ] Pull request `desenvolvimento` → `main` em rascunho, para revisão.
+
+### Fase 1 — ReW própria em numpy
+Motivo: a wisardpkg não expõe os votos por RAM, tem bugs nas médias e vaza memória na ClusReW. Com
+uma ReW própria e comprovadamente igual à da biblioteca, os trabalhos futuros (médias novas, ClusReW
+com combinação, online, boosting) ficam possíveis e baratos.
+- [ ] 1.1 `wnn_ames/rew.py`: mesma semântica da wisardpkg (bit j da tupla vale 2^j no endereço,
+      contadores e somas acumulados na ordem do treino, minZero/minOne, médias da biblioteca no modo
+      compatível, inclusive a exponencial com o +1).
+- [ ] 1.2 Médias corrigidas e novas: exponencial sem o +1, mediana correta, geométrica por logaritmos,
+      média aparada.
+- [ ] 1.3 Votos por RAM expostos; "sem voto" detectado pela contagem, não pelo 0,0.
+- [ ] 1.4 `partial_fit` incremental, com o mesmo resultado de treinar tudo de uma vez.
+- [ ] 1.5 Integração: `backend = "numpy"` na ReW das configurações (o padrão continua `wisardpkg`).
+- **Critério:** predições iguais às da wisardpkg em dados sintéticos e no Ames, para várias tuplas,
+  médias e minZero/minOne (simples e harmônica bit a bit; potência e exponencial até 1e-12 relativo);
+  `partial_fit` em blocos igual ao `fit`; treino pelo menos tão rápido quanto o da biblioteca.
+
+### Fase 2 — Alinhamento com o artigo
+- [ ] 2.1 Métricas pedidas na tese: erro médio (viés), mediana do erro absoluto, MSLE, além de RMSE,
+      MAE e R² (em log e em US$).
+- [ ] 2.2 Baselines do artigo: n-tuple Regression Network (a ReW com média simples é o estimador de
+      Kolcz e Allinson) e GradientBoosting do scikit-learn.
+- [ ] 2.3 Protocolo do artigo: divisão 2/3–1/3 em 10 rodadas (com sementes diferentes), MAE, termômetro
+      de 5 a 30 bits igual para todas as variáveis, one-hot nas categóricas, busca de tupla. Rodar no
+      Ames completo e, se houver o `train.csv` do Kaggle, no subconjunto que o artigo usou.
+- **Critério:** tabela "protocolo do artigo × nosso protocolo" com os mesmos modelos e discussão das
+  diferenças (variância zero entre rodadas, mediana, escala do alvo).
+
+### Fase 3 — Trabalhos futuros do artigo
+- [ ] 3.1 Termômetro ajustado por variável: bits ∝ |Spearman|^γ, γ ∈ {0, 1, 2} na busca interna.
+      H: menor RMSE sem custo extra (a triagem deu −0,007).
+- [ ] 3.2 Novas políticas para o y parcial: ReW sobre os resíduos de um Ridge; gradient boosting com
+      ReW (M estágios, encolhimento η); calibração isotônica fora da amostra. H: reduzem o encolhimento
+      e o viés nas pontas.
+- [ ] 3.3 Outras médias: mediana correta, média aparada, RAMs ponderadas pela contagem (kernel).
+      H: médias robustas ou ponderadas reduzem o erro.
+- [ ] 3.4 ClusReW própria: mapeamento e tupla por discriminador, predição combinando os discriminadores
+      (média ponderada pelos scores) contra o vencedor único. H: a combinação supera o vencedor único.
+- [ ] 3.5 Ensembles como a tese pede (bootstrap, poda por OOB, membros diversos). H: pouco ganho,
+      porque a variância do mapeamento não é a fonte principal de erro; só se 3.2 não resolver.
+
+### Fase 4 — Aprendizado online
+- [ ] 4.1 Ordem temporal da venda (2006–2010, atravessa 2008) e avaliação prequencial: cada mês é
+      previsto antes de entrar no treino.
+- [ ] 4.2 ReW atualizada casa a casa (`partial_fit`) contra Ridge e XGBoost retreinados todo mês e
+      contra modelos treinados só no início; erro por período e custo acumulado de atualização.
+- H: a ReW se atualiza com custo muito menor e acompanha a mudança de preço; o XGBoost retreinado
+  continua mais preciso.
+
+### Fase 5 — Generalização
+- [ ] 5.1 Parkinson's Telemonitoring (UCI) e House Prices (Kaggle); dependem do download.
+- [ ] 5.2 Mesmo protocolo e Friedman + Nemenyi entre datasets (Demšar, 2006).
+
+### Fase 6 — Relatório
+- [ ] 6.1 Notebook: reprodução do artigo, extensões, online, limitações; slides.
+- [ ] 6.2 Relatos da wisardpkg revisados com a saída do build do Windows.
+- [ ] 6.3 Mensagem para a professora: escala do alvo, divisão e versão da wisardpkg usadas no artigo.
+
+## O que depende do Reinaldo
+- Criar o repositório no GitHub e dar acesso a esta sessão.
+- Baixar o `train.csv` do Kaggle House Prices e o Parkinson's Telemonitoring (UCI).
+- Conversar com a professora sobre os detalhes do artigo.
+- Decidir os merges no `main`.
+
+## Andamento
+| Data | Etapa | Resultado |
+|---|---|---|
+| 29/11/2026 | Triagem dos próximos passos | `docs/proximos-passos.md` |
+| 29/11/2026 | Relatos da wisardpkg | `docs/relatos-wisardpkg.md` |
