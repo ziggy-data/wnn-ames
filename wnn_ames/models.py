@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 from sklearn.compose import TransformedTargetRegressor
 from sklearn.dummy import DummyRegressor
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import RidgeCV
 from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
@@ -160,6 +160,25 @@ class XGBoostSpec(ModelSpec):
         return Pipeline([("prep", self._prep()), ("modelo", xgb)]).fit(X, y)
 
 
+class GradientBoostingSpec(ModelSpec):
+    """GradientBoosting do scikit-learn: o 'GradientBoost' usado como baseline no artigo da ReW."""
+    kind = "baseline"
+
+    def __init__(self, name, numeric, categorical, opts):
+        super().__init__(name, numeric, categorical, opts)
+        _check_keys(name, opts, {"max_depth", "n_estimators", "learning_rate"}, {"subsample"})
+        self.grid = _grid(max_depth=opts["max_depth"], n_estimators=opts["n_estimators"])
+
+    def candidates(self, context):
+        return [Candidate(g) for g in self.grid]
+
+    def fit(self, X, y, fit_params, seed):
+        gb = GradientBoostingRegressor(learning_rate=float(self.opts["learning_rate"]),
+                                       subsample=float(self.opts.get("subsample", 1.0)),
+                                       random_state=seed, **fit_params)
+        return Pipeline([("prep", self._prep()), ("modelo", gb)]).fit(X, y)
+
+
 class MLPSpec(ModelSpec):
     kind = "baseline"
 
@@ -284,6 +303,7 @@ SPECS = {
     "ridge": RidgeSpec,
     "random_forest": RandomForestSpec,
     "xgboost": XGBoostSpec,
+    "gradient_boosting": GradientBoostingSpec,
     "mlp": MLPSpec,
     "rew": ReWSpec,
     "crew": CReWSpec,

@@ -22,6 +22,8 @@ NOMES = {
     "ridge": "Ridge",
     "random_forest": "Random Forest",
     "xgboost": "XGBoost",
+    "gradient_boosting": "GradientBoosting",
+    "ntrn_termo_quantis": "n-tuple Regression Network (quantis)",
     "mlp": "MLP",
     "rew_termo_linear": "ReW termometro linear",
     "rew_termo_quantis": "ReW termometro quantis",

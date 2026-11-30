@@ -54,6 +54,9 @@ def rmse(y, p) -> float:
 
 
 def metrics(y_log: np.ndarray, p_log: np.ndarray) -> dict[str, float]:
+    """Metricas em log(preco) e em US$. Alem de RMSE, MAE e R2, as que a tese do artigo da ReW pede:
+    erro medio (vies: > 0 superestima), mediana do erro absoluto e MSLE (sobre o preco, com log1p);
+    e o erro percentual absoluto medio (MAPE), comum em precos de imoveis."""
     e = y_log - p_log
     ss_res = float(np.sum(e ** 2))
     ss_tot = float(np.sum((y_log - y_log.mean()) ** 2))
@@ -64,6 +67,12 @@ def metrics(y_log: np.ndarray, p_log: np.ndarray) -> dict[str, float]:
         "r2": 1.0 - ss_res / ss_tot,
         "mae_usd": float(np.mean(np.abs(preco - preco_p))),
         "rmse_usd": float(np.sqrt(np.mean((preco - preco_p) ** 2))),
+        "vies": float(np.mean(p_log - y_log)),
+        "vies_usd": float(np.mean(preco_p - preco)),
+        "medae": float(np.median(np.abs(e))),
+        "medae_usd": float(np.median(np.abs(preco - preco_p))),
+        "msle": float(np.mean((np.log1p(preco) - np.log1p(preco_p)) ** 2)),
+        "mape": float(np.mean(np.abs(preco - preco_p) / preco)),
     }
 
 
