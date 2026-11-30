@@ -20,6 +20,7 @@
   predição leave-one-out exata, esquecimento (`decay`) e média aritmética.
 - Extensões da ReW (`wnn_ames/extensoes.py`): calibração no leave-one-out, ReW nos resíduos de um
   Ridge e boosting de ReWs.
+- Avaliação online prequencial (`experimentos/online_prequencial.py`, resultados em `docs/online.md`).
 
 ## 0.2.0 — 29/11/2026
 

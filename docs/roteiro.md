@@ -89,9 +89,9 @@ com combinação, online, boosting) ficam possíveis e baratos.
       porque a variância do mapeamento não é a fonte principal de erro; só se 3.2 não resolver.
 
 ### Fase 4 — Aprendizado online
-- [ ] 4.1 Ordem temporal da venda (2006–2010, atravessa 2008) e avaliação prequencial: cada mês é
+- [x] 4.1 Ordem temporal da venda (2006–2010, atravessa 2008) e avaliação prequencial: cada mês é
       previsto antes de entrar no treino.
-- [ ] 4.2 ReW atualizada casa a casa (`partial_fit`) contra Ridge e XGBoost retreinados todo mês e
+- [x] 4.2 ReW atualizada casa a casa (`partial_fit`) contra Ridge e XGBoost retreinados todo mês e
       contra modelos treinados só no início; erro por período e custo acumulado de atualização.
 - H: a ReW se atualiza com custo muito menor e acompanha a mudança de preço; o XGBoost retreinado
   continua mais preciso.
@@ -119,3 +119,4 @@ com combinação, online, boosting) ficam possíveis e baratos.
 | 30/11/2026 | Fase 1: ReW em numpy | igual à biblioteca no Ames (simples e harmônica bit a bit; potência e exponencial até 1 ULP), ~2× mais rápida, metade da memória |
 | 30/11/2026 | Fase 2: métricas, GradientBoosting, protocolo do artigo | `docs/protocolo-artigo.md`: ReW bate a n-tuple; ClusReW piora a ReW (contra o artigo); grade do artigo corta a ReW na borda |
 | 30/11/2026 | Relatos conferidos no Windows | mesma saída; vazamento da ClusReW maior (+110 MB) |
+| 30/11/2026 | Fase 4: online prequencial | `docs/online.md`: ReW online a 0,002 da retreinada com 1/6 do custo; esquecimento sem efeito (preços estáveis); Ridge/XGBoost estáticos ainda erram menos |
