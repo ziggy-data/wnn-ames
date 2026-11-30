@@ -383,16 +383,27 @@ class ReWNumpy:
 
     def predict_loo(self, B, y, mean: str | None = None) -> np.ndarray:
         """Predicao leave-one-out exata dos exemplos de treino (ver votes_loo)."""
+        return self.predict_from_votes(*self.votes_loo(B, y), mean=mean, contar=False)
+
+    def predict_from_votes(self, C: np.ndarray, S: np.ndarray, mean: str | None = None,
+                           contar: bool = True) -> np.ndarray:
+        """Media escolhida sobre votos ja calculados (votes ou votes_loo), com a politica de sem voto.
+        `contar` atualiza last_no_vote_/last_n_ (predicao no teste); o leave-one-out nao conta."""
         nome = check_mean(mean or self.mean)
-        C, S = self.votes_loo(B, y)
         p = calc_mean(nome, C, S)
         sem_voto = ~np.any(C != 0, axis=0)
-        if sem_voto.any():
+        n_sem = int(sem_voto.sum())
+        if contar:
+            self.mean_ = nome
+            self.last_no_vote_ = n_sem
+            self.last_n_ = len(p)
+        if n_sem:
             if self.no_vote == "erro":
-                raise NoVoteError(f"{int(sem_voto.sum())} exemplos sem voto no leave-one-out")
+                raise NoVoteError(f"{n_sem} de {len(p)} amostras sem voto de nenhuma RAM")
             p[sem_voto] = self.y_mean_
         if not np.all(np.isfinite(p)):
-            raise FloatingPointError(f"predicao leave-one-out nao finita com media '{nome}'")
+            raise FloatingPointError(
+                f"predicao nao finita ({int((~np.isfinite(p)).sum())} de {len(p)}) com media '{nome}'")
         return p
 
     def decay(self, fator: float) -> "ReWNumpy":
@@ -407,21 +418,8 @@ class ReWNumpy:
         return self
 
     def predict(self, B, mean: str | None = None) -> np.ndarray:
-        nome = check_mean(mean or self.mean)
-        C, S = self.votes(B)
-        p = calc_mean(nome, C, S)
-        sem_voto = ~np.any(C != 0, axis=0)
-        self.mean_ = nome
-        self.last_no_vote_ = int(sem_voto.sum())
-        self.last_n_ = len(p)
-        if self.last_no_vote_:
-            if self.no_vote == "erro":
-                raise NoVoteError(f"{self.last_no_vote_} de {len(p)} amostras sem voto de nenhuma RAM")
-            p[sem_voto] = self.y_mean_
-        if not np.all(np.isfinite(p)):
-            raise FloatingPointError(
-                f"predicao nao finita ({int((~np.isfinite(p)).sum())} de {len(p)}) com media '{nome}'")
-        return p
+        check_mean(mean or self.mean)
+        return self.predict_from_votes(*self.votes(B), mean=mean)
 
     # ---- tamanho ----
     def size_bytes(self) -> int:
