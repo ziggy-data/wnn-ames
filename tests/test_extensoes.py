@@ -4,7 +4,7 @@ boosting de ReWs, num problema sintetico com parte linear e parte nao linear."""
 import numpy as np
 import pytest
 
-from wnn_ames.extensoes import ReWBoost, ReWCalibrada, ReWResiduo
+from wnn_ames.extensoes import ClusReWNumpy, ReWBoost, ReWCalibrada, ReWResiduo
 from wnn_ames.rew import ReWNumpy
 
 ALPHAS = [0.01, 0.1, 1.0, 10.0, 100.0]
@@ -70,3 +70,21 @@ def test_boosting_de_rews_melhora_com_os_estagios():
         ReWBoost(16, estagios=2, eta=0.0)
     with pytest.raises(ValueError, match="alvo com sinal"):
         ReWBoost(16, estagios=2, eta=0.5, mean="exponencial")
+
+
+def test_clusrew_propria_combina_ou_escolhe_discriminadores():
+    (Z, B, y), (Zt, Bt, yt) = _problema()
+    um = ClusReWNumpy([16], mean="simples", seed=7).fit(Z, B, y)
+    unica = ReWNumpy(16, mean="simples", seed=7)
+    np.testing.assert_allclose(um.predict(Bt, beta=0.0), um.discriminadores_[0].predict(Bt))
+    tres = ClusReWNumpy([16, 12, 20], mean="simples", seed=7).fit(Z, B, y)
+    assert sum(tres.tamanhos_) == len(y) and len(tres.discriminadores_) == 3
+    assert [d.address_size for d in tres.discriminadores_] == [16, 12, 20]   # tupla por discriminador
+    for beta in (0.0, 1.0, 4.0, np.inf):
+        p = tres.predict(Bt, beta=beta)
+        assert p.shape == yt.shape and np.all(np.isfinite(p))
+    with pytest.raises(ValueError, match="beta"):
+        tres.predict(Bt, beta=-1.0)
+    with pytest.raises(ValueError, match="minimo"):
+        ClusReWNumpy([16] * 8, seed=7, min_exemplos=100).fit(Z, B, y)
+    assert unica.address_size == 16
