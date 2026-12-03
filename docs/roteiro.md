@@ -91,6 +91,18 @@ com combinação, online, boosting) ficam possíveis e baratos.
       **Resultado: o comitê de mapeamentos não ganhou (−0,0013, n.s.) e o boosting de 3.2 resolve o
       viés; bagging não foi adiante.**
 
+### Fase 3b — Controles do resultado principal (03/12/2026)
+O híbrido Ridge + ReW nos resíduos empatou com o XGBoost. Falta saber se o ganho é da ReW ou de
+qualquer corretor local. Triagem nos mesmos 50 folds, com os resíduos fora da amostra do mesmo Ridge
+para todos os corretores e o peso λ estimado fora da amostra (leave-one-out na ReW, OOB no Random
+Forest, 5 folds nos demais).
+- [ ] 3b.1 Corretores nos resíduos do Ridge: ReW (a configuração mais escolhida no protocolo completo),
+      kNN (k = 5, 10, 20), Random Forest e XGBoost.
+      H1: o kNN, também uma memória local, ganha parecido com a ReW (então o ganho não é específico da
+      rede sem peso). H2: Random Forest e XGBoost ganham mais que a ReW.
+- [ ] 3b.2 ReW nos resíduos do XGBoost. H3: não melhora o XGBoost (sobra pouco erro local).
+- **Critério:** t corrigido com Holm, como antes; comparar cada corretor com Ridge + ReW e com o Ridge.
+
 ### Fase 4 — Aprendizado online
 - [x] 4.1 Ordem temporal da venda (2006–2010, atravessa 2008) e avaliação prequencial: cada mês é
       previsto antes de entrar no treino.
