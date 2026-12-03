@@ -234,8 +234,10 @@ passo 1 custa 3× porque γ triplica a grade.
 3. **O passo 1 é peso, não resolução,** como na triagem: o total de bits é o mesmo, e as variáveis
    fortes, várias delas discretas (`overallqual` tem 10 níveis), recebem cópias dos limiares e passam a
    aparecer em mais RAMs. Sai de graça: treino, predição e memória ficam iguais.
-4. **A calibração muda o que a busca escolhe:** tuplas menores (24–32), que generalizam mais e deixam
-   o modelo menor e a predição mais rápida. O custo extra do treino (1,6×) é o leave-one-out.
+4. **A calibração muda o que a busca escolhe:** tuplas menores (24–32), que generalizam mais, e em
+   parte dos folds menos bits por variável (512 em 33 dos 50). É a escolha de menos bits que deixa o
+   modelo médio menor e a predição mais rápida (com 512 bits, a tupla 24 tem até mais RAMs que a 40). O
+   custo extra do treino (1,6×) é o leave-one-out.
 5. **Por que o comitê não ajuda:** os 5 mapeamentos erram parecido. O erro da ReW é sobretudo viés de
    encolhimento, e a média de várias ReWs só reduz a parte que é variância. Custa 4–5× em tudo.
 6. **Por que o minOne piora:** com termômetros, o endereço só com zeros quer dizer "abaixo de todos

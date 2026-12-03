@@ -49,7 +49,8 @@ na frente das outras fases (a 3b fica pausada).
 - [x] P.1 Os passos 1 a 4 no protocolo completo (`configs/proximos_passos.toml`), com hipóteses e
       critério escritos antes de rodar (`docs/proximos-passos.md`).
 - [x] P.2 Análise com as conferências que param (`experimentos/analise_proximos_passos.py`).
-- [ ] P.3 Slides novos com os resultados dos passos.
+- [x] P.3 Slides novos com os resultados dos passos (`proximos_passos_resultados.pptx`, 12 slides, fora do
+      repositório, como os slides de resultados).
 - [ ] P.4 Passo 5: publicar os relatos da wisardpkg (prontos em `docs/issues-wisardpkg/`; depende da
       conta do Reinaldo no GitHub).
 
