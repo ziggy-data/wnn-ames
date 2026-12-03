@@ -32,7 +32,8 @@ wnn-ames/
 │   ├── trabalhos-futuros.md # triagens e protocolo completo dos trabalhos futuros
 │   ├── online.md          # aprendizado online (prequencial)
 │   ├── proximos-passos.md # próximos passos aprovados: triagem e protocolo completo
-│   └── relatos-wisardpkg.md # rascunhos de issues para a wisardpkg (não enviados)
+│   ├── relatos-wisardpkg.md # relatos da wisardpkg: contexto e status
+│   └── issues-wisardpkg/  # as 8 issues prontas para publicar (reproduções independentes)
 ├── experimentos/          # scripts exploratórios: protocolo do artigo, triagens, online,
 │                          #   conferência da ReW em numpy, reproduções dos relatos, comparação
 ├── notebooks/relatorio.ipynb

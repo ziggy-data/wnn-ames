@@ -12,6 +12,11 @@ de memória é outro).
 Os textos das issues estão em inglês, como o repositório da biblioteca. Os itens 1, 5 e 6 afetam
 diretamente quem usa ReW/ClusReW; os demais são casos de borda.
 
+**Versão para publicar (03/12/2026):** `docs/issues-wisardpkg/`, uma issue por arquivo, cada uma com uma
+reprodução que roda sozinha (sem o código deste projeto, que os mantenedores não veem) e a saída obtida
+ao rodá-la. É o passo 5 dos próximos passos aprovados. O repositório da biblioteca não tinha nenhuma
+issue até essa data, e o `develop` continuava em `c51b395`.
+
 ```text
 $ python experimentos/reproducoes_wisardpkg.py
 wisardpkg 2.0.0a7
