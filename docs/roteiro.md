@@ -46,11 +46,12 @@ mediano, R²); comparação com modelos profundos; aprendizado online (palavra-c
 ### Prioridade — Próximos passos aprovados (03/12/2026)
 O plano aprovado pela professora são os cinco próximos passos do slide 11 dos resultados. Eles passam
 na frente das outras fases (a 3b fica pausada).
-- [ ] P.1 Os passos 1 a 4 no protocolo completo (`configs/proximos_passos.toml`), com hipóteses e
+- [x] P.1 Os passos 1 a 4 no protocolo completo (`configs/proximos_passos.toml`), com hipóteses e
       critério escritos antes de rodar (`docs/proximos-passos.md`).
-- [ ] P.2 Análise com as conferências que param (`experimentos/analise_proximos_passos.py`).
+- [x] P.2 Análise com as conferências que param (`experimentos/analise_proximos_passos.py`).
 - [ ] P.3 Slides novos com os resultados dos passos.
-- [ ] P.4 Passo 5: publicar os relatos da wisardpkg (depende da conta do Reinaldo no GitHub).
+- [ ] P.4 Passo 5: publicar os relatos da wisardpkg (prontos em `docs/issues-wisardpkg/`; depende da
+      conta do Reinaldo no GitHub).
 
 ### Fase 0 — Versionamento
 - [ ] Repositório privado no GitHub (o Reinaldo cria) e acesso para esta sessão.
@@ -148,3 +149,5 @@ Forest, 5 folds nos demais).
 | 30/11/2026 | Fase 3: triagem dos trabalhos futuros | `docs/trabalhos-futuros.md`: Ridge + ReW nos resíduos 0,1116 (bate o Ridge, empata com o XGBoost); boosting de ReWs 0,1416; calibração LOO = 5 folds com 1/3 do custo |
 | 30/11/2026 | Fase 3: ClusReW própria | combinação > vencedor único; nenhuma variante agrupada bate a ReW única |
 | 30/11/2026 | Fase 3: protocolo completo | Ridge + ReW nos resíduos 0,1111: bate o Ridge em 50/50 folds e empata com o XGBoost (0,1101, p = 0,51); boosting 0,1421, calibrada 0,1443, importância 0,1481 |
+| 03/12/2026 | Próximos passos aprovados no protocolo completo | `docs/proximos-passos.md`: passos 1 e 3 melhoram (1 + 3: 0,1440 contra 0,1547, viés nas pontas pela metade); comitê e minOne não; ReW em numpy = wisardpkg nos 50 folds |
+| 03/12/2026 | Passo 5: issues da wisardpkg | `docs/issues-wisardpkg/`: 8 issues com reprodução independente, prontas para publicar |

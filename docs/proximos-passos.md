@@ -3,8 +3,8 @@
 
 Teste rápido das ideias da seção "Próximos passos" dos slides de resultados, antes de decidir se
 alguma entra no protocolo completo. **Exploratório:** as variantes foram propostas depois de ver os
-resultados do experimento principal, e nada daqui foi para o pacote, para o notebook ou para o
-relatório.
+resultados do experimento principal. O resultado que vale para o relatório é o da seção
+"Protocolo completo (03/12/2026)", no fim deste documento.
 
 ```powershell
 python experimentos/proximos_passos.py --repeticoes 10 --processos 4 --saida results/proximos_passos
@@ -152,4 +152,103 @@ A análise grava as tabelas em `results/proximos_passos_protocolo/analise/`.
 
 ### Resultados
 
-(a preencher depois da rodada)
+Rodada no PC (Ryzen 9 7900, Windows, Python 3.14, 4 processos): 300 tarefas em 71 min, sem erro.
+A análise (`analise_console.log`) passou nas duas conferências: mesmos folds e mesmos exemplos de
+teste; e a ReW em numpy escolheu os mesmos hiperparâmetros da wisardpkg nos 50 folds, com predições
+iguais até 1,8·10⁻¹⁵ e o mesmo RMSE (0,15470). Ou seja, a comparação abaixo é contra exatamente a ReW
+dos slides.
+
+**Testes primários** (passo − ReW dos slides; t corrigido; Holm sobre as 5 comparações):
+
+| Passo | RMSE | Δ | IC 95% de Δ | Folds | p (Holm) | Veredito | Hipótese |
+|---|---|---|---|---|---|---|---|
+| ReW dos slides (referência) | 0,1547 | — | — | — | — | — | — |
+| 1: bits por importância | 0,1485 | −0,0062 | [−0,0093; −0,0032] | melhor em 49 | 0,0007 | melhora | H1 confirmada |
+| 2: comitê de 5 ReWs | 0,1532 | −0,0015 | [−0,0030; −0,0001] | melhor em 45 | 0,085 | sem diferença | H2 confirmada |
+| 3: calibração isotônica | 0,1469 | −0,0078 | [−0,0131; −0,0025] | melhor em 47 | 0,014 | melhora | H3 confirmada |
+| 4: minOne = 1 | 0,1549 | +0,0003 | [−0,0001; +0,0006] | pior em 48 | 0,18 | sem diferença | H4 em parte |
+| 1 + 3 | 0,1440 | −0,0107 | [−0,0160; −0,0055] | melhor em 49 | 0,0007 | melhora | H5 confirmada |
+
+**Como nos slides** (91 pares entre os 9 modelos do experimento principal e os 5 passos, Holm): contra
+a ReW dos slides, o passo 1 (p = 0,004) e o 1 + 3 (p = 0,004) continuam significativos; o passo 3
+sozinho fica em p = 0,085 nessa família 18 vezes maior; o 2 (p = 0,47) e o 4 (p = 0,88) não. Todos os
+passos continuam piores que XGBoost, Ridge, MLP e Random Forest (Δ ≥ +0,016; p de Holm < 10⁻⁶).
+Ranking médio de Friedman (descritivo, 50 folds): XGBoost 1,24; Ridge 2,02; MLP 2,76; Random Forest
+3,98; 1 + 3 5,32; 3 6,50; 1 6,66; 2 8,10; ReW dos slides 9,24; ClusReW 10,34; 4 10,42; ReW linear
+11,42; ReW one-hot 13,00; média 14,00.
+
+**Viés por quintil de preço** (previsto / real − 1, com a predição média de cada casa nas 10
+repetições, a mesma conta do notebook):
+
+| Modelo | 1º (13–124 mil) | 2º | 3º | 4º | 5º (230–625 mil) |
+|---|---|---|---|---|---|
+| ReW dos slides | +13,9% | −1,1% | −1,6% | −1,6% | −9,2% |
+| 1: bits por importância | +12,2% | −1,7% | −1,7% | −1,8% | −6,9% |
+| 2: comitê de 5 ReWs | +13,8% | −1,1% | −1,6% | −1,6% | −9,1% |
+| 3: calibração isotônica | +6,5% | −0,4% | +0,1% | −0,5% | −5,3% |
+| 4: minOne = 1 | +14,0% | −1,1% | −1,6% | −1,6% | −9,1% |
+| 1 + 3 | +6,5% | −0,5% | −0,1% | −0,7% | −4,9% |
+| XGBoost | +4,5% | −0,3% | −0,7% | −0,7% | −3,0% |
+| Ridge | +4,2% | −0,9% | −0,4% | −0,1% | −2,7% |
+
+RMSE (log) por quintil: a calibração troca um pouco do meio pelas pontas (2º quintil de 0,080 para
+0,093; 1º de 0,243 para 0,222; 5º de 0,169 para 0,153). Com 1 + 3: 0,220 / 0,092 / 0,106 / 0,106 / 0,145.
+
+**Escolhas da busca interna:**
+- Referência: 512 bits em 45 folds, tupla 40 em 48, média exponencial em 50.
+- Passo 1: γ = 2 em 34 folds e γ = 1 em 16 (γ = 0, a referência, nunca); tupla 32 e 40 em 25 cada.
+- Passo 3: a busca passa a preferir tuplas menores (32 em 31 folds, 24 em 19; 40 nunca) e às vezes
+  menos bits (512 em 33). Com a calibração corrigindo o encolhimento, a ReW pode generalizar mais.
+- 1 + 3: tupla 32 em 36 e 24 em 14; γ = 1 em 40.
+- Passos 2 e 4: as mesmas escolhas da referência.
+
+**Bits do passo 1** (os 40 folds com 512 bits por variável, isto é, 26.624 bits numéricos): média de
+1.601 bits para `overallqual` (3,1× o uniforme), 1.312 para `grlivarea`, 1.241 para `garagecars`,
+1.229 para `bsmtqual`, 1.198 para `exterqual`, 1.182 para `yearbuilt` e 1.141 para `kitchenqual`; 31 das
+52 variáveis ficam abaixo de 512, e as mais fracas (`extercond`, `yrsold`) ficam com 22–25 bits
+(mínimo 16).
+
+**Custo** (retreino no treino externo, mesma rodada; entre parênteses, em relação à referência):
+
+| Modelo | Treino (s) | Predição (µs/amostra) | Tamanho (MB) | Busca (s) | Sem voto |
+|---|---|---|---|---|---|
+| ReW dos slides | 0,72 | 224 | 25,6 | 25 | 0,072% |
+| 1: bits por importância | 0,68 (0,94×) | 201 (0,90×) | 24,2 (0,95×) | 77 (3,01×) | 0,027% |
+| 2: comitê de 5 ReWs | 3,09 (4,27×) | 897 (4,00×) | 129,6 (5,07×) | 60 (2,35×) | 0,007% |
+| 3: calibração isotônica | 1,13 (1,57×) | 198 (0,89×) | 20,1 (0,79×) | 34 (1,32×) | 0,007% |
+| 4: minOne = 1 | 0,75 (1,03×) | 240 (1,07×) | 25,6 (1,00×) | 27 (1,05×) | 0,079% |
+| 1 + 3 | 0,96 (1,33×) | 153 (0,68×) | 19,1 (0,75×) | 99 (3,87×) | 0,000% |
+
+Tamanho = tabelas das RAMs em memória (a ReW em numpy guarda ~metade do que a wisardpkg usa). A busca do
+passo 1 custa 3× porque γ triplica a grade.
+
+### Leitura
+
+1. **Os quatro passos experimentais saíram como a triagem indicava.** 1 e 3 melhoram a ReW; o comitê
+   (2) ganha pouco e não passa no critério; o minOne (4) piora em 48 dos 50 folds, mas a diferença é
+   tão pequena (+0,0003) que, com a busca interna, o teste corrigido não a distingue de zero (p = 0,18).
+   Na triagem, com configuração fixa, ela era significativa.
+2. **1 + 3 é a melhor ReW:** 0,1440, −0,0107 (−6,9%) em relação à ReW dos slides, melhor em 49 dos 50
+   folds, e o viés nas pontas cai pela metade (+13,9% → +6,5%; −9,2% → −4,9%). Fecha 26% da distância
+   até o Ridge (0,1131). Os dois passos se somam em parte (−0,0062 e −0,0078 separados, −0,0107 juntos).
+3. **O passo 1 é peso, não resolução,** como na triagem: o total de bits é o mesmo, e as variáveis
+   fortes, várias delas discretas (`overallqual` tem 10 níveis), recebem cópias dos limiares e passam a
+   aparecer em mais RAMs. Sai de graça: treino, predição e memória ficam iguais.
+4. **A calibração muda o que a busca escolhe:** tuplas menores (24–32), que generalizam mais e deixam
+   o modelo menor e a predição mais rápida. O custo extra do treino (1,6×) é o leave-one-out.
+5. **Por que o comitê não ajuda:** os 5 mapeamentos erram parecido. O erro da ReW é sobretudo viés de
+   encolhimento, e a média de várias ReWs só reduz a parte que é variância. Custa 4–5× em tudo.
+6. **Por que o minOne piora:** com termômetros, o endereço só com zeros quer dizer "abaixo de todos
+   estes limiares". Medido na configuração mais escolhida (512 bits, tupla 40, 3 folds): só 0,07% dos
+   endereços do teste são todos zero, quase todos de casas do 1º quintil (0,32% lá, ~0% nos outros).
+   Ignorá-los tira pouca informação, mas justamente das casas baratas.
+7. **A distância para os modelos com peso continua:** todos os passos seguem significativamente piores
+   que XGBoost, Ridge, MLP e Random Forest.
+
+### Limitações
+
+- Os passos foram propostos depois do experimento principal, e a triagem usou os mesmos 50 folds; a
+  combinação 1 + 3 saiu da triagem. As hipóteses escritas antes desta rodada evitam escolher depois
+  dela, mas não desfazem a seleção anterior. Confirmar exige outro conjunto de dados (fase 5).
+- Tempos medidos no PC com 4 processos em paralelo: servem para comparar as linhas da tabela entre si,
+  não com os tempos dos slides de resultados.

@@ -24,7 +24,10 @@
 - Próximos passos aprovados (slide 11) no protocolo completo: chave `min_one` na ReW (backend numpy),
   tipo `rew_comite` (média de ReWs com mapeamentos diferentes), `configs/proximos_passos.toml` e
   `experimentos/analise_proximos_passos.py` (confere a ReW em numpy contra a wisardpkg fold a fold e
-  para se não bater). Hipóteses e critério em `docs/proximos-passos.md`.
+  para se não bater). Hipóteses e critério em `docs/proximos-passos.md`. Resultado: passos 1 e 3
+  melhoram a ReW (juntos, RMSE 0,1440 contra 0,1547); comitê e `minOne = 1` não.
+- As 8 issues da wisardpkg prontas para publicar (`docs/issues-wisardpkg/`), com reproduções que
+  rodam sem o código deste projeto.
 - Tipos de modelo `rew_calibrada`, `rew_residuo` e `rew_boost`; ClusReW própria (`ClusReWNumpy`);
   `configs/trabalhos_futuros.toml` e `experimentos/comparar_com_referencia.py`. Resultados em
   `docs/trabalhos-futuros.md` e resumo geral em `docs/resumo-extensoes.md`.
