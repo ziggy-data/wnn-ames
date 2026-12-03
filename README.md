@@ -21,6 +21,7 @@ wnn-ames/
 ├── .github/workflows/testes.yml  # CI: ruff, pytest e notebook no Windows (3.14) e no Linux (3.13)
 ├── configs/
 │   ├── experimento.toml   # experimento completo (10 x 5-fold, grades completas)
+│   ├── proximos_passos.toml # próximos passos aprovados (slide 11) no protocolo completo
 │   ├── trabalhos_futuros.toml # extensões da ReW no protocolo completo (mesmos folds)
 │   └── rapido.toml        # teste do ambiente em ~1 min (números NÃO vão para o relatório)
 ├── data/LEIA-ME.md        # onde colocar o CSV do Kaggle
@@ -30,7 +31,7 @@ wnn-ames/
 │   ├── protocolo-artigo.md # o protocolo do artigo no Ames
 │   ├── trabalhos-futuros.md # triagens e protocolo completo dos trabalhos futuros
 │   ├── online.md          # aprendizado online (prequencial)
-│   ├── proximos-passos.md # primeira triagem dos próximos passos
+│   ├── proximos-passos.md # próximos passos aprovados: triagem e protocolo completo
 │   └── relatos-wisardpkg.md # rascunhos de issues para a wisardpkg (não enviados)
 ├── experimentos/          # scripts exploratórios: protocolo do artigo, triagens, online,
 │                          #   conferência da ReW em numpy, reproduções dos relatos, comparação
@@ -44,7 +45,7 @@ wnn-ames/
 │   ├── binarize.py        # termômetros linear e por quantis, one-hot por quantis, bits por importância
 │   ├── wnn.py             # wrappers fail-fast da ReW e da ClusReW (mapeamento com semente)
 │   ├── rew.py             # ReW em numpy: mesmas predições da wisardpkg, votos, leave-one-out, treino incremental
-│   ├── extensoes.py       # calibração LOO, Ridge + ReW nos resíduos, boosting de ReWs, ClusReW própria
+│   ├── extensoes.py       # calibração LOO, comitê, Ridge + ReW nos resíduos, boosting, ClusReW própria
 │   ├── models.py          # modelos comparados e grades de hiperparâmetros
 │   ├── protocol.py        # CV repetida + busca interna + métricas
 │   ├── stats.py           # t corrigido de Nadeau-Bengio, Holm, Friedman/Nemenyi

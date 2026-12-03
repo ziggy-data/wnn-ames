@@ -29,6 +29,13 @@ NOMES = {
     "rew_termo_quantis": "ReW termometro quantis",
     "rew_onehot_quantis": "ReW one-hot quantis",
     "crew_termo_quantis": "ClusReW termometro quantis",
+    # proximos passos aprovados (configs/proximos_passos.toml)
+    "rew_quantis_numpy": "ReW termometro quantis (numpy)",
+    "rew_p1_importancia": "P1: bits por importancia",
+    "rew_p2_comite": "P2: comite de 5 ReWs",
+    "rew_p3_calibrada": "P3: calibracao isotonica",
+    "rew_p4_minone": "P4: minOne = 1",
+    "rew_p1_p3": "P1 + P3",
 }
 
 

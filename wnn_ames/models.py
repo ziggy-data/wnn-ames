@@ -29,7 +29,7 @@ from sklearn.preprocessing import StandardScaler
 
 from .binarize import ENCODINGS, Binarizer
 from .preprocess import AmesPreprocessor
-from .extensoes import CALIBRACOES, SIGNED_MEANS, ReWBoost, ReWCalibrada, ReWResiduo
+from .extensoes import CALIBRACOES, SIGNED_MEANS, ReWBoost, ReWCalibrada, ReWComite, ReWResiduo
 from .rew import NUMPY_MEANS, ReWNumpy
 from .wnn import MEANS, UNSUPPORTED_MEANS, CReWRegressor, ReWRegressor
 
@@ -252,21 +252,38 @@ class _WNNSpec(ModelSpec):
         return d
 
 
+def _check_min_one(name: str, valores, tuplas) -> list[int]:
+    """minOne da ReW: a RAM ignora o endereco com menos de `min_one` bits 1 (1 = ignora so o endereco
+    todo zero). Inteiros entre 0 e a menor tupla da grade."""
+    if not isinstance(valores, list) or not valores:
+        raise ValueError(f"[modelos.{name}] min_one precisa ser lista nao vazia de inteiros, veio {valores!r}")
+    ruins = [v for v in valores if isinstance(v, bool) or not isinstance(v, int) or not 0 <= v <= min(tuplas)]
+    if ruins:
+        raise ValueError(f"[modelos.{name}] min_one {ruins} invalido: use inteiros entre 0 e a menor tupla "
+                         f"({min(tuplas)})")
+    return [int(v) for v in valores]
+
+
 class ReWSpec(_WNNSpec):
     def __init__(self, name, numeric, categorical, opts, no_vote):
         super().__init__(name, numeric, categorical, opts, no_vote)
-        _check_keys(name, opts, {"codificacao", "bits", "tupla", "media"}, {"backend", "importancia"})
+        _check_keys(name, opts, {"codificacao", "bits", "tupla", "media"}, {"backend", "importancia", "min_one"})
         if opts["codificacao"] not in ENCODINGS:
             raise ValueError(f"[modelos.{name}] codificacao desconhecida; use {ENCODINGS}")
         self.backend = opts.get("backend", "wisardpkg")
         if self.backend not in BACKENDS:
             raise ValueError(f"[modelos.{name}] backend desconhecido '{self.backend}'; use {BACKENDS}")
         self.encoding = opts["codificacao"]
+        # sem as chaves opcionais: grade e parametros identicos aos da referencia
+        grade = {"bits": opts["bits"], "tupla": opts["tupla"]}
         if "importancia" in opts:     # bits por variavel ~ |Spearman|^gamma (gamma = 0: todas iguais)
-            self.grid = _grid(bits=opts["bits"], tupla=opts["tupla"],
-                              importancia=[float(g) for g in opts["importancia"]])
-        else:                         # sem a chave: grade e parametros identicos aos da referencia
-            self.grid = _grid(bits=opts["bits"], tupla=opts["tupla"])
+            grade["importancia"] = [float(g) for g in opts["importancia"]]
+        if "min_one" in opts:         # minOne da ReW (proximo passo 4 dos slides)
+            if self.backend != "numpy":
+                raise ValueError(f"[modelos.{name}] min_one exige backend = \"numpy\" (o ReWRegressor da "
+                                 f"wisardpkg nao repassa minOne)")
+            grade["min_one"] = _check_min_one(name, opts["min_one"], opts["tupla"])
+        self.grid = _grid(**grade)
         self.means = _check_means(name, opts["media"], self.backend)
 
     def candidates(self, context):
@@ -276,8 +293,10 @@ class ReWSpec(_WNNSpec):
     def fit(self, X, y, fit_params, seed):
         prep, binz, B = self._binarize_fit(X, self.encoding, int(fit_params["bits"]), y,
                                            float(fit_params.get("importancia", 0.0)))
+        extra = {"min_one": int(fit_params["min_one"])} if "min_one" in fit_params else {}
         classe = ReWNumpy if self.backend == "numpy" else ReWRegressor
-        modelo = classe(int(fit_params["tupla"]), mean=self.means[0], seed=seed, no_vote=self.no_vote).fit(B, y)
+        modelo = classe(int(fit_params["tupla"]), mean=self.means[0], seed=seed, no_vote=self.no_vote,
+                        **extra).fit(B, y)
         return FittedWNN(prep, binz, modelo)
 
 
@@ -350,6 +369,27 @@ class ReWCalibradaSpec(_ExtensaoSpec):
         return FittedWNN(prep, binz, modelo)
 
 
+class ReWComiteSpec(_ExtensaoSpec):
+    """Comite de `membros` ReWs com mapeamentos diferentes (media das predicoes); medias como variantes."""
+    chaves = {"membros"}
+
+    def __init__(self, name, numeric, categorical, opts, no_vote):
+        super().__init__(name, numeric, categorical, opts, no_vote)
+        m = opts["membros"]
+        if isinstance(m, bool) or not isinstance(m, int) or m < 2:
+            raise ValueError(f"[modelos.{name}] membros precisa ser inteiro >= 2 (1 membro e a ReW sozinha), "
+                             f"veio {m!r}")
+
+    def candidates(self, context):
+        return [Candidate(g, tuple({"media": m} for m in self.means)) for g in self._grade()]
+
+    def fit(self, X, y, fit_params, seed):
+        prep, binz, B = self._binarizar(X, y, fit_params)
+        modelo = ReWComite(int(fit_params["tupla"]), int(self.opts["membros"]), mean=self.means[0], seed=seed,
+                           no_vote=self.no_vote).fit(B, y)
+        return FittedWNN(prep, binz, modelo)
+
+
 class ReWResiduoSpec(_ExtensaoSpec):
     """Ridge + lambda * ReW treinada nos residuos fora da amostra do Ridge."""
     chaves = {"alphas"}
@@ -412,6 +452,7 @@ SPECS = {
     "rew": ReWSpec,
     "crew": CReWSpec,
     "rew_calibrada": ReWCalibradaSpec,
+    "rew_comite": ReWComiteSpec,
     "rew_residuo": ReWResiduoSpec,
     "rew_boost": ReWBoostSpec,
 }
@@ -438,6 +479,9 @@ def build_specs(modelos: dict[str, dict], numeric: list[str], categorical: list[
             if sem_na_biblioteca:
                 raise ValueError(f"[modelos.{nome}] herda de '{spec.parent}', que busca medias que a ClusReW da "
                                  f"wisardpkg nao tem: {sem_na_biblioteca}")
+            if "min_one" in pai.opts:
+                raise ValueError(f"[modelos.{nome}] herda de '{spec.parent}', que usa min_one; a ClusReW da "
+                                 f"wisardpkg nao repassa minOne")
     return specs
 
 

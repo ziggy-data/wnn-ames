@@ -5,6 +5,7 @@ predicao leave-one-out exata da ReW, que sai dos mesmos votos sem retreinar:
 
 - ReWCalibrada: calibracao da saida (isotonica ou linear) ajustada nas predicoes leave-one-out do
   treino. Ataca o encolhimento das previsoes para o centro sem nenhum treino extra.
+- ReWComite: media de M ReWs com mapeamentos diferentes (proximo passo 2 dos slides de resultados).
 - ReWResiduo: a ReW acumula nas RAMs o residuo de um Ridge (predicoes fora da amostra, 5 folds), e a
   predicao e Ridge + lambda * ReW, com lambda estimado no leave-one-out. E uma "nova politica para o
   y parcial": a RAM guarda o que o modelo linear nao explicou, em vez do preco.
@@ -108,6 +109,77 @@ class ReWCalibrada(_ComReW):
 
     def describe(self) -> dict:
         return {**self.rew_.describe(), "inclinacao_loo": self.inclinacoes_}
+
+
+class ReWComite(_ComReW):
+    """Comite de M ReWs com a mesma entrada e a mesma tupla, cada uma com o seu mapeamento: mais RAMs
+    sem mais bits (proximo passo 2 dos slides de resultados). O membro 0 usa a propria semente, entao o
+    comite de 1 e a ReW sozinha. A predicao e a media das predicoes dos membros (em log), cada membro
+    com a sua politica de sem voto, como na triagem; "sem voto" do comite = nenhum membro votou.
+
+    A media e variante de predicao: os votos dos membros na ultima entrada ficam guardados (somente
+    leitura), e trocar a media na mesma entrada nao recalcula os votos."""
+
+    def __init__(self, address_size: int, membros: int, mean: str = "simples", seed: int = 0,
+                 no_vote: str = "media_treino"):
+        if isinstance(membros, bool) or int(membros) != membros or int(membros) < 1:
+            raise ValueError(f"membros precisa ser inteiro >= 1, veio {membros!r}")
+        self.address_size = int(address_size)
+        self.membros = int(membros)
+        self.mean = check_mean(mean)
+        self.seed = int(seed)
+        self.no_vote = no_vote
+
+    def sementes(self) -> list[int]:
+        return [self.seed] + [_semente(self.seed, 5, m) for m in range(1, self.membros)]
+
+    def fit(self, B, y) -> "ReWComite":
+        self.membros_ = [ReWNumpy(self.address_size, mean=self.mean, seed=s, no_vote=self.no_vote).fit(B, y)
+                         for s in self.sementes()]
+        self.rew_ = self.membros_[0]
+        self._cache = None
+        return self
+
+    def _votos(self, B) -> list[tuple[np.ndarray, np.ndarray]]:
+        B = np.asarray(B)
+        if self._cache is not None and self._cache[0].shape == B.shape and np.array_equal(self._cache[0], B):
+            return self._cache[1]
+        votos = []
+        for rew in self.membros_:
+            C, S = rew.votes(B)
+            C.setflags(write=False)
+            S.setflags(write=False)
+            votos.append((C, S))
+        self._cache = (B.copy(), votos)
+        return votos
+
+    def predict(self, B, mean: str | None = None) -> np.ndarray:
+        if not hasattr(self, "membros_"):
+            raise RuntimeError("modelo usado antes do fit()")
+        soma, sem_voto = None, None
+        for rew, (C, S) in zip(self.membros_, self._votos(B), strict=True):
+            p = rew.predict_from_votes(C, S, mean=mean or self.mean, contar=False)
+            nenhum = ~np.any(C != 0, axis=0)
+            soma = p if soma is None else soma + p
+            sem_voto = nenhum if sem_voto is None else sem_voto & nenhum
+        self._last_no_vote = int(sem_voto.sum())
+        self._last_n = int(len(soma))
+        return soma / self.membros
+
+    @property
+    def last_no_vote_(self) -> int:
+        return getattr(self, "_last_no_vote", 0)
+
+    @property
+    def last_n_(self) -> int:
+        return getattr(self, "_last_n", 0)
+
+    def size_bytes(self) -> int:
+        return sum(r.size_bytes() for r in self.membros_)
+
+    def describe(self) -> dict:
+        return {**self.membros_[0].describe(), "membros": self.membros,
+                "enderecos_comite": int(sum(r.describe()["enderecos"] for r in self.membros_))}
 
 
 class ReWResiduo(_ComReW):

@@ -21,6 +21,10 @@
 - Extensões da ReW (`wnn_ames/extensoes.py`): calibração no leave-one-out, ReW nos resíduos de um
   Ridge e boosting de ReWs.
 - Avaliação online prequencial (`experimentos/online_prequencial.py`, resultados em `docs/online.md`).
+- Próximos passos aprovados (slide 11) no protocolo completo: chave `min_one` na ReW (backend numpy),
+  tipo `rew_comite` (média de ReWs com mapeamentos diferentes), `configs/proximos_passos.toml` e
+  `experimentos/analise_proximos_passos.py` (confere a ReW em numpy contra a wisardpkg fold a fold e
+  para se não bater). Hipóteses e critério em `docs/proximos-passos.md`.
 - Tipos de modelo `rew_calibrada`, `rew_residuo` e `rew_boost`; ClusReW própria (`ClusReWNumpy`);
   `configs/trabalhos_futuros.toml` e `experimentos/comparar_com_referencia.py`. Resultados em
   `docs/trabalhos-futuros.md` e resumo geral em `docs/resumo-extensoes.md`.

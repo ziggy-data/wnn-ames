@@ -88,3 +88,68 @@ Referência, nos mesmos folds, do experimento principal (com busca interna): XGB
   relatório como resultado, a variante precisa rodar no protocolo completo, com busca interna, contra
   os 9 modelos e com Holm junto às 36 comparações existentes.
 - O tempo por fold é do contêiner (2 processos) e só serve para comparar as variantes entre si.
+
+## Protocolo completo (03/12/2026)
+
+Os cinco próximos passos do slide 11 dos resultados são o plano aprovado pela professora. A triagem
+acima não basta para o relatório (configuração fixa, sem busca interna), então os quatro passos
+experimentais rodam agora no **mesmo protocolo dos slides**. O quinto (reportar à wisardpkg) está em
+`docs/relatos-wisardpkg.md`.
+
+### Desenho
+
+`configs/proximos_passos.toml`: mesmos 50 folds externos, mesma semente, busca interna 3-fold e a
+**mesma grade** da ReW termômetro quantis do experimento principal (bits 64/128/256/512, tupla
+24/32/40/48, as 4 médias da biblioteca). Cada modelo muda uma única coisa em relação à referência:
+
+| Modelo | Passo | O que muda |
+|---|---|---|
+| `rew_quantis_numpy` | referência | nada: a ReW dos slides, em numpy (`wnn_ames/rew.py`) |
+| `rew_p1_importancia` | 1 | bits ∝ \|Spearman\|^γ, γ ∈ {0, 1, 2} na busca (γ = 0 é a referência) |
+| `rew_p2_comite` | 2 | média de 5 ReWs com mapeamentos diferentes (o membro 0 é a referência) |
+| `rew_p3_calibrada` | 3 | calibração isotônica da saída, ajustada nas predições leave-one-out do treino |
+| `rew_p4_minone` | 4 | `minOne = 1` |
+| `rew_p1_p3` | 1 + 3 | os dois passos que passaram na triagem, juntos |
+
+Os baselines e as outras redes sem peso vêm de `results/experimento`, pareados fold a fold (não são
+rodados de novo).
+
+**Por que numpy:** a ReW em numpy dá as mesmas predições da wisardpkg (testes de igualdade e
+`experimentos/conferir_rew_numpy.py`), aceita `minOne`, faz o leave-one-out da calibração sem
+retreinar e gasta metade da memória. Para não depender só dos testes, a referência entra na rodada:
+`experimentos/analise_proximos_passos.py` **para com erro** se ela não escolher os mesmos
+hiperparâmetros e não der as mesmas predições (até 1e-9 em log) da ReW da wisardpkg em todos os 50 folds.
+
+### Hipóteses (a partir da triagem, escritas antes de rodar)
+
+- **H1 (passo 1):** melhora a referência (Δ RMSE ≈ −0,007).
+- **H2 (passo 2):** ganho pequeno (Δ ≈ −0,001), não significativo, com cerca de 5× o custo.
+- **H3 (passo 3):** melhora a referência (Δ ≈ −0,007) e reduz o viés nas pontas: no 1º quintil de
+  preço, de cerca de +14% para menos de +10%; no 5º, de cerca de −9% para algo acima de −6%.
+- **H4 (passo 4):** piora pouco (Δ ≈ +0,0003).
+- **H5 (1 + 3):** o menor erro entre as ReWs (≈ 0,145), ainda significativamente pior que Ridge,
+  XGBoost, MLP e Random Forest.
+
+### Critério
+
+- **Primário:** cada passo contra `rew_quantis_numpy`, t corrigido (Nadeau-Bengio), Holm sobre as 5
+  comparações. "Melhora" = IC 95% de Δ inteiro abaixo de zero e p de Holm < 0,05; "piora" = IC
+  inteiro acima de zero e p de Holm < 0,05; o resto é "sem diferença". É o mesmo critério da triagem.
+- **Secundário, como nos slides:** todos os pares entre os 9 modelos do experimento principal e os 5
+  passos (91 comparações, Holm) e o ranking médio de Friedman/Nemenyi.
+- **Também:** RMSE e viés por quintil de preço (a conta do notebook: predição média de cada casa nas
+  10 repetições), escolhas da busca interna, custo (treino, predição e tamanho, em relação à
+  referência medida na mesma rodada) e quantos bits cada variável recebe no passo 1.
+
+### Como rodar
+
+```powershell
+python -m wnn_ames.run --config configs/proximos_passos.toml
+python experimentos/analise_proximos_passos.py results/proximos_passos_protocolo
+```
+
+A análise grava as tabelas em `results/proximos_passos_protocolo/analise/`.
+
+### Resultados
+
+(a preencher depois da rodada)

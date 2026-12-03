@@ -1,0 +1,82 @@
+# wnn-ames/configs/proximos_passos.toml
+# Proximos passos aprovados (slide 11 dos resultados) no protocolo completo: mesmos 50 folds externos,
+# mesma semente, mesma busca interna 3-fold e MESMA grade da ReW termometro quantis do experimento
+# principal (configs/experimento.toml), com so as 4 medias da biblioteca. Cada modelo muda uma coisa
+# em relacao a referencia; os baselines vem de results/experimento, pareados fold a fold.
+# Hipoteses e criterios (escritos antes de rodar): docs/proximos-passos.md, "Protocolo completo".
+
+[dados]
+caminho = "data/AmesHousing.csv"
+remover_area_acima_de = 4000
+
+[protocolo]
+folds = 5
+repeticoes = 10
+folds_internos = 3
+semente = 2026
+
+[execucao]
+workers = 4                           # ~0,5 GB por processo no pico (comite de 5 ReWs de 512 bits)
+tarefas_por_processo = 4
+saida = "results/proximos_passos_protocolo"
+
+[wnn]
+sem_voto = "media_treino"
+
+# Referencia: a ReW termometro quantis do experimento principal, reimplementada em numpy (wnn_ames/rew.py).
+# Tem que repetir fold a fold o resultado da wisardpkg (experimentos/analise_proximos_passos.py confere).
+[modelos.rew_quantis_numpy]
+tipo = "rew"
+backend = "numpy"
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512]
+tupla = [24, 32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+
+# Passo 1: bits proporcionais a importancia (|Spearman|^gamma); gamma = 0 e a referencia
+[modelos.rew_p1_importancia]
+tipo = "rew"
+backend = "numpy"
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512]
+tupla = [24, 32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+importancia = [0.0, 1.0, 2.0]
+
+# Passo 2: comite de 5 ReWs com mapeamentos diferentes (mais RAMs sem mais bits); membro 0 = referencia
+[modelos.rew_p2_comite]
+tipo = "rew_comite"
+membros = 5
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512]
+tupla = [24, 32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+
+# Passo 3: calibracao isotonica da saida, ajustada nas predicoes leave-one-out do treino
+[modelos.rew_p3_calibrada]
+tipo = "rew_calibrada"
+calibracao = "isotonica"
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512]
+tupla = [24, 32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+
+# Passo 4: minOne = 1 (a RAM ignora o endereco so com zeros)
+[modelos.rew_p4_minone]
+tipo = "rew"
+backend = "numpy"
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512]
+tupla = [24, 32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+min_one = [1]
+
+# Passos 1 + 3 juntos (os dois que passaram na triagem de 29/11)
+[modelos.rew_p1_p3]
+tipo = "rew_calibrada"
+calibracao = "isotonica"
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512]
+tupla = [24, 32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+importancia = [0.0, 1.0, 2.0]

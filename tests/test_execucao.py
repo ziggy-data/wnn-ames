@@ -131,3 +131,25 @@ eta = [0.5]
     assert r["rmse"].notna().all() and (r["rmse"] > 0).all()
     assert set(r.loc[r.modelo == "rew_boost", "param_estagios"]) <= {1.0, 3.0}
     assert set(r.loc[r.modelo == "rew_cal", "param_importancia"]) <= {0.0, 2.0}
+
+
+def test_proximos_passos_rodam_no_protocolo(tmp_path, ames_like_csv):
+    """Os modelos da rodada dos proximos passos (configs/proximos_passos.toml) numa base pequena."""
+    csv, _ = ames_like_csv
+    base = CONFIG.split("[modelos.media]")[0]
+    comum = """codificacao = "termometro_quantis"
+bits = [8]
+tupla = [8]
+media = ["simples", "exponencial"]
+"""
+    texto = (base + '[modelos.rew]\ntipo = "rew"\nbackend = "numpy"\n' + comum
+             + '\n[modelos.p1]\ntipo = "rew"\nbackend = "numpy"\nimportancia = [0.0, 1.0, 2.0]\n' + comum
+             + '\n[modelos.p2]\ntipo = "rew_comite"\nmembros = 3\n' + comum
+             + '\n[modelos.p3]\ntipo = "rew_calibrada"\ncalibracao = "isotonica"\n' + comum
+             + '\n[modelos.p4]\ntipo = "rew"\nbackend = "numpy"\nmin_one = [1]\n' + comum)
+    r = _rodar(tmp_path, csv, "proximos", "--serial", texto=texto)
+    assert sorted(r["modelo"].unique()) == ["p1", "p2", "p3", "p4", "rew"]
+    assert r["rmse"].notna().all() and (r["rmse"] > 0).all()
+    assert set(r.loc[r.modelo == "p1", "param_importancia"]) <= {0.0, 1.0, 2.0}
+    assert set(r.loc[r.modelo == "p4", "param_min_one"]) == {1.0}
+    assert "param_min_one" in r.columns and r.loc[r.modelo == "rew", "param_min_one"].isna().all()

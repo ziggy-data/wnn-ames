@@ -43,6 +43,15 @@ mediano, R²); comparação com modelos profundos; aprendizado online (palavra-c
 
 ## Fases
 
+### Prioridade — Próximos passos aprovados (03/12/2026)
+O plano aprovado pela professora são os cinco próximos passos do slide 11 dos resultados. Eles passam
+na frente das outras fases (a 3b fica pausada).
+- [ ] P.1 Os passos 1 a 4 no protocolo completo (`configs/proximos_passos.toml`), com hipóteses e
+      critério escritos antes de rodar (`docs/proximos-passos.md`).
+- [ ] P.2 Análise com as conferências que param (`experimentos/analise_proximos_passos.py`).
+- [ ] P.3 Slides novos com os resultados dos passos.
+- [ ] P.4 Passo 5: publicar os relatos da wisardpkg (depende da conta do Reinaldo no GitHub).
+
 ### Fase 0 — Versionamento
 - [ ] Repositório privado no GitHub (o Reinaldo cria) e acesso para esta sessão.
 - [ ] Push de `main`, das tags `v0.1.0` e `v0.2.0` e de `desenvolvimento`; CI verde.
@@ -91,7 +100,7 @@ com combinação, online, boosting) ficam possíveis e baratos.
       **Resultado: o comitê de mapeamentos não ganhou (−0,0013, n.s.) e o boosting de 3.2 resolve o
       viés; bagging não foi adiante.**
 
-### Fase 3b — Controles do resultado principal (03/12/2026)
+### Fase 3b — Controles do resultado principal (03/12/2026; pausada)
 O híbrido Ridge + ReW nos resíduos empatou com o XGBoost. Falta saber se o ganho é da ReW ou de
 qualquer corretor local. Triagem nos mesmos 50 folds, com os resíduos fora da amostra do mesmo Ridge
 para todos os corretores e o peso λ estimado fora da amostra (leave-one-out na ReW, OOB no Random
