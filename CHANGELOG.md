@@ -28,7 +28,8 @@
   melhoram a ReW (juntos, RMSE 0,1440 contra 0,1547); comitê e `minOne = 1` não.
 - Outro conjunto: `[dados] conjunto = "parkinsons"` (Parkinson's Telemonitoring da UCI, conferido por
   sha256), métricas em escala original só com alvo em log, `configs/parkinsons.toml` e
-  `experimentos/analise_conjunto.py`. Hipóteses em `docs/confirmacao-parkinsons.md`.
+  `experimentos/analise_conjunto.py`. Hipóteses e resultados em `docs/confirmacao-parkinsons.md`: o passo 3
+  se confirma (melhor em 50 de 50 folds, Δ −0,22 ponto de UPDRS); o passo 1 não (Δ −0,03, Holm p = 0,28).
 - As 8 issues da wisardpkg prontas para publicar (`docs/issues-wisardpkg/`), com reproduções que
   rodam sem o código deste projeto.
 - Tipos de modelo `rew_calibrada`, `rew_residuo` e `rew_boost`; ClusReW própria (`ClusReWNumpy`);

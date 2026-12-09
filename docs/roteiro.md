@@ -53,6 +53,8 @@ na frente das outras fases (a 3b fica pausada).
       repositório, como os slides de resultados).
 - [ ] P.4 Passo 5: publicar os relatos da wisardpkg (prontos em `docs/issues-wisardpkg/`; depende da
       conta do Reinaldo no GitHub).
+- [x] P.5 Confirmação dos passos 1 e 3 no Parkinson's (5.1) e a apresentação oficial de 10 minutos com os
+      passos e a confirmação (`apresentacao_oficial_proximos_passos.pptx`, 13 slides, fora do repositório).
 
 ### Fase 0 — Versionamento
 - [ ] Repositório privado no GitHub (o Reinaldo cria) e acesso para esta sessão.
@@ -123,8 +125,10 @@ Forest, 5 folds nos demais).
   continua mais preciso.
 
 ### Fase 5 — Generalização
-- [ ] 5.1 Parkinson's Telemonitoring (UCI): confirmação dos passos 1 e 3 (`docs/confirmacao-parkinsons.md`).
-      O House Prices do Kaggle não confirma nada: são as mesmas casas do Ames.
+- [x] 5.1 Parkinson's Telemonitoring (UCI): confirmação dos passos 1 e 3 (`docs/confirmacao-parkinsons.md`).
+      O passo 3 se confirma (melhor em 50 de 50 folds); o passo 1 não (as variáveis têm importância
+      parecida). O House Prices do Kaggle não confirma nada: são as mesmas casas do Ames.
+- [ ] 5.1b Parkinson's com folds por paciente e grade maior para a ReW (a busca parou no canto 512/48).
 - [ ] 5.2 Mesmo protocolo e Friedman + Nemenyi entre datasets (Demšar, 2006).
 
 ### Fase 6 — Relatório
@@ -135,7 +139,7 @@ Forest, 5 folds nos demais).
 
 ## O que depende do Reinaldo
 - Criar o repositório no GitHub e dar acesso a esta sessão.
-- Baixar o `train.csv` do Kaggle House Prices e o Parkinson's Telemonitoring (UCI).
+- Baixar o `train.csv` do Kaggle House Prices (o Parkinson's já está no PC, conferido pelo sha256).
 - Conversar com a professora sobre os detalhes do artigo.
 - Decidir os merges no `main`.
 

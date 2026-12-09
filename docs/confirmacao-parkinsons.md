@@ -60,6 +60,74 @@ python -m wnn_ames.run --config configs/parkinsons.toml
 python experimentos/analise_conjunto.py results/parkinsons --config configs/parkinsons.toml
 ```
 
-## Resultados
+## Resultados (09/12/2026)
 
-(a preencher depois da rodada)
+Execução completa no PC (Ryzen 9, 4 processos) em `results/parkinsons` (fora do git, como as outras
+execuções) e análise com `experimentos/analise_conjunto.py`. A ponte com o PC caiu a 11 tarefas do fim; a
+execução retomou de onde parou (439 tarefas já salvas) e terminou sem refazer nenhuma.
+
+### Erro (pontos de UPDRS, média dos 50 folds)
+
+| Modelo | RMSE | DP | R² | Rank médio |
+|---|---|---|---|---|
+| MLP | 8,016 | 0,213 | 0,437 | 1,00 |
+| Random Forest | 8,393 | 0,173 | 0,384 | 2,04 |
+| XGBoost | 8,541 | 0,149 | 0,362 | 2,96 |
+| P1 + P3 | 8,877 | 0,175 | 0,310 | 4,44 |
+| P3: calibração isotônica | 8,885 | 0,170 | 0,309 | 4,58 |
+| P1: bits por importância | 9,073 | 0,154 | 0,280 | 6,27 |
+| ReW de referência | 9,105 | 0,145 | 0,275 | 6,71 |
+| Ridge | 10,176 | 0,173 | 0,094 | 8,00 |
+| Média (trivial) | 10,701 | 0,168 | −0,001 | 9,00 |
+
+Friedman: estatística 394,4, p = 3·10⁻⁸⁰; diferença crítica de Nemenyi 1,70. No `resumo.csv`, as colunas
+`rmse_log` e `mae_log` estão em pontos de UPDRS (o nome vem do Ames).
+
+### Testes primários (passo − referência, Holm sobre 3)
+
+| Passo | Δ RMSE | IC 95% | Holm p | Melhor / pior em | Veredito |
+|---|---|---|---|---|---|
+| P1 | −0,032 | −0,092 a +0,027 | 0,28 | 31 / 10 | sem diferença |
+| P3 | −0,221 | −0,309 a −0,132 | 2,1·10⁻⁵ | 50 / 0 | melhora |
+| P1 + P3 | −0,228 | −0,326 a −0,130 | 4,6·10⁻⁵ | 50 / 0 | melhora |
+
+Os 9 folds que faltam no P1 são empates: a busca escolheu γ = 0, que é a própria referência.
+
+### Hipóteses
+
+- **H1 (passo 1): não confirmada.** O passo 1 tem pouco o que redistribuir. As 16 medidas de voz têm
+  \|Spearman\| com o UPDRS entre 0,10 e 0,16 (todos os dados), e a variável que mais ganha bits (HNR) fica
+  com 1,36× os bits do uniforme; no Ames, a OverallQual ficava com 3,13× e 31 das 52 variáveis abaixo do
+  uniforme. γ escolhido: 2 em 26 folds, 1 em 15, 0 em 9.
+- **H3 (passo 3): confirmada.** Melhor em 50 de 50 folds, e o viés cai nos dois quintis extremos: no 1º
+  (UPDRS de 7 a 19,5), de +11,9 para +9,6 pontos (+97% para +80% do valor real); no 5º (39,2 a 55), de −11,7
+  para −11,1 pontos. No 5º a queda é pequena, e no 4º o viés cresce um pouco (−3,6 para −4,2). Como no Ames,
+  com a calibração a busca escolhe tuplas menores (40 em 33 folds; a referência usa 48 em todos).
+- **H5 (1 + 3): o menor RMSE entre as ReWs, mas empatado com o P3** (Δ −0,008, IC −0,065 a +0,049,
+  Holm p = 0,78 nos 36 pares). Sem o passo 1, o ganho da combinação é o da calibração.
+- **Baselines:** o MLP foi o melhor (rank 1,00, à frente em todos os folds), seguido das árvores; a expectativa
+  escrita era Random Forest e XGBoost na frente. A melhor ReW fica 0,86 ponto atrás do MLP (Holm
+  p = 1·10⁻¹⁰), 0,48 atrás do Random Forest e 0,34 atrás do XGBoost, e 1,30 à frente do Ridge.
+
+### Custo (retreino no treino externo, em relação à referência)
+
+P1: treino 1,0×, busca 3,1× (γ triplica a grade). P3: treino 1,9× (predições leave-one-out e isotônica),
+predição 1,07×, busca 1,4×. Tamanho praticamente igual nos quatro (cerca de 11 MB).
+
+### Leitura
+
+- A calibração é o passo que se sustenta: melhora a ReW nos dois conjuntos (47 e 50 de 50 folds) e reduz o
+  viés no extremo de baixo. No extremo de cima do Parkinson's o efeito é pequeno; ali todos os modelos
+  puxam para a média (o MLP também: −8,8 pontos no 5º quintil), porque as medidas de voz explicam pouco do
+  UPDRS (R² até 0,44).
+- Os bits por importância dependem do conjunto: ajudam quando a importância das variáveis é desigual (Ames)
+  e viram quase o uniforme quando ela é parecida (Parkinson's).
+
+### Limitações
+
+- Folds sorteados com o mesmo paciente no treino e no teste (escrito antes de rodar): o erro absoluto é
+  otimista para todos os modelos e não vale para pacientes novos.
+- A busca da ReW de referência e do P1 parou no canto da grade (512 bits, tupla 48) em 47 de 50 folds. A
+  grade ficou igual à do Ames de propósito, como foi pré-registrado, mas uma grade maior pode melhorar as ReWs
+  sem calibração e encurtar a vantagem do P3. Antes de levar o número ao relatório, vale uma rodada com mais
+  bits (1.024) e tupla 56, sem passar de 64 (o limite do endereço na wisardpkg).
