@@ -33,7 +33,8 @@
 - `summary_table(df, alvo_log=False)`: com o alvo fora do log (Parkinson's), o `resumo.csv` sai com `rmse`,
   `rmse_dp` e `mae` em vez de `rmse_log`, `rmse_log_dp` e `mae_log` (mesmos números; o Ames não muda).
 - Sensibilidade à grade no Parkinson's: `configs/parkinsons_grade_maior.toml` (ReW até 1.024 bits e tupla
-  56, só a referência e o passo 3); hipótese S3 em `docs/confirmacao-parkinsons.md`.
+  56, só a referência e o passo 3); hipótese S3 em `docs/confirmacao-parkinsons.md`. Resultado: o passo 3 segue
+  melhor que a referência (Δ −0,18 ponto, melhor em 50 de 50 folds, p = 7·10⁻⁴).
 - As 8 issues da wisardpkg prontas para publicar (`docs/issues-wisardpkg/`), com reproduções que
   rodam sem o código deste projeto.
 - Tipos de modelo `rew_calibrada`, `rew_residuo` e `rew_boost`; ClusReW própria (`ClusReWNumpy`);

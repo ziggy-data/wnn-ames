@@ -128,8 +128,8 @@ Forest, 5 folds nos demais).
 - [x] 5.1 Parkinson's Telemonitoring (UCI): confirmação dos passos 1 e 3 (`docs/confirmacao-parkinsons.md`).
       O passo 3 se confirma (melhor em 50 de 50 folds); o passo 1 não (as variáveis têm importância
       parecida). O House Prices do Kaggle não confirma nada: são as mesmas casas do Ames.
-- [ ] 5.1b Parkinson's com grade maior para a ReW (a busca parou no canto 512/48): sensibilidade
-      escrita antes de rodar em `docs/confirmacao-parkinsons.md`.
+- [x] 5.1b Parkinson's com grade maior para a ReW (até 1.024 bits e tupla 56): o passo 3 segue melhor
+      em 50 de 50 folds (Δ −0,18); a referência ainda escolhe o canto novo em 44 de 50 (limitação).
 - [ ] 5.1c Parkinson's com folds por paciente (erro para pacientes novos).
 - [ ] 5.2 Mesmo protocolo e Friedman + Nemenyi entre datasets (Demšar, 2006).
 

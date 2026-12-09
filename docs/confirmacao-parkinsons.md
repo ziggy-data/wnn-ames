@@ -150,3 +150,21 @@ parte da vantagem do passo 3 pode vir da grade, e não da calibração.
 - Como será relatado: se o S3 falhar, a apresentação e o relatório dizem que a vantagem do passo 3 no
   Parkinson's depende da grade. Se a busca ainda parar no canto novo na maioria dos folds, isso fica como
   limitação, sem outra rodada.
+
+### Resultado da sensibilidade (09/12/2026)
+
+Execução em `results/parkinsons_grade_maior` (os 250 resultados dos baselines vieram da execução anterior,
+com o mesmo hash) e análise com `experimentos/analise_conjunto.py --passos rew_p3_calibrada`.
+
+| Modelo | RMSE (grade maior) | RMSE (grade anterior) | Grade maior − anterior | Melhor em |
+|---|---|---|---|---|
+| ReW de referência | 9,026 | 9,105 | −0,079 (IC −0,134 a −0,023; p = 0,007) | 46 de 50 |
+| P3: calibração | 8,847 | 8,885 | −0,038 (IC −0,096 a +0,021; p = 0,20) | 37 de 50 |
+
+- **S3: confirmada.** Com a grade maior, o passo 3 segue melhor que a referência: Δ −0,18 ponto (IC −0,28 a
+  −0,08), p = 7·10⁻⁴, melhor em 50 de 50 folds. A vantagem encolhe um pouco (de −0,22 para −0,18), porque a
+  referência ganha mais com a grade maior do que a ReW calibrada.
+- A referência escolheu o canto novo (1.024 bits, tupla 56) em 44 de 50 folds: a ReW sem calibração ainda
+  pede mais bits e tuplas maiores neste conjunto. Como foi escrito antes, fica como limitação, sem outra
+  rodada. A ReW calibrada escolheu 1.024 bits em 46 folds, mas tupla 48 em 34 e 40 em 14 (56 só em 2).
+- Os baselines não mudam: o MLP segue 0,83 ponto à frente do P3 com a grade maior (Holm p < 10⁻⁸).
