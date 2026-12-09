@@ -41,7 +41,7 @@ import pandas as pd
 from . import pool
 from .analysis import flatten, summary_table
 from .config import Config, load_config
-from .data import load_ames
+from .data import load_dataset
 from .models import build_specs, inherited_context
 from .protocol import Split, make_splits
 
@@ -210,7 +210,7 @@ def main(argv: list[str] | None = None) -> None:
     caminho_dados = str(Path(args.dados or cfg.dados.caminho).resolve())
 
     log.info(f"configuracao: {cfg.origem}")
-    data = load_ames(caminho_dados, cfg.dados.remover_area_acima_de)
+    data = load_dataset(caminho_dados, cfg.dados)
     for linha in data.log:
         log.info(f"dados | {linha}")
     dados_hash = worker.data_fingerprint(data)
@@ -224,7 +224,7 @@ def main(argv: list[str] | None = None) -> None:
     feitos = _load_done(saida, cfg, dados_hash)
     if feitos:
         log.info(f"retomando: {len(feitos)} tarefas ja concluidas em {saida / DIR_RESULTADOS}")
-    args_init = (str(Path(args.config).resolve()), caminho_dados, cfg.dados.remover_area_acima_de, dados_hash)
+    args_init = (str(Path(args.config).resolve()), caminho_dados, dados_hash)
 
     fase1 = [m for m, s in specs.items() if s.parent is None]
     fase2 = [m for m, s in specs.items() if s.parent is not None]

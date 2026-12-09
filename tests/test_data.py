@@ -1,8 +1,14 @@
 # wnn-ames/tests/test_data.py
+import hashlib
+
 import numpy as np
+import pandas as pd
 import pytest
 
-from wnn_ames.data import DataError, canonical, load_ames
+from wnn_ames import data as dados_mod
+from wnn_ames.config import DataConfig
+from wnn_ames.data import (PARKINSONS_COLUNAS, PARKINSONS_VOZ, DataError, canonical, load_ames, load_dataset,
+                           load_parkinsons)
 
 
 def test_canonical_aceita_os_dois_esquemas_de_nome():
@@ -61,3 +67,58 @@ def test_ano_de_garagem_impossivel_falha(tmp_path, ames_like_csv):
 def test_arquivo_inexistente_falha_com_instrucao(tmp_path):
     with pytest.raises(DataError, match="LEIA-ME"):
         load_ames(tmp_path / "nao_existe.csv")
+
+
+def parkinsons_sintetico(caminho, n=60, seed=0):
+    """Arquivo com as colunas do parkinsons_updrs.data da UCI e valores sorteados."""
+    rng = np.random.default_rng(seed)
+    df = pd.DataFrame({c: rng.random(n) for c in PARKINSONS_COLUNAS})
+    df["subject#"] = rng.integers(1, 6, n)
+    df["total_UPDRS"] = 10 + 40 * rng.random(n)
+    df["motor_UPDRS"] = 5 + 30 * rng.random(n)
+    df.to_csv(caminho, index=False)
+    return df
+
+
+def test_parkinsons_le_as_medidas_de_voz_e_o_alvo_sem_log(tmp_path):
+    caminho = tmp_path / "parkinsons_updrs.data"
+    bruto = parkinsons_sintetico(caminho)
+    d = load_parkinsons(caminho, "total_UPDRS", conferir_hash=False)
+    assert len(d.numeric) == 16 and d.categorical == [] and not d.alvo_log
+    assert d.numeric == [canonical(c) for c in PARKINSONS_VOZ]
+    assert "jitterabs" in d.numeric and "shimmerdb" in d.numeric          # nomes canonicos distintos
+    np.testing.assert_allclose(d.y, bruto["total_UPDRS"])                  # pontos da escala, sem log
+    assert not {"subjectnum", "age", "sex", "testtime", "motorupdrs"} & set(d.X.columns)
+    m = load_parkinsons(caminho, "motor_UPDRS", conferir_hash=False)
+    np.testing.assert_allclose(m.y, bruto["motor_UPDRS"])
+    with pytest.raises(DataError, match="alvo do parkinsons"):
+        load_parkinsons(caminho, "UPDRS", conferir_hash=False)
+
+
+def test_parkinsons_para_com_arquivo_diferente(tmp_path, monkeypatch):
+    caminho = tmp_path / "parkinsons_updrs.data"
+    bruto = parkinsons_sintetico(caminho)
+    with pytest.raises(DataError, match="nao e o arquivo oficial"):
+        load_parkinsons(caminho)                                           # hash do arquivo real
+    monkeypatch.setattr(dados_mod, "PARKINSONS_SHA256", hashlib.sha256(caminho.read_bytes()).hexdigest())
+    assert load_parkinsons(caminho).n == len(bruto)
+    bruto.drop(columns=["PPE"]).to_csv(caminho, index=False)
+    with pytest.raises(DataError, match="colunas diferentes"):
+        load_parkinsons(caminho, conferir_hash=False)
+    com_nan = bruto.copy()
+    com_nan.loc[3, "HNR"] = np.nan
+    com_nan.to_csv(caminho, index=False)
+    with pytest.raises(DataError, match="faltantes"):
+        load_parkinsons(caminho, conferir_hash=False)
+    with pytest.raises(DataError, match="nao encontrado"):
+        load_parkinsons(tmp_path / "nao_existe.data")
+
+
+def test_load_dataset_escolhe_pelo_conjunto(tmp_path, ames_like_csv, monkeypatch):
+    caminho = tmp_path / "parkinsons_updrs.data"
+    parkinsons_sintetico(caminho)
+    monkeypatch.setattr(dados_mod, "PARKINSONS_SHA256", hashlib.sha256(caminho.read_bytes()).hexdigest())
+    p = load_dataset(caminho, DataConfig(str(caminho), None, "parkinsons", "total_UPDRS"))
+    assert not p.alvo_log and len(p.numeric) == 16
+    a = load_dataset(ames_like_csv[0], DataConfig(str(ames_like_csv[0]), 4000))
+    assert a.alvo_log and a.categorical

@@ -22,6 +22,7 @@ wnn-ames/
 ├── configs/
 │   ├── experimento.toml   # experimento completo (10 x 5-fold, grades completas)
 │   ├── proximos_passos.toml # próximos passos aprovados (slide 11) no protocolo completo
+│   ├── parkinsons.toml    # confirmação dos passos 1 e 3 no Parkinson's Telemonitoring (UCI)
 │   ├── trabalhos_futuros.toml # extensões da ReW no protocolo completo (mesmos folds)
 │   └── rapido.toml        # teste do ambiente em ~1 min (números NÃO vão para o relatório)
 ├── data/LEIA-ME.md        # onde colocar o CSV do Kaggle
@@ -32,6 +33,7 @@ wnn-ames/
 │   ├── trabalhos-futuros.md # triagens e protocolo completo dos trabalhos futuros
 │   ├── online.md          # aprendizado online (prequencial)
 │   ├── proximos-passos.md # próximos passos aprovados: triagem e protocolo completo
+│   ├── confirmacao-parkinsons.md # os passos 1 e 3 fora do Ames
 │   ├── relatos-wisardpkg.md # relatos da wisardpkg: contexto e status
 │   └── issues-wisardpkg/  # as 8 issues prontas para publicar (reproduções independentes)
 ├── experimentos/          # scripts exploratórios: protocolo do artigo, triagens, online,

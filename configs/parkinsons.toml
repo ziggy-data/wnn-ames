@@ -1,0 +1,93 @@
+# wnn-ames/configs/parkinsons.toml
+# Confirmacao dos passos 1 e 3 fora do Ames: Parkinson's Telemonitoring (UCI, id 189; Tsanas et al., 2010),
+# um dos conjuntos da tese do primeiro autor do artigo da ReW. Mesmo protocolo e mesmas grades dos slides
+# (configs/experimento.toml e configs/proximos_passos.toml). Hipoteses e criterio, escritos antes de rodar:
+# docs/confirmacao-parkinsons.md.
+#
+# Folds sorteados como nos slides: o mesmo paciente aparece no treino e no teste, e o UPDRS foi interpolado
+# entre as consultas; isso infla o resultado de todos os modelos (escrito como limitacao).
+
+[dados]
+conjunto = "parkinsons"
+caminho = "data/parkinsons_updrs.data"
+alvo = "total_UPDRS"                  # pontos da escala, sem log; preditores: as 16 medidas de voz
+
+[protocolo]
+folds = 5
+repeticoes = 10
+folds_internos = 3
+semente = 2026
+
+[execucao]
+workers = 4
+tarefas_por_processo = 4
+saida = "results/parkinsons"
+
+[wnn]
+sem_voto = "media_treino"
+
+# ----------------------------------------------------------------- baselines (mesmas grades dos slides)
+[modelos.media]
+tipo = "media"
+
+[modelos.ridge]
+tipo = "ridge"
+alphas = [0.01, 0.0215, 0.0464, 0.1, 0.215, 0.464, 1.0, 2.15, 4.64, 10.0, 21.5, 46.4, 100.0, 215.0, 464.0, 1000.0]
+
+[modelos.random_forest]
+tipo = "random_forest"
+n_estimators = 300
+max_features = [0.2, 0.33, 0.5]
+min_samples_leaf = [1]
+
+[modelos.xgboost]
+tipo = "xgboost"
+max_depth = [3, 5]
+n_estimators = [800, 1500]
+learning_rate = 0.03
+subsample = 0.8
+colsample_bytree = 0.5
+
+[modelos.mlp]
+tipo = "mlp"
+camadas = [[128], [256, 128]]
+alpha = [0.1, 1.0, 10.0]
+max_iter = 2000
+
+# ----------------------------------------------------------------- ReW (mesma grade da referencia dos slides)
+[modelos.rew_quantis_numpy]
+tipo = "rew"
+backend = "numpy"
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512]
+tupla = [24, 32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+
+# Passo 1: bits proporcionais a importancia (|Spearman|^gamma); gamma = 0 e a referencia
+[modelos.rew_p1_importancia]
+tipo = "rew"
+backend = "numpy"
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512]
+tupla = [24, 32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+importancia = [0.0, 1.0, 2.0]
+
+# Passo 3: calibracao isotonica da saida, ajustada nas predicoes leave-one-out do treino
+[modelos.rew_p3_calibrada]
+tipo = "rew_calibrada"
+calibracao = "isotonica"
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512]
+tupla = [24, 32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+
+# Passos 1 + 3 juntos
+[modelos.rew_p1_p3]
+tipo = "rew_calibrada"
+calibracao = "isotonica"
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512]
+tupla = [24, 32, 40, 48]
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+importancia = [0.0, 1.0, 2.0]

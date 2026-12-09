@@ -123,7 +123,8 @@ Forest, 5 folds nos demais).
   continua mais preciso.
 
 ### Fase 5 — Generalização
-- [ ] 5.1 Parkinson's Telemonitoring (UCI) e House Prices (Kaggle); dependem do download.
+- [ ] 5.1 Parkinson's Telemonitoring (UCI): confirmação dos passos 1 e 3 (`docs/confirmacao-parkinsons.md`).
+      O House Prices do Kaggle não confirma nada: são as mesmas casas do Ames.
 - [ ] 5.2 Mesmo protocolo e Friedman + Nemenyi entre datasets (Demšar, 2006).
 
 ### Fase 6 — Relatório

@@ -53,13 +53,22 @@ def rmse(y, p) -> float:
     return float(np.sqrt(np.mean((np.asarray(y) - np.asarray(p)) ** 2)))
 
 
-def metrics(y_log: np.ndarray, p_log: np.ndarray) -> dict[str, float]:
+# metricas na escala original (exp do alvo): so fazem sentido com alvo em log
+METRICAS_ESCALA_ORIGINAL = ("mae_usd", "rmse_usd", "vies_usd", "medae_usd", "msle", "mape")
+
+
+def metrics(y_log: np.ndarray, p_log: np.ndarray, alvo_log: bool = True) -> dict[str, float]:
     """Metricas em log(preco) e em US$. Alem de RMSE, MAE e R2, as que a tese do artigo da ReW pede:
     erro medio (vies: > 0 superestima), mediana do erro absoluto e MSLE (sobre o preco, com log1p);
-    e o erro percentual absoluto medio (MAPE), comum em precos de imoveis."""
+    e o erro percentual absoluto medio (MAPE), comum em precos de imoveis. Com alvo_log=False (alvo
+    ja na escala original, como o UPDRS), as metricas da escala original saem NaN."""
     e = y_log - p_log
     ss_res = float(np.sum(e ** 2))
     ss_tot = float(np.sum((y_log - y_log.mean()) ** 2))
+    if not alvo_log:
+        return {"rmse": math.sqrt(ss_res / len(e)), "mae": float(np.mean(np.abs(e))), "r2": 1.0 - ss_res / ss_tot,
+                "vies": float(np.mean(p_log - y_log)), "medae": float(np.median(np.abs(e))),
+                **{k: float("nan") for k in METRICAS_ESCALA_ORIGINAL}}
     preco, preco_p = np.exp(y_log), np.exp(p_log)
     return {
         "rmse": math.sqrt(ss_res / len(e)),
@@ -81,7 +90,7 @@ def _key(fit_params: dict, predict_params: dict) -> str:
 
 
 def run_task(spec: ModelSpec, X: pd.DataFrame, y: np.ndarray, split: Split, folds_internos: int,
-             semente: int, context: dict[str, Any] | None = None) -> dict[str, Any]:
+             semente: int, context: dict[str, Any] | None = None, alvo_log: bool = True) -> dict[str, Any]:
     tr, te = split.train_idx, split.test_idx
     Xtr, ytr = X.iloc[tr], y[tr]
     cands = spec.candidates(context)
@@ -135,7 +144,7 @@ def run_task(spec: ModelSpec, X: pd.DataFrame, y: np.ndarray, split: Split, fold
         "fold": split.fold,
         "n_treino": int(len(tr)),
         "n_teste": int(len(te)),
-        **metrics(y[te], pred),
+        **metrics(y[te], pred, alvo_log),
         "tempo_busca_s": t_busca,
         "tempo_treino_s": t_treino,
         "tempo_predicao_s": t_pred,

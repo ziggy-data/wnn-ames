@@ -26,6 +26,9 @@
   `experimentos/analise_proximos_passos.py` (confere a ReW em numpy contra a wisardpkg fold a fold e
   para se não bater). Hipóteses e critério em `docs/proximos-passos.md`. Resultado: passos 1 e 3
   melhoram a ReW (juntos, RMSE 0,1440 contra 0,1547); comitê e `minOne = 1` não.
+- Outro conjunto: `[dados] conjunto = "parkinsons"` (Parkinson's Telemonitoring da UCI, conferido por
+  sha256), métricas em escala original só com alvo em log, `configs/parkinsons.toml` e
+  `experimentos/analise_conjunto.py`. Hipóteses em `docs/confirmacao-parkinsons.md`.
 - As 8 issues da wisardpkg prontas para publicar (`docs/issues-wisardpkg/`), com reproduções que
   rodam sem o código deste projeto.
 - Tipos de modelo `rew_calibrada`, `rew_residuo` e `rew_boost`; ClusReW própria (`ClusReWNumpy`);

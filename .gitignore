@@ -6,6 +6,7 @@ build/
 .ipynb_checkpoints/
 .pytest_cache/
 data/*.csv
+data/*.data
 # resultados: so a execucao de referencia (base do relatorio) vai para o git
 results/*
 !results/experimento/

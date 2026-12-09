@@ -36,3 +36,26 @@ def test_chave_desconhecida_e_tipo_errado_falham(tmp_path):
         _variante(tmp_path, "folds_internos = 3", "folds_internos = 3\nfold_interno = 3")
     with pytest.raises(ConfigError, match="deveria ser"):
         _variante(tmp_path, "repeticoes = 10", 'repeticoes = "10"')
+
+
+def test_conjunto_parkinsons_exige_alvo_e_recusa_combinacoes_erradas(tmp_path):
+    cfg = load_config(RAIZ / "configs" / "parkinsons.toml")
+    assert (cfg.dados.conjunto, cfg.dados.alvo, cfg.dados.remover_area_acima_de) == ("parkinsons", "total_UPDRS", None)
+    assert load_config(RAIZ / "configs" / "experimento.toml").dados.conjunto == "ames"
+    base = (RAIZ / "configs" / "parkinsons.toml").read_text(encoding="utf-8")
+    casos = {
+        'alvo = "total_UPDRS"': ('alvo = "UPDRS"', "exige alvo"),
+        'conjunto = "parkinsons"': ('conjunto = "boston"', "conjunto desconhecido"),
+    }
+    for de, (para, msg) in casos.items():
+        c = tmp_path / "c.toml"
+        c.write_text(base.replace(de, para), encoding="utf-8")
+        with pytest.raises(ConfigError, match=msg):
+            load_config(c)
+    c = tmp_path / "c.toml"
+    c.write_text(base.replace('alvo = "total_UPDRS"', 'alvo = "total_UPDRS"\nremover_area_acima_de = 4000'),
+                 encoding="utf-8")
+    with pytest.raises(ConfigError, match="so vale para o ames"):
+        load_config(c)
+    with pytest.raises(ConfigError, match="so vale para o parkinsons"):
+        _variante(tmp_path, "remover_area_acima_de = 4000", 'remover_area_acima_de = 4000\nalvo = "total_UPDRS"')

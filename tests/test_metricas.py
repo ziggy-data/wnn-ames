@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from wnn_ames.protocol import metrics
+from wnn_ames.protocol import METRICAS_ESCALA_ORIGINAL, metrics
 
 
 def test_metricas_num_caso_conhecido():
@@ -28,3 +28,13 @@ def test_previsao_perfeita():
     m = metrics(y, y.copy())
     assert m["rmse"] == m["mae"] == m["vies"] == m["medae"] == m["msle"] == m["mape"] == 0.0
     assert m["r2"] == 1.0
+
+
+def test_alvo_fora_de_log_nao_inventa_metricas_em_escala_original():
+    y = np.array([10.0, 20.0, 30.0, 40.0])
+    p = y + np.array([1.0, -1.0, 2.0, 0.0])
+    m = metrics(y, p, alvo_log=False)
+    assert m["rmse"] == pytest.approx(math.sqrt((1 + 1 + 4) / 4))
+    assert m["vies"] == pytest.approx(0.5) and m["medae"] == pytest.approx(1.0)
+    assert all(math.isnan(m[k]) for k in METRICAS_ESCALA_ORIGINAL)
+    assert set(m) == set(metrics(np.log(y), np.log(p)))                    # mesmas colunas nos dois casos

@@ -153,3 +153,27 @@ media = ["simples", "exponencial"]
     assert set(r.loc[r.modelo == "p1", "param_importancia"]) <= {0.0, 1.0, 2.0}
     assert set(r.loc[r.modelo == "p4", "param_min_one"]) == {1.0}
     assert "param_min_one" in r.columns and r.loc[r.modelo == "rew", "param_min_one"].isna().all()
+
+
+def test_parkinsons_roda_de_ponta_a_ponta(tmp_path, monkeypatch):
+    """O protocolo com o conjunto do Parkinson's (arquivo sintetico com as colunas da UCI)."""
+    import hashlib
+
+    from test_data import parkinsons_sintetico
+
+    from wnn_ames import data as dados_mod
+    caminho = tmp_path / "parkinsons_updrs.data"
+    parkinsons_sintetico(caminho, n=80)
+    monkeypatch.setattr(dados_mod, "PARKINSONS_SHA256", hashlib.sha256(caminho.read_bytes()).hexdigest())
+    base = CONFIG.split("[modelos.media]")[0].replace(
+        "[dados]\n", '[dados]\nconjunto = "parkinsons"\nalvo = "total_UPDRS"\n')
+    base = "\n".join(linha for linha in base.splitlines() if not linha.startswith("remover_area_acima_de")) + "\n"
+    rew = 'codificacao = "termometro_quantis"\nbits = [8]\ntupla = [8]\nmedia = ["simples", "exponencial"]\n'
+    texto = (base + '[modelos.media]\ntipo = "media"\n\n[modelos.ridge]\ntipo = "ridge"\nalphas = [1.0]\n'
+             + '\n[modelos.rew]\ntipo = "rew"\nbackend = "numpy"\n' + rew
+             + '\n[modelos.p1_p3]\ntipo = "rew_calibrada"\ncalibracao = "isotonica"\nimportancia = [0.0, 2.0]\n' + rew)
+    r = _rodar(tmp_path, caminho, "parkinsons", "--serial", texto=texto)
+    assert sorted(r["modelo"].unique()) == ["media", "p1_p3", "rew", "ridge"]
+    assert r["rmse"].notna().all() and r["mae_usd"].isna().all()           # alvo sem log: nada em "US$"
+    media = r[r.modelo == "media"]
+    assert (media["rmse"] > 5).all()                                        # UPDRS em pontos, nao em log

@@ -18,10 +18,16 @@ class ConfigError(ValueError):
     """Erro de configuracao detectado antes do experimento comecar."""
 
 
+CONJUNTOS = ("ames", "parkinsons")
+ALVOS_PARKINSONS = ("total_UPDRS", "motor_UPDRS")
+
+
 @dataclass(frozen=True)
 class DataConfig:
     caminho: str
     remover_area_acima_de: float | None
+    conjunto: str = "ames"          # "ames" (alvo log(SalePrice)) ou "parkinsons" (alvo em pontos do UPDRS)
+    alvo: str | None = None         # so no parkinsons: total_UPDRS ou motor_UPDRS
 
 
 @dataclass(frozen=True)
@@ -110,8 +116,20 @@ def load_config(caminho: str | Path) -> Config:
         raise ConfigError(f"secoes faltando: {sorted(faltando)}")
 
     d = bruto["dados"]
-    _exigir("dados", d, {"caminho": (str,)}, {"remover_area_acima_de": (int, float)})
-    dados = DataConfig(caminho=d["caminho"], remover_area_acima_de=d.get("remover_area_acima_de"))
+    _exigir("dados", d, {"caminho": (str,)},
+            {"remover_area_acima_de": (int, float), "conjunto": (str,), "alvo": (str,)})
+    conjunto = d.get("conjunto", "ames")
+    if conjunto not in CONJUNTOS:
+        raise ConfigError(f"[dados] conjunto desconhecido '{conjunto}'; use {CONJUNTOS}")
+    if conjunto == "ames" and "alvo" in d:
+        raise ConfigError("[dados] 'alvo' so vale para o parkinsons; no ames o alvo e sempre log(SalePrice)")
+    if conjunto == "parkinsons":
+        if d.get("alvo") not in ALVOS_PARKINSONS:
+            raise ConfigError(f"[dados] o parkinsons exige alvo em {ALVOS_PARKINSONS}, veio {d.get('alvo')!r}")
+        if "remover_area_acima_de" in d:
+            raise ConfigError("[dados] remover_area_acima_de so vale para o ames")
+    dados = DataConfig(caminho=d["caminho"], remover_area_acima_de=d.get("remover_area_acima_de"),
+                       conjunto=conjunto, alvo=d.get("alvo"))
 
     p = bruto["protocolo"]
     _exigir("protocolo", p, {"folds": (int,), "repeticoes": (int,), "folds_internos": (int,), "semente": (int,)})

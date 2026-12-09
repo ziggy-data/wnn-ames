@@ -20,7 +20,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from .config import load_config  # noqa: E402
-from .data import AmesData, load_ames  # noqa: E402
+from .data import AmesData, load_dataset  # noqa: E402
 from .models import build_specs  # noqa: E402
 from .protocol import Split, run_task  # noqa: E402
 
@@ -34,9 +34,9 @@ def data_fingerprint(data: AmesData) -> str:
     return h.hexdigest()[:16]
 
 
-def init_worker(config_path: str, data_path: str, area_limit: float | None, expected_fingerprint: str) -> None:
+def init_worker(config_path: str, data_path: str, expected_fingerprint: str) -> None:
     cfg = load_config(config_path)
-    data = load_ames(data_path, area_limit)
+    data = load_dataset(data_path, cfg.dados)
     fp = data_fingerprint(data)
     if fp != expected_fingerprint:
         raise RuntimeError("dados lidos pelo processo de trabalho diferem dos do processo principal "
@@ -52,4 +52,5 @@ def work(model: str, rep: int, fold: int, train_idx: list[int], test_idx: list[i
         raise RuntimeError("processo de trabalho sem estado: init_worker nao rodou")
     cfg, data, specs = _STATE["cfg"], _STATE["data"], _STATE["specs"]
     split = Split(rep, fold, np.asarray(train_idx, dtype=int), np.asarray(test_idx, dtype=int))
-    return run_task(specs[model], data.X, data.y, split, cfg.protocolo.folds_internos, cfg.protocolo.semente, context)
+    return run_task(specs[model], data.X, data.y, split, cfg.protocolo.folds_internos, cfg.protocolo.semente, context,
+                    data.alvo_log)

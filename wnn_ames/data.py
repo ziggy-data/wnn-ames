@@ -1,5 +1,7 @@
 # wnn-ames/wnn_ames/data.py
-"""Carga e limpeza do Ames Housing (De Cock, 2011).
+"""Carga e limpeza do Ames Housing (De Cock, 2011) e, para confirmar resultados fora do Ames, do
+Parkinson's Telemonitoring (UCI; Tsanas et al., 2010): `load_dataset` escolhe pelo [dados] da
+configuracao.
 
 Aceita tanto o arquivo completo do De Cock (AmesHousing.csv, 2930 linhas,
 nomes como "Gr Liv Area") quanto o train.csv da competicao do Kaggle
@@ -10,6 +12,7 @@ Todas as decisoes de limpeza ficam registradas em `AmesData.log`.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -59,12 +62,14 @@ class DataError(ValueError):
 
 @dataclass
 class AmesData:
+    """Preditores e alvo de um conjunto (o nome ficou do Ames, o primeiro e principal)."""
     X: pd.DataFrame            # preditores (numericos + categoricos), nomes canonicos
-    y: np.ndarray              # log(SalePrice)
+    y: np.ndarray              # Ames: log(SalePrice); Parkinson's: pontos do UPDRS
     numeric: list[str]
     categorical: list[str]
     log: list[str] = field(default_factory=list)
     n_original: int = 0
+    alvo_log: bool = True      # True: metricas tambem na escala original (exp), como US$ no Ames
 
     @property
     def n(self) -> int:
@@ -176,3 +181,63 @@ def load_ames(caminho: str | Path, remover_area_acima_de: float | None = 4000) -
     log.append(f"amostras finais: {len(df)}")
 
     return AmesData(X=df, y=y, numeric=numeric, categorical=categorical, log=log, n_original=n_original)
+
+
+# --------------------------------------------------------------------------- #
+# Parkinson's Telemonitoring (UCI, id 189): 5875 gravacoes de voz de 42 pacientes
+# --------------------------------------------------------------------------- #
+# sha256 de parkinsons_updrs.data dentro do zip oficial da UCI (baixado em 08/12/2026)
+PARKINSONS_SHA256 = "f2c7d5025dec4e92e7feae367a5f7ccf58789a10ac6b54bdf15976c599f9dd39"
+PARKINSONS_COLUNAS = (
+    "subject#", "age", "sex", "test_time", "motor_UPDRS", "total_UPDRS",
+    "Jitter(%)", "Jitter(Abs)", "Jitter:RAP", "Jitter:PPQ5", "Jitter:DDP",
+    "Shimmer", "Shimmer(dB)", "Shimmer:APQ3", "Shimmer:APQ5", "Shimmer:APQ11", "Shimmer:DDA",
+    "NHR", "HNR", "RPDE", "DFA", "PPE",
+)
+# as 16 medidas de voz: o objetivo declarado do conjunto e prever o UPDRS so a partir delas
+PARKINSONS_VOZ = PARKINSONS_COLUNAS[6:]
+
+
+def load_parkinsons(caminho: str | Path, alvo: str = "total_UPDRS", conferir_hash: bool = True) -> AmesData:
+    """Le o parkinsons_updrs.data da UCI. Preditores: as 16 medidas de voz (paciente, idade, sexo,
+    tempo no estudo e o outro UPDRS ficam de fora). Alvo em pontos da escala, sem log."""
+    caminho = Path(caminho)
+    if not caminho.is_file():
+        raise DataError(f"arquivo de dados nao encontrado: {caminho.resolve()}\n"
+                        "Baixe o zip da UCI e extraia parkinsons_updrs.data em data/ (veja data/LEIA-ME.md).")
+    if alvo not in ("total_UPDRS", "motor_UPDRS"):
+        raise DataError(f"alvo do parkinsons precisa ser total_UPDRS ou motor_UPDRS, veio {alvo!r}")
+    if conferir_hash:
+        h = hashlib.sha256(caminho.read_bytes()).hexdigest()
+        if h != PARKINSONS_SHA256:
+            raise DataError(f"{caminho.name} nao e o arquivo oficial da UCI (sha256 {h[:16]}..., esperado "
+                            f"{PARKINSONS_SHA256[:16]}...); veja data/LEIA-ME.md")
+    df = pd.read_csv(caminho)
+    if tuple(df.columns) != PARKINSONS_COLUNAS:
+        raise DataError(f"colunas diferentes das do arquivo da UCI: {list(df.columns)}")
+    if df.isna().any().any():
+        raise DataError("o arquivo da UCI nao tem faltantes; este tem")
+    n_original = len(df)
+    y = pd.to_numeric(df[alvo], errors="raise").to_numpy(dtype=float)
+    if not np.all(np.isfinite(y)):
+        raise DataError(f"{alvo} precisa ser finito em todas as linhas")
+    X = df[list(PARKINSONS_VOZ)].astype(float)
+    X.columns = [canonical(c) for c in X.columns]
+    if X.columns.duplicated().any():
+        raise DataError(f"medidas de voz colidem depois de canonizar os nomes: {list(X.columns)}")
+    log = [f"arquivo: {caminho.name} ({n_original} gravacoes, {df['subject#'].nunique()} pacientes)",
+           f"alvo: {alvo} em pontos da escala (sem log)",
+           "preditores: as 16 medidas de voz; paciente, idade, sexo, tempo no estudo e o outro UPDRS fora",
+           f"amostras finais: {len(X)}"]
+    return AmesData(X=X, y=y, numeric=list(X.columns), categorical=[], log=log, n_original=n_original,
+                    alvo_log=False)
+
+
+def load_dataset(caminho: str | Path, dados) -> AmesData:
+    """Carrega o conjunto do [dados] da configuracao (`config.DataConfig`)."""
+    if dados.conjunto == "ames":
+        return load_ames(caminho, dados.remover_area_acima_de)
+    if dados.conjunto == "parkinsons":
+        return load_parkinsons(caminho, dados.alvo)
+    raise DataError(f"conjunto desconhecido: {dados.conjunto!r}")
+
