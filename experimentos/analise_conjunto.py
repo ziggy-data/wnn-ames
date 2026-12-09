@@ -184,7 +184,7 @@ def main(argv=None) -> int:
     alvo_log = cfg.dados.conjunto == "ames"
     print(f"Execucao ok: {len(modelos)} modelos, {r} x {k}-fold, mesmos exemplos de teste em todos.")
 
-    resumo = A.summary_table(df).dropna(axis=1, how="all")
+    resumo = A.summary_table(df, alvo_log=alvo_log).dropna(axis=1, how="all")
     prim = testes_primarios(df, args.referencia, passos, k, r)
     pares, fr = todos_os_pares(df, passos, k, r)
     rews = [args.referencia, *passos]

@@ -1,0 +1,72 @@
+# wnn-ames/configs/parkinsons_grade_maior.toml
+# Sensibilidade a grade da ReW no Parkinson's: na confirmacao (configs/parkinsons.toml), a busca da ReW sem
+# calibracao parou no canto da grade (512 bits, tupla 48) em 47 de 50 folds. Mudanca unica: a grade da ReW
+# vai ate 1.024 bits e tupla 56, na referencia e no passo 3. Dados, protocolo, [wnn] e baselines identicos aos
+# da confirmacao: o hash de cada baseline e o mesmo, e os resultados deles podem ser reaproveitados copiando
+# resultados/ e predicoes/ dos baselines de results/parkinsons. Hipotese e criterio, escritos antes de rodar:
+# docs/confirmacao-parkinsons.md, secao "Sensibilidade a grade".
+
+[dados]
+conjunto = "parkinsons"
+caminho = "data/parkinsons_updrs.data"
+alvo = "total_UPDRS"                  # pontos da escala, sem log; preditores: as 16 medidas de voz
+
+[protocolo]
+folds = 5
+repeticoes = 10
+folds_internos = 3
+semente = 2026
+
+[execucao]
+workers = 4
+tarefas_por_processo = 4
+saida = "results/parkinsons_grade_maior"
+
+[wnn]
+sem_voto = "media_treino"
+
+# ----------------------------------------------------------------- baselines (mesmas grades dos slides)
+[modelos.media]
+tipo = "media"
+
+[modelos.ridge]
+tipo = "ridge"
+alphas = [0.01, 0.0215, 0.0464, 0.1, 0.215, 0.464, 1.0, 2.15, 4.64, 10.0, 21.5, 46.4, 100.0, 215.0, 464.0, 1000.0]
+
+[modelos.random_forest]
+tipo = "random_forest"
+n_estimators = 300
+max_features = [0.2, 0.33, 0.5]
+min_samples_leaf = [1]
+
+[modelos.xgboost]
+tipo = "xgboost"
+max_depth = [3, 5]
+n_estimators = [800, 1500]
+learning_rate = 0.03
+subsample = 0.8
+colsample_bytree = 0.5
+
+[modelos.mlp]
+tipo = "mlp"
+camadas = [[128], [256, 128]]
+alpha = [0.1, 1.0, 10.0]
+max_iter = 2000
+
+# ----------------------------------------------------------------- ReW com a grade maior
+[modelos.rew_quantis_numpy]
+tipo = "rew"
+backend = "numpy"
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512, 1024]
+tupla = [24, 32, 40, 48, 56]               # 56: abaixo do limite de 64 bits do endereco
+media = ["simples", "potencia2", "harmonica", "exponencial"]
+
+# Passo 3: calibracao isotonica da saida, ajustada nas predicoes leave-one-out do treino
+[modelos.rew_p3_calibrada]
+tipo = "rew_calibrada"
+calibracao = "isotonica"
+codificacao = "termometro_quantis"
+bits = [64, 128, 256, 512, 1024]
+tupla = [24, 32, 40, 48, 56]
+media = ["simples", "potencia2", "harmonica", "exponencial"]

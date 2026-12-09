@@ -175,5 +175,7 @@ def test_parkinsons_roda_de_ponta_a_ponta(tmp_path, monkeypatch):
     r = _rodar(tmp_path, caminho, "parkinsons", "--serial", texto=texto)
     assert sorted(r["modelo"].unique()) == ["media", "p1_p3", "rew", "ridge"]
     assert r["rmse"].notna().all() and r["mae_usd"].isna().all()           # alvo sem log: nada em "US$"
+    resumo = pd.read_csv(tmp_path / "parkinsons" / "resumo.csv")
+    assert "rmse" in resumo.columns and "rmse_log" not in resumo.columns    # colunas na escala do alvo
     media = r[r.modelo == "media"]
     assert (media["rmse"] > 5).all()                                        # UPDRS em pontos, nao em log

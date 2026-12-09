@@ -251,7 +251,7 @@ def main(argv: list[str] | None = None) -> None:
     df.to_csv(saida / "resultados.csv", index=False, encoding="utf-8")
     log.info(f"resultados por fold: {saida / 'resultados.csv'}")
 
-    resumo = summary_table(df)
+    resumo = summary_table(df, alvo_log=data.alvo_log)
     resumo.to_csv(saida / "resumo.csv", encoding="utf-8")
     with pd.option_context("display.width", 200, "display.max_columns", 30):
         log.info("resumo (media sobre os folds externos):\n" + resumo.to_string())

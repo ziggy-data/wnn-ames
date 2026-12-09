@@ -103,7 +103,9 @@ def check_complete(df: pd.DataFrame) -> tuple[int, int]:
 # --------------------------------------------------------------------------- #
 # Tabelas
 # --------------------------------------------------------------------------- #
-def summary_table(df: pd.DataFrame) -> pd.DataFrame:
+def summary_table(df: pd.DataFrame, alvo_log: bool = True) -> pd.DataFrame:
+    """Medias por modelo. Com alvo_log=False (alvo na escala original, como o UPDRS do Parkinson's), as
+    colunas de erro saem sem o sufixo _log: rmse, rmse_dp e mae."""
     g = df.groupby("modelo")
     t = pd.DataFrame({
         "rmse_log": g["rmse"].mean(),
@@ -121,6 +123,8 @@ def summary_table(df: pd.DataFrame) -> pd.DataFrame:
         wnn = df[df["familia"] == "wnn"].groupby("modelo")
         t["sem_voto_pct"] = 100 * wnn["sem_voto_teste"].sum() / wnn["n_teste"].sum()
     t = t.sort_values("rmse_log")
+    if not alvo_log:
+        t = t.rename(columns={"rmse_log": "rmse", "rmse_log_dp": "rmse_dp", "mae_log": "mae"})
     t.index = [nome(m) for m in t.index]
     t.index.name = "modelo"
     return t

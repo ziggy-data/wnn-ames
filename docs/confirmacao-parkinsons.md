@@ -131,3 +131,22 @@ predição 1,07×, busca 1,4×. Tamanho praticamente igual nos quatro (cerca de 
   grade ficou igual à do Ames de propósito, como foi pré-registrado, mas uma grade maior pode melhorar as ReWs
   sem calibração e encurtar a vantagem do P3. Antes de levar o número ao relatório, vale uma rodada com mais
   bits (1.024) e tupla 56, sem passar de 64 (o limite do endereço na wisardpkg).
+
+## Sensibilidade à grade (escrita antes de rodar, 09/12/2026)
+
+Na confirmação, a busca da ReW sem calibração parou no canto da grade (512 bits, tupla 48) em 47 de 50 folds,
+enquanto a ReW calibrada escolheu tupla 40 em 33. Se a grade limita mais a referência do que a ReW calibrada,
+parte da vantagem do passo 3 pode vir da grade, e não da calibração.
+
+- Mudança única: a grade da ReW vai até 1.024 bits e tupla 56 (bits 64, 128, 256, 512 e 1.024; tupla 24, 32,
+  40, 48 e 56), na referência e no passo 3 (`configs/parkinsons_grade_maior.toml`). A tupla para em 56 para
+  ficar abaixo do limite de 64 bits do endereço. Mesmos folds, mesmas médias, mesmo critério.
+- Só a referência e o passo 3: o passo 1 não melhorou e a combinação empatou com o passo 3. Os baselines
+  não mudam (o hash da configuração de cada um é o mesmo) e são reaproveitados da execução anterior.
+- **S3 (hipótese):** com a grade maior, o passo 3 continua melhor que a referência. Critério: IC 95% do Δ
+  inteiro abaixo de zero e p < 0,05 (um teste só).
+- Descritivo: em quantos folds a busca para no canto novo (1.024 bits, tupla 56) e quanto a referência e o
+  passo 3 mudam em relação à grade anterior, pareados nos mesmos 50 folds.
+- Como será relatado: se o S3 falhar, a apresentação e o relatório dizem que a vantagem do passo 3 no
+  Parkinson's depende da grade. Se a busca ainda parar no canto novo na maioria dos folds, isso fica como
+  limitação, sem outra rodada.

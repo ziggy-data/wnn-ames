@@ -47,7 +47,9 @@ def test_analise_de_um_conjunto_de_ponta_a_ponta(tmp_path, monkeypatch):
     assert com_passo.A.isin(ac.PASSOS).all()                                # orientados como passo - outro
     q = pd.read_csv(saida / "quintis.csv")
     assert q.groupby("modelo").exemplos.sum().eq(90).all()                  # todos os exemplos, nos 5 quintis
-    assert "mae_usd" not in pd.read_csv(saida / "resumo.csv").columns        # alvo sem log: nada em "US$"
+    resumo = pd.read_csv(saida / "resumo.csv")
+    assert "mae_usd" not in resumo.columns                                   # alvo sem log: nada em "US$"
+    assert {"rmse", "rmse_dp", "mae"} <= set(resumo.columns) and "rmse_log" not in resumo.columns
     bits = pd.read_csv(saida / "bits_passo1.csv")
     total = bits.groupby(["rep", "fold"]).agg(soma=("bits", "sum"), base=("bits_base", "first"),
                                               n=("variavel", "size"))
@@ -59,3 +61,15 @@ def test_analise_de_um_conjunto_de_ponta_a_ponta(tmp_path, monkeypatch):
     pred.to_json(tmp_path / "pk" / "predicoes" / "ridge.jsonl", orient="records", lines=True)
     with pytest.raises(AnaliseInterrompida, match="exemplos de teste diferentes"):
         ac.main(args)
+
+
+def test_resumo_nomeia_as_colunas_pela_escala_do_alvo():
+    from wnn_ames.analysis import summary_table
+    df = pd.DataFrame({"modelo": ["a", "a", "b", "b"], "rmse": [1.0, 2.0, 3.0, 4.0], "mae": [0.5, 1.0, 1.5, 2.0],
+                       "r2": 0.1, "mae_usd": float("nan"), "tempo_treino_s": 1.0, "tempo_predicao_s": 0.1,
+                       "n_teste": 10, "tempo_busca_s": 2.0, "info_tamanho_bytes": 1024.0})
+    ames = summary_table(df)
+    assert {"rmse_log", "rmse_log_dp", "mae_log"} <= set(ames.columns)      # padrao: Ames, alvo em log
+    pk = summary_table(df, alvo_log=False)
+    assert {"rmse", "rmse_dp", "mae"} <= set(pk.columns) and not any(c.endswith("_log") for c in pk.columns)
+    assert list(pk["rmse"]) == [1.5, 3.5]                                    # mesmos numeros, so o nome muda
