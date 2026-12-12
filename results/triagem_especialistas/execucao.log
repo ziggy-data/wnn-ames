@@ -1,0 +1,69 @@
+00:39:50 50 folds (10 x 5), 2 processo(s); tuplas dos especialistas (16, 24, 32, 40)
+00:40:03 [ 1/50] rep 0 fold 0  base 0.1751  calib -0.0058  comite5 -0.0008 | contra calib: esp20 +0.0045  esp40 +0.0017  suave +0.0019  oraculo40 -0.0107 | acionadas 114+89
+00:40:03 [ 2/50] rep 0 fold 4  base 0.1539  calib -0.0112  comite5 -0.0016 | contra calib: esp20 +0.0046  esp40 +0.0038  suave +0.0049  oraculo40 -0.0020 | acionadas 127+119
+00:40:16 [ 3/50] rep 0 fold 1  base 0.1527  calib -0.0046  comite5 +0.0011 | contra calib: esp20 +0.0105  esp40 +0.0030  suave +0.0030  oraculo40 -0.0038 | acionadas 130+122
+00:40:16 [ 4/50] rep 1 fold 0  base 0.1669  calib -0.0103  comite5 +0.0005 | contra calib: esp20 +0.0091  esp40 +0.0061  suave +0.0069  oraculo40 -0.0009 | acionadas 111+116
+00:40:28 [ 5/50] rep 0 fold 2  base 0.1468  calib -0.0084  comite5 -0.0030 | contra calib: esp20 +0.0044  esp40 +0.0043  suave +0.0050  oraculo40 +0.0001 | acionadas 113+125
+00:40:28 [ 6/50] rep 1 fold 1  base 0.1511  calib -0.0044  comite5 -0.0005 | contra calib: esp20 +0.0069  esp40 +0.0008  suave +0.0007  oraculo40 -0.0132 | acionadas 142+97
+00:40:40 [ 7/50] rep 0 fold 3  base 0.1458  calib -0.0015  comite5 -0.0026 | contra calib: esp20 +0.0061  esp40 -0.0015  suave -0.0024  oraculo40 -0.0198 | acionadas 113+125
+00:40:41 [ 8/50] rep 1 fold 2  base 0.1419  calib -0.0143  comite5 -0.0007 | contra calib: esp20 +0.0127  esp40 +0.0095  suave +0.0102  oraculo40 +0.0047 | acionadas 118+117
+00:40:53 [ 9/50] rep 1 fold 3  base 0.1666  calib -0.0038  comite5 -0.0023 | contra calib: esp20 +0.0006  esp40 -0.0009  suave -0.0005  oraculo40 -0.0122 | acionadas 111+95
+00:40:55 [10/50] rep 2 fold 2  base 0.1421  calib +0.0020  comite5 -0.0038 | contra calib: esp20 +0.0024  esp40 -0.0027  suave -0.0028  oraculo40 -0.0143 | acionadas 116+107
+00:41:11 [11/50] rep 1 fold 4  base 0.1457  calib -0.0087  comite5 -0.0018 | contra calib: esp20 +0.0021  esp40 +0.0051  suave +0.0050  oraculo40 -0.0038 | acionadas 96+119
+00:41:13 [12/50] rep 2 fold 3  base 0.1425  calib +0.0014  comite5 -0.0020 | contra calib: esp20 +0.0002  esp40 -0.0040  suave -0.0051  oraculo40 -0.0131 | acionadas 128+96
+00:41:25 [13/50] rep 2 fold 0  base 0.1491  calib -0.0094  comite5 -0.0014 | contra calib: esp20 +0.0049  esp40 +0.0032  suave +0.0048  oraculo40 -0.0061 | acionadas 112+116
+00:41:25 [14/50] rep 2 fold 4  base 0.1717  calib -0.0154  comite5 -0.0011 | contra calib: esp20 +0.0080  esp40 +0.0078  suave +0.0085  oraculo40 -0.0000 | acionadas 112+114
+00:41:38 [15/50] rep 2 fold 1  base 0.1734  calib -0.0094  comite5 -0.0016 | contra calib: esp20 +0.0079  esp40 +0.0045  suave +0.0029  oraculo40 -0.0081 | acionadas 106+114
+00:41:38 [16/50] rep 3 fold 0  base 0.1847  calib -0.0107  comite5 -0.0009 | contra calib: esp20 +0.0074  esp40 +0.0064  suave +0.0069  oraculo40 +0.0002 | acionadas 115+101
+00:41:51 [17/50] rep 3 fold 1  base 0.1387  calib -0.0020  comite5 -0.0007 | contra calib: esp20 +0.0059  esp40 -0.0035  suave -0.0027  oraculo40 -0.0092 | acionadas 101+118
+00:41:52 [18/50] rep 4 fold 0  base 0.1415  calib -0.0038  comite5 -0.0023 | contra calib: esp20 +0.0026  esp40 -0.0043  suave -0.0038  oraculo40 -0.0134 | acionadas 132+122
+00:42:03 [19/50] rep 4 fold 1  base 0.1489  calib -0.0028  comite5 -0.0013 | contra calib: esp20 +0.0021  esp40 -0.0009  suave -0.0016  oraculo40 -0.0124 | acionadas 119+109
+00:42:04 [20/50] rep 3 fold 2  base 0.1376  calib -0.0019  comite5 +0.0012 | contra calib: esp20 +0.0024  esp40 -0.0014  suave -0.0016  oraculo40 -0.0141 | acionadas 120+115
+00:42:16 [21/50] rep 4 fold 2  base 0.1263  calib -0.0013  comite5 +0.0014 | contra calib: esp20 +0.0027  esp40 -0.0018  suave -0.0025  oraculo40 -0.0097 | acionadas 92+106
+00:42:16 [22/50] rep 3 fold 3  base 0.1534  calib -0.0093  comite5 -0.0012 | contra calib: esp20 +0.0054  esp40 +0.0036  suave +0.0019  oraculo40 -0.0053 | acionadas 134+92
+00:42:27 [23/50] rep 4 fold 3  base 0.2087  calib -0.0168  comite5 -0.0018 | contra calib: esp20 +0.0102  esp40 +0.0115  suave +0.0123  oraculo40 +0.0012 | acionadas 109+111
+00:42:28 [24/50] rep 3 fold 4  base 0.1566  calib -0.0091  comite5 -0.0025 | contra calib: esp20 +0.0030  esp40 +0.0039  suave +0.0043  oraculo40 -0.0072 | acionadas 139+110
+00:42:40 [25/50] rep 4 fold 4  base 0.1404  calib -0.0026  comite5 -0.0016 | contra calib: esp20 +0.0049  esp40 -0.0005  suave +0.0035  oraculo40 -0.0114 | acionadas 129+118
+00:42:41 [26/50] rep 5 fold 3  base 0.1852  calib -0.0113  comite5 -0.0030 | contra calib: esp20 +0.0078  esp40 +0.0051  suave +0.0033  oraculo40 -0.0075 | acionadas 123+92
+00:42:53 [27/50] rep 5 fold 0  base 0.1319  calib -0.0055  comite5 -0.0027 | contra calib: esp20 +0.0065  esp40 +0.0013  suave +0.0025  oraculo40 -0.0115 | acionadas 117+101
+00:42:54 [28/50] rep 5 fold 4  base 0.1691  calib -0.0104  comite5 -0.0011 | contra calib: esp20 +0.0070  esp40 +0.0040  suave +0.0042  oraculo40 -0.0024 | acionadas 105+119
+00:43:06 [29/50] rep 5 fold 1  base 0.1354  calib -0.0022  comite5 -0.0003 | contra calib: esp20 +0.0074  esp40 +0.0004  suave -0.0007  oraculo40 -0.0118 | acionadas 110+99
+00:43:07 [30/50] rep 6 fold 0  base 0.1419  calib -0.0032  comite5 -0.0018 | contra calib: esp20 +0.0003  esp40 +0.0008  suave +0.0017  oraculo40 -0.0090 | acionadas 108+107
+00:43:20 [31/50] rep 6 fold 1  base 0.1328  calib -0.0055  comite5 -0.0006 | contra calib: esp20 +0.0013  esp40 +0.0018  suave +0.0031  oraculo40 -0.0024 | acionadas 97+106
+00:43:21 [32/50] rep 5 fold 2  base 0.1478  calib -0.0060  comite5 -0.0011 | contra calib: esp20 -0.0010  esp40 +0.0044  suave +0.0052  oraculo40 -0.0041 | acionadas 97+123
+00:43:34 [33/50] rep 6 fold 2  base 0.1573  calib -0.0135  comite5 -0.0023 | contra calib: esp20 +0.0081  esp40 +0.0049  suave +0.0060  oraculo40 -0.0074 | acionadas 113+110
+00:43:35 [34/50] rep 7 fold 1  base 0.1686  calib -0.0085  comite5 -0.0022 | contra calib: esp20 +0.0023  esp40 +0.0008  suave +0.0007  oraculo40 -0.0088 | acionadas 110+123
+00:43:46 [35/50] rep 6 fold 3  base 0.1686  calib -0.0064  comite5 -0.0015 | contra calib: esp20 +0.0053  esp40 +0.0019  suave +0.0004  oraculo40 -0.0076 | acionadas 112+102
+00:43:47 [36/50] rep 7 fold 2  base 0.1463  calib -0.0079  comite5 -0.0022 | contra calib: esp20 +0.0054  esp40 +0.0044  suave +0.0037  oraculo40 -0.0063 | acionadas 123+91
+00:44:00 [37/50] rep 6 fold 4  base 0.1734  calib -0.0102  comite5 -0.0012 | contra calib: esp20 +0.0085  esp40 +0.0063  suave +0.0059  oraculo40 -0.0056 | acionadas 127+99
+00:44:00 [38/50] rep 7 fold 3  base 0.1748  calib -0.0050  comite5 -0.0004 | contra calib: esp20 +0.0021  esp40 +0.0005  suave -0.0004  oraculo40 -0.0069 | acionadas 124+100
+00:44:12 [39/50] rep 7 fold 0  base 0.1464  calib -0.0093  comite5 -0.0028 | contra calib: esp20 +0.0124  esp40 +0.0044  suave +0.0036  oraculo40 -0.0014 | acionadas 103+137
+00:44:13 [40/50] rep 7 fold 4  base 0.1396  calib -0.0025  comite5 -0.0052 | contra calib: esp20 +0.0011  esp40 -0.0023  suave -0.0007  oraculo40 -0.0125 | acionadas 119+114
+00:44:26 [41/50] rep 8 fold 4  base 0.1453  calib -0.0055  comite5 +0.0006 | contra calib: esp20 -0.0007  esp40 +0.0023  suave +0.0043  oraculo40 -0.0047 | acionadas 107+126
+00:44:27 [42/50] rep 8 fold 0  base 0.1728  calib -0.0045  comite5 -0.0020 | contra calib: esp20 +0.0012  esp40 -0.0027  suave -0.0029  oraculo40 -0.0122 | acionadas 124+122
+00:44:38 [43/50] rep 9 fold 0  base 0.1581  calib -0.0032  comite5 -0.0029 | contra calib: esp20 +0.0049  esp40 -0.0002  suave +0.0003  oraculo40 -0.0106 | acionadas 126+118
+00:44:39 [44/50] rep 8 fold 1  base 0.1542  calib -0.0084  comite5 -0.0016 | contra calib: esp20 +0.0074  esp40 +0.0042  suave +0.0046  oraculo40 -0.0105 | acionadas 141+101
+00:44:53 [45/50] rep 8 fold 2  base 0.1448  calib -0.0086  comite5 -0.0003 | contra calib: esp20 +0.0089  esp40 +0.0040  suave +0.0012  oraculo40 -0.0075 | acionadas 104+124
+00:44:53 [46/50] rep 9 fold 1  base 0.1638  calib -0.0135  comite5 -0.0011 | contra calib: esp20 +0.0115  esp40 +0.0082  suave +0.0073  oraculo40 -0.0062 | acionadas 111+109
+00:45:05 [47/50] rep 8 fold 3  base 0.1576  calib -0.0095  comite5 -0.0018 | contra calib: esp20 +0.0092  esp40 +0.0052  suave +0.0042  oraculo40 -0.0027 | acionadas 111+86
+00:45:05 [48/50] rep 9 fold 2  base 0.1699  calib -0.0118  comite5 -0.0005 | contra calib: esp20 +0.0042  esp40 +0.0051  suave +0.0067  oraculo40 -0.0009 | acionadas 132+104
+00:45:19 [49/50] rep 9 fold 3  base 0.1433  calib -0.0028  comite5 -0.0001 | contra calib: esp20 +0.0015  esp40 -0.0013  suave -0.0015  oraculo40 -0.0084 | acionadas 118+119
+00:45:31 [50/50] rep 9 fold 4  base 0.1360  calib -0.0066  comite5 -0.0015 | contra calib: esp20 +0.0059  esp40 +0.0035  suave +0.0056  oraculo40 -0.0027 | acionadas 100+108
+00:45:32 base e calib_iso iguais a results/triagem_trabalhos_futuros/folds.jsonl em todos os folds (dif. max. 0.0e+00)
+00:45:32 resumo (dif < 0 = melhor; oraculos sao diagnostico):
+   variante   rmse  rmse_dp  dif_vs_base  p_holm_vs_base  dif_vs_calib  ic95_inf_vs_calib  ic95_sup_vs_calib  melhores_que_calib  p_holm_vs_calib  vies_baratas  vies_caras
+       base 0.1545   0.0164          NaN             NaN           NaN                NaN                NaN                 NaN              NaN        0.1722     -0.0817
+    comite5 0.1531   0.0164      -0.0014          0.0683           NaN                NaN                NaN                 NaN              NaN        0.1725     -0.0814
+  calib_iso 0.1476   0.0143      -0.0069          0.0095           NaN                NaN                NaN                 NaN              NaN        0.0972     -0.0445
+      esp20 0.1528   0.0153      -0.0017          0.3535        0.0052             0.0016             0.0088                 2.0           0.0174        0.0906     -0.0434
+      esp40 0.1500   0.0158      -0.0045          0.0000        0.0024            -0.0013             0.0061                14.0           0.3941        0.1403     -0.0807
+esp40_suave 0.1502   0.0156      -0.0044          0.0007        0.0026            -0.0014             0.0065                14.0           0.3941        0.1318     -0.0770
+  oraculo20 0.1321   0.0155      -0.0224             NaN       -0.0155            -0.0210            -0.0100                50.0              NaN        0.0453     -0.0046
+  oraculo40 0.1405   0.0158      -0.0140             NaN       -0.0071            -0.0123            -0.0019                46.0              NaN        0.1211     -0.0659
+00:45:32 acionamento pela previsao calibrada: 116.0 baratas e 110.3 caras por fold (reais: 118.0 e 117.6); acerto 80% e 87%; cobertura 79% e 82%
+00:45:32 acionamento pela previsao crua: 114.4 baratas e 102.6 caras por fold (reais: 118.0 e 117.6); acerto 81% e 90%; cobertura 78% e 79%
+00:45:32 especialista 20% baratas: 471 casas de treino; tuplas escolhidas {32: 23, 40: 27}; sem voto no teste 84.1/fold
+00:45:32 especialista 20% caras: 470 casas de treino; tuplas escolhidas {32: 18, 40: 32}; sem voto no teste 0.7/fold
+00:45:32 especialista 40% baratas: 939 casas de treino; tuplas escolhidas {32: 1, 40: 49}; sem voto no teste 37.9/fold
+00:45:32 especialista 40% caras: 938 casas de treino; tuplas escolhidas {32: 14, 40: 36}; sem voto no teste 0.4/fold
+00:45:32 inclinacao da calibracao (LOO) na base: 1.105
