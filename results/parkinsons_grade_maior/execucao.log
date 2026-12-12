@@ -1,0 +1,120 @@
+20:19:54 INFO configuracao: configs\parkinsons_grade_maior.toml
+20:19:54 INFO dados | arquivo: parkinsons_updrs.data (5875 gravacoes, 42 pacientes)
+20:19:54 INFO dados | alvo: total_UPDRS em pontos da escala (sem log)
+20:19:54 INFO dados | preditores: as 16 medidas de voz; paciente, idade, sexo, tempo no estudo e o outro UPDRS fora
+20:19:54 INFO dados | amostras finais: 5875
+20:19:54 INFO protocolo: 10 x 5-fold externo (50 folds), 3-fold interno, semente 2026
+20:19:54 INFO retomando: 250 tarefas ja concluidas em results\parkinsons_grade_maior\resultados
+20:19:54 INFO fase 1: 100 tarefas, 4 processo(s), processo novo a cada 4 tarefa(s)
+20:20:51 INFO [   1/100] rew_quantis_numpy      rep  1 fold 3  RMSE 8.9090  bits=1024 tupla=56 media=potencia2  busca 52.9s  treino 1.20s  sem voto 0/1175  faltam ~22 min
+20:20:51 INFO [   2/100] rew_quantis_numpy      rep  0 fold 0  RMSE 9.3834  bits=1024 tupla=56 media=potencia2  busca 52.9s  treino 1.28s  sem voto 0/1175  faltam ~22 min
+20:20:51 INFO [   3/100] rew_quantis_numpy      rep  0 fold 4  RMSE 8.7474  bits=1024 tupla=56 media=potencia2  busca 53.2s  treino 1.29s  sem voto 0/1175  faltam ~22 min
+20:20:52 INFO [   4/100] rew_quantis_numpy      rep  2 fold 2  RMSE 8.8962  bits=1024 tupla=48 media=potencia2  busca 54.5s  treino 1.00s  sem voto 0/1175  faltam ~22 min
+20:21:43 INFO [   5/100] rew_quantis_numpy      rep  1 fold 4  RMSE 8.9521  bits=1024 tupla=56 media=potencia2  busca 50.7s  treino 1.23s  sem voto 0/1175  faltam ~21 min
+20:21:44 INFO [   6/100] rew_quantis_numpy      rep  1 fold 0  RMSE 8.9402  bits=1024 tupla=56 media=potencia2  busca 51.1s  treino 1.29s  sem voto 0/1175  faltam ~21 min
+20:21:46 INFO [   7/100] rew_quantis_numpy      rep  0 fold 1  RMSE 9.1426  bits=1024 tupla=56 media=potencia2  busca 54.3s  treino 1.26s  sem voto 0/1175  faltam ~21 min
+20:21:47 INFO [   8/100] rew_quantis_numpy      rep  2 fold 3  RMSE 9.0951  bits=1024 tupla=56 media=potencia2  busca 53.7s  treino 1.16s  sem voto 0/1175  faltam ~21 min
+20:22:36 INFO [   9/100] rew_quantis_numpy      rep  1 fold 1  RMSE 9.2500  bits=1024 tupla=56 media=potencia2  busca 51.2s  treino 1.16s  sem voto 0/1175  faltam ~21 min
+20:22:40 INFO [  10/100] rew_quantis_numpy      rep  2 fold 0  RMSE 9.2001  bits=1024 tupla=56 media=potencia2  busca 55.6s  treino 1.19s  sem voto 0/1175  faltam ~20 min
+20:22:40 INFO [  11/100] rew_quantis_numpy      rep  0 fold 2  RMSE 9.0289  bits=1024 tupla=56 media=potencia2  busca 51.9s  treino 1.25s  sem voto 1/1175  faltam ~20 min
+20:22:44 INFO [  12/100] rew_quantis_numpy      rep  2 fold 4  RMSE 8.9827  bits=1024 tupla=56 media=potencia2  busca 55.2s  treino 1.37s  sem voto 0/1175  faltam ~20 min
+20:23:31 INFO [  13/100] rew_quantis_numpy      rep  1 fold 2  RMSE 9.1341  bits=1024 tupla=48 media=potencia2  busca 53.9s  treino 1.21s  sem voto 0/1175  faltam ~20 min
+20:23:33 INFO [  14/100] rew_quantis_numpy      rep  0 fold 3  RMSE 8.8467  bits=512 tupla=56 media=potencia2  busca 52.9s  treino 0.46s  sem voto 1/1175  faltam ~20 min
+20:23:37 INFO [  15/100] rew_quantis_numpy      rep  2 fold 1  RMSE 8.9491  bits=1024 tupla=56 media=potencia2  busca 55.4s  treino 1.22s  sem voto 0/1175  faltam ~19 min
+20:23:39 INFO [  16/100] rew_quantis_numpy      rep  3 fold 0  RMSE 8.9509  bits=1024 tupla=56 media=potencia2  busca 54.1s  treino 1.10s  sem voto 0/1175  faltam ~19 min
+20:24:27 INFO [  17/100] rew_quantis_numpy      rep  3 fold 1  RMSE 9.1520  bits=1024 tupla=56 media=potencia2  busca 52.1s  treino 1.29s  sem voto 0/1175  faltam ~19 min
+20:24:30 INFO [  18/100] rew_quantis_numpy      rep  4 fold 4  RMSE 8.8374  bits=1024 tupla=56 media=potencia2  busca 50.0s  treino 1.18s  sem voto 0/1175  faltam ~19 min
+20:24:31 INFO [  19/100] rew_quantis_numpy      rep  4 fold 0  RMSE 9.2092  bits=1024 tupla=56 media=potencia2  busca 54.1s  treino 1.35s  sem voto 0/1175  faltam ~18 min
+20:24:32 INFO [  20/100] rew_quantis_numpy      rep  5 fold 3  RMSE 9.0715  bits=1024 tupla=56 media=potencia2  busca 49.3s  treino 1.08s  sem voto 0/1175  faltam ~18 min
+20:25:18 INFO [  21/100] rew_quantis_numpy      rep  3 fold 2  RMSE 8.8940  bits=1024 tupla=56 media=potencia2  busca 49.6s  treino 1.24s  sem voto 0/1175  faltam ~18 min
+20:25:23 INFO [  22/100] rew_quantis_numpy      rep  4 fold 1  RMSE 8.9901  bits=1024 tupla=56 media=potencia2  busca 50.4s  treino 1.29s  sem voto 0/1175  faltam ~18 min
+20:25:25 INFO [  23/100] rew_quantis_numpy      rep  5 fold 0  RMSE 8.9676  bits=1024 tupla=56 media=potencia2  busca 53.4s  treino 1.33s  sem voto 0/1175  faltam ~17 min
+20:25:26 INFO [  24/100] rew_quantis_numpy      rep  5 fold 4  RMSE 9.0788  bits=1024 tupla=56 media=potencia2  busca 52.7s  treino 1.16s  sem voto 0/1175  faltam ~17 min
+20:26:10 INFO [  25/100] rew_quantis_numpy      rep  3 fold 3  RMSE 9.1784  bits=1024 tupla=56 media=potencia2  busca 50.1s  treino 1.14s  sem voto 1/1175  faltam ~17 min
+20:26:17 INFO [  26/100] rew_quantis_numpy      rep  4 fold 2  RMSE 8.8277  bits=1024 tupla=56 media=potencia2  busca 52.0s  treino 1.22s  sem voto 0/1175  faltam ~17 min
+20:26:19 INFO [  27/100] rew_quantis_numpy      rep  5 fold 1  RMSE 9.2703  bits=1024 tupla=56 media=potencia2  busca 52.1s  treino 1.19s  sem voto 0/1175  faltam ~16 min
+20:26:19 INFO [  28/100] rew_quantis_numpy      rep  6 fold 0  RMSE 9.1025  bits=1024 tupla=56 media=potencia2  busca 51.7s  treino 1.08s  sem voto 0/1175  faltam ~16 min
+20:27:06 INFO [  29/100] rew_quantis_numpy      rep  3 fold 4  RMSE 8.7913  bits=1024 tupla=56 media=potencia2  busca 54.4s  treino 1.39s  sem voto 0/1175  faltam ~16 min
+20:27:14 INFO [  30/100] rew_quantis_numpy      rep  4 fold 3  RMSE 9.1605  bits=1024 tupla=56 media=potencia2  busca 55.6s  treino 1.28s  sem voto 1/1175  faltam ~16 min
+20:27:16 INFO [  31/100] rew_quantis_numpy      rep  5 fold 2  RMSE 8.7982  bits=1024 tupla=56 media=potencia2  busca 55.9s  treino 1.26s  sem voto 0/1175  faltam ~16 min
+20:27:18 INFO [  32/100] rew_quantis_numpy      rep  6 fold 1  RMSE 9.0236  bits=1024 tupla=56 media=potencia2  busca 57.2s  treino 1.22s  sem voto 1/1175  faltam ~15 min
+20:28:02 INFO [  33/100] rew_quantis_numpy      rep  6 fold 2  RMSE 8.9173  bits=1024 tupla=56 media=potencia2  busca 52.2s  treino 1.27s  sem voto 1/1175  faltam ~15 min
+20:28:12 INFO [  34/100] rew_quantis_numpy      rep  7 fold 1  RMSE 9.2632  bits=512 tupla=48 media=potencia2  busca 54.4s  treino 0.58s  sem voto 0/1175  faltam ~15 min
+20:28:13 INFO [  35/100] rew_quantis_numpy      rep  8 fold 4  RMSE 9.0067  bits=1024 tupla=48 media=potencia2  busca 51.4s  treino 1.07s  sem voto 0/1175  faltam ~15 min
+20:28:14 INFO [  36/100] rew_quantis_numpy      rep  8 fold 0  RMSE 8.9239  bits=1024 tupla=56 media=potencia2  busca 53.8s  treino 1.10s  sem voto 0/1175  faltam ~14 min
+20:28:57 INFO [  37/100] rew_quantis_numpy      rep  6 fold 3  RMSE 8.9641  bits=1024 tupla=56 media=potencia2  busca 53.6s  treino 1.32s  sem voto 0/1175  faltam ~14 min
+20:29:06 INFO [  38/100] rew_quantis_numpy      rep  7 fold 2  RMSE 9.1348  bits=1024 tupla=56 media=potencia2  busca 52.9s  treino 1.16s  sem voto 0/1175  faltam ~14 min
+20:29:09 INFO [  39/100] rew_quantis_numpy      rep  9 fold 0  RMSE 9.1296  bits=1024 tupla=56 media=potencia2  busca 53.9s  treino 1.15s  sem voto 1/1175  faltam ~14 min
+20:29:10 INFO [  40/100] rew_quantis_numpy      rep  8 fold 1  RMSE 9.0758  bits=1024 tupla=56 media=potencia2  busca 54.6s  treino 1.24s  sem voto 0/1175  faltam ~14 min
+20:29:53 INFO [  41/100] rew_quantis_numpy      rep  6 fold 4  RMSE 9.0499  bits=1024 tupla=56 media=potencia2  busca 54.1s  treino 1.35s  sem voto 0/1175  faltam ~13 min
+20:30:05 INFO [  42/100] rew_quantis_numpy      rep  7 fold 3  RMSE 8.7983  bits=1024 tupla=56 media=potencia2  busca 57.0s  treino 2.07s  sem voto 0/1175  faltam ~13 min
+20:30:10 INFO [  43/100] rew_quantis_numpy      rep  9 fold 1  RMSE 8.9377  bits=1024 tupla=56 media=potencia2  busca 59.9s  treino 1.34s  sem voto 0/1175  faltam ~13 min
+20:30:11 INFO [  44/100] rew_quantis_numpy      rep  8 fold 2  RMSE 8.8836  bits=1024 tupla=56 media=potencia2  busca 59.9s  treino 1.23s  sem voto 1/1175  faltam ~13 min
+20:30:57 INFO [  45/100] rew_quantis_numpy      rep  7 fold 0  RMSE 9.1365  bits=1024 tupla=56 media=potencia2  busca 62.6s  treino 1.28s  sem voto 0/1175  faltam ~13 min
+20:31:04 INFO [  46/100] rew_quantis_numpy      rep  7 fold 4  RMSE 8.8758  bits=1024 tupla=56 media=potencia2  busca 57.2s  treino 1.33s  sem voto 0/1175  faltam ~12 min
+20:31:09 INFO [  47/100] rew_quantis_numpy      rep  9 fold 2  RMSE 9.1688  bits=1024 tupla=56 media=potencia2  busca 57.8s  treino 1.33s  sem voto 0/1175  faltam ~12 min
+20:31:10 INFO [  48/100] rew_quantis_numpy      rep  8 fold 3  RMSE 9.3439  bits=1024 tupla=48 media=potencia2  busca 57.5s  treino 1.34s  sem voto 0/1175  faltam ~12 min
+20:32:02 INFO [  49/100] rew_quantis_numpy      rep  9 fold 3  RMSE 9.0911  bits=1024 tupla=56 media=potencia2  busca 59.2s  treino 2.04s  sem voto 0/1175  faltam ~12 min
+20:32:32 INFO [  50/100] rew_p3_calibrada       rep  0 fold 2  RMSE 8.7815  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 83.2s  treino 2.14s  sem voto 0/1175  faltam ~18 min
+20:32:40 INFO [  51/100] rew_p3_calibrada       rep  2 fold 0  RMSE 9.0076  bits=1024 tupla=40 importancia=0.0 media=potencia2  busca 84.1s  treino 2.28s  sem voto 0/1175  faltam ~17 min
+20:32:40 INFO [  52/100] rew_p3_calibrada       rep  1 fold 1  RMSE 9.0368  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 85.2s  treino 2.28s  sem voto 0/1175  faltam ~17 min
+20:32:56 INFO [  53/100] rew_quantis_numpy      rep  9 fold 4  RMSE 8.8587  bits=1024 tupla=56 media=potencia2  busca 52.9s  treino 1.28s  sem voto 0/1175  faltam ~17 min
+20:33:49 INFO [  54/100] rew_p3_calibrada       rep  0 fold 3  RMSE 8.5512  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 74.3s  treino 2.21s  sem voto 0/1175  faltam ~16 min
+20:33:55 INFO [  55/100] rew_p3_calibrada       rep  2 fold 1  RMSE 8.9148  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 73.0s  treino 2.35s  sem voto 0/1175  faltam ~15 min
+20:33:55 INFO [  56/100] rew_p3_calibrada       rep  1 fold 2  RMSE 8.8392  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 73.1s  treino 2.19s  sem voto 0/1175  faltam ~15 min
+20:34:08 INFO [  57/100] rew_p3_calibrada       rep  0 fold 0  RMSE 9.2746  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 68.7s  treino 2.29s  sem voto 0/1175  faltam ~14 min
+20:35:04 INFO [  58/100] rew_p3_calibrada       rep  0 fold 4  RMSE 8.6388  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 72.5s  treino 2.40s  sem voto 0/1175  faltam ~14 min
+20:35:10 INFO [  59/100] rew_p3_calibrada       rep  2 fold 2  RMSE 8.4490  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 72.3s  treino 2.37s  sem voto 0/1175  faltam ~13 min
+20:35:11 INFO [  60/100] rew_p3_calibrada       rep  1 fold 3  RMSE 8.8395  bits=1024 tupla=40 importancia=0.0 media=potencia2  busca 73.0s  treino 2.54s  sem voto 0/1175  faltam ~13 min
+20:35:17 INFO [  61/100] rew_p3_calibrada       rep  0 fold 1  RMSE 9.0408  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 67.0s  treino 2.35s  sem voto 0/1175  faltam ~13 min
+20:36:27 INFO [  62/100] rew_p3_calibrada       rep  1 fold 0  RMSE 8.7889  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 80.1s  treino 2.48s  sem voto 0/1175  faltam ~12 min
+20:36:32 INFO [  63/100] rew_p3_calibrada       rep  1 fold 4  RMSE 8.8473  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 79.6s  treino 0.97s  sem voto 0/1175  faltam ~12 min
+20:36:33 INFO [  64/100] rew_p3_calibrada       rep  2 fold 3  RMSE 8.9605  bits=1024 tupla=40 importancia=0.0 media=potencia2  busca 79.9s  treino 2.44s  sem voto 0/1175  faltam ~12 min
+20:36:41 INFO [  65/100] rew_p3_calibrada       rep  2 fold 4  RMSE 8.9328  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 79.9s  treino 1.22s  sem voto 0/1175  faltam ~11 min
+20:37:43 INFO [  66/100] rew_p3_calibrada       rep  3 fold 3  RMSE 9.0365  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 70.3s  treino 2.11s  sem voto 0/1175  faltam ~11 min
+20:37:48 INFO [  67/100] rew_p3_calibrada       rep  4 fold 2  RMSE 8.7014  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 71.3s  treino 2.09s  sem voto 0/1175  faltam ~11 min
+20:37:50 INFO [  68/100] rew_p3_calibrada       rep  5 fold 1  RMSE 9.1736  bits=1024 tupla=40 importancia=0.0 media=potencia2  busca 71.9s  treino 2.31s  sem voto 0/1175  faltam ~10 min
+20:37:54 INFO [  69/100] rew_p3_calibrada       rep  3 fold 0  RMSE 8.8706  bits=1024 tupla=40 importancia=0.0 media=potencia2  busca 69.8s  treino 2.36s  sem voto 0/1175  faltam ~10 min
+20:38:54 INFO [  70/100] rew_p3_calibrada       rep  3 fold 4  RMSE 8.5874  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 69.0s  treino 2.12s  sem voto 0/1175  faltam ~10 min
+20:39:00 INFO [  71/100] rew_p3_calibrada       rep  4 fold 3  RMSE 8.8542  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 70.3s  treino 2.30s  sem voto 0/1175  faltam ~9 min
+20:39:03 INFO [  72/100] rew_p3_calibrada       rep  5 fold 2  RMSE 8.4536  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 70.7s  treino 2.20s  sem voto 0/1175  faltam ~9 min
+20:39:06 INFO [  73/100] rew_p3_calibrada       rep  3 fold 1  RMSE 8.9870  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 69.9s  treino 2.22s  sem voto 0/1175  faltam ~9 min
+20:40:07 INFO [  74/100] rew_p3_calibrada       rep  4 fold 0  RMSE 9.0384  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 70.6s  treino 2.05s  sem voto 0/1175  faltam ~8 min
+20:40:12 INFO [  75/100] rew_p3_calibrada       rep  4 fold 4  RMSE 8.6556  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 68.7s  treino 2.20s  sem voto 0/1175  faltam ~8 min
+20:40:13 INFO [  76/100] rew_p3_calibrada       rep  5 fold 3  RMSE 8.9300  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 69.7s  treino 1.04s  sem voto 0/1175  faltam ~8 min
+20:40:20 INFO [  77/100] rew_p3_calibrada       rep  3 fold 2  RMSE 8.7126  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 71.7s  treino 2.19s  sem voto 0/1175  faltam ~7 min
+20:41:17 INFO [  78/100] rew_p3_calibrada       rep  4 fold 1  RMSE 8.9016  bits=1024 tupla=40 importancia=0.0 media=potencia2  busca 68.1s  treino 2.07s  sem voto 0/1175  faltam ~7 min
+20:41:24 INFO [  79/100] rew_p3_calibrada       rep  5 fold 0  RMSE 8.7448  bits=1024 tupla=56 importancia=0.0 media=potencia2  busca 69.7s  treino 2.15s  sem voto 0/1175  faltam ~7 min
+20:41:26 INFO [  80/100] rew_p3_calibrada       rep  5 fold 4  RMSE 8.8998  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 70.2s  treino 2.20s  sem voto 0/1175  faltam ~6 min
+20:41:34 INFO [  81/100] rew_p3_calibrada       rep  6 fold 0  RMSE 9.0254  bits=1024 tupla=40 importancia=0.0 media=potencia2  busca 69.0s  treino 2.32s  sem voto 0/1175  faltam ~6 min
+20:42:32 INFO [  82/100] rew_p3_calibrada       rep  6 fold 4  RMSE 8.8038  bits=1024 tupla=40 importancia=0.0 media=potencia2  busca 70.1s  treino 2.39s  sem voto 0/1175  faltam ~6 min
+20:42:38 INFO [  83/100] rew_p3_calibrada       rep  7 fold 3  RMSE 8.6488  bits=1024 tupla=40 importancia=0.0 media=potencia2  busca 69.0s  treino 2.30s  sem voto 0/1175  faltam ~5 min
+20:42:40 INFO [  84/100] rew_p3_calibrada       rep  8 fold 2  RMSE 8.6426  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 68.7s  treino 2.18s  sem voto 0/1175  faltam ~5 min
+20:42:46 INFO [  85/100] rew_p3_calibrada       rep  6 fold 1  RMSE 9.0109  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 69.1s  treino 2.12s  sem voto 0/1175  faltam ~5 min
+20:43:43 INFO [  86/100] rew_p3_calibrada       rep  7 fold 0  RMSE 8.8685  bits=1024 tupla=40 importancia=0.0 media=potencia2  busca 68.6s  treino 2.33s  sem voto 0/1175  faltam ~4 min
+20:43:49 INFO [  87/100] rew_p3_calibrada       rep  7 fold 4  RMSE 8.6950  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 69.0s  treino 2.18s  sem voto 0/1175  faltam ~4 min
+20:43:50 INFO [  88/100] rew_p3_calibrada       rep  8 fold 3  RMSE 9.1015  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 67.5s  treino 2.13s  sem voto 0/1175  faltam ~4 min
+20:44:00 INFO [  89/100] rew_p3_calibrada       rep  6 fold 2  RMSE 8.7552  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 71.1s  treino 2.38s  sem voto 0/1175  faltam ~3 min
+20:44:56 INFO [  90/100] rew_p3_calibrada       rep  7 fold 1  RMSE 8.9346  bits=1024 tupla=40 importancia=0.0 media=potencia2  busca 69.8s  treino 2.36s  sem voto 0/1175  faltam ~3 min
+20:44:59 INFO [  91/100] rew_p3_calibrada       rep  8 fold 4  RMSE 8.6728  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 67.5s  treino 2.14s  sem voto 0/1175  faltam ~3 min
+20:45:01 INFO [  92/100] rew_p3_calibrada       rep  8 fold 0  RMSE 8.7112  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 69.9s  treino 2.20s  sem voto 0/1175  faltam ~2 min
+20:45:10 INFO [  93/100] rew_p3_calibrada       rep  6 fold 3  RMSE 8.6936  bits=1024 tupla=56 importancia=0.0 media=potencia2  busca 68.3s  treino 2.22s  sem voto 0/1175  faltam ~2 min
+20:46:09 INFO [  94/100] rew_p3_calibrada       rep  7 fold 2  RMSE 9.0769  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 71.0s  treino 2.27s  sem voto 0/1175  faltam ~2 min
+20:46:13 INFO [  95/100] rew_p3_calibrada       rep  8 fold 1  RMSE 9.0245  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 69.3s  treino 2.13s  sem voto 0/1175  faltam ~2 min
+20:46:14 INFO [  96/100] rew_p3_calibrada       rep  9 fold 0  RMSE 8.8320  bits=1024 tupla=40 importancia=0.0 media=potencia2  busca 72.5s  treino 2.26s  sem voto 0/1175  faltam ~1 min
+20:46:21 INFO [  97/100] rew_p3_calibrada       rep  9 fold 1  RMSE 8.8823  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 67.8s  treino 0.70s  sem voto 0/1175  faltam ~1 min
+20:47:14 INFO [  98/100] rew_p3_calibrada       rep  9 fold 2  RMSE 9.0292  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 51.0s  treino 1.70s  sem voto 0/1175  faltam ~1 min
+20:48:07 INFO [  99/100] rew_p3_calibrada       rep  9 fold 3  RMSE 8.8022  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 50.8s  treino 1.69s  sem voto 0/1175  faltam ~0 min
+20:48:59 INFO [ 100/100] rew_p3_calibrada       rep  9 fold 4  RMSE 8.6865  bits=1024 tupla=48 importancia=0.0 media=potencia2  busca 50.7s  treino 1.69s  sem voto 0/1175  faltam ~0 min
+20:49:00 INFO fase 2 (CReW): nada a fazer (tudo concluido)
+20:49:00 INFO resultados por fold: results\parkinsons_grade_maior\resultados.csv
+20:49:00 INFO resumo (media sobre os folds externos):
+                                     rmse   rmse_dp       mae        r2  mae_usd  treino_s  predicao_us_por_amostra       busca_s     tamanho_kb  folds  sem_voto_pct
+modelo                                                                                                                                                               
+MLP                              8.015850  0.212808  6.154312  0.437414      NaN  2.695315                 3.879408  1.531040e+01     886.480586     50           NaN
+Random Forest                    8.392981  0.172580  6.526007  0.383656      NaN  4.168339                61.042414  1.742136e+01  119869.146367     50           NaN
+XGBoost                          8.541156  0.149393  6.712470  0.361636      NaN  0.791337                 9.215860  7.943156e+00    2429.732578     50           NaN
+P3: calibracao isotonica         8.846968  0.180126  6.910650  0.315002      NaN  2.116644               172.392860  7.057176e+01   22715.626680     50      0.000000
+ReW termometro quantis (numpy)   9.026425  0.152982  7.228710  0.287202      NaN  1.236707               183.197857  5.398027e+01   23308.479023     50      0.013617
+Ridge                           10.176182  0.173287  8.336124  0.094334      NaN  0.010542                 0.824628  6.700000e-07       1.619141     50           NaN
+Media (trivial)                 10.700562  0.168334  8.658098 -0.001287      NaN  0.006539                 0.589586  6.280000e-07       1.205078     50           NaN

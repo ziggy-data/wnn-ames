@@ -1,0 +1,7 @@
+,valor
+folds,50.0
+escolhas_iguais,50.0
+dif_max_pred,1.7763568394002505e-15
+dif_max_rmse,0.0
+rmse_wisardpkg,0.15469554611571923
+rmse_numpy,0.15469554611571923

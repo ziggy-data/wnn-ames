@@ -7,8 +7,12 @@ build/
 .pytest_cache/
 data/*.csv
 data/*.data
-# resultados: so a execucao de referencia (base do relatorio) vai para o git
+# resultados: vao para o git a execucao de referencia (base do relatorio) e as que a apresentacao usa
 results/*
 !results/experimento/
+!results/proximos_passos_protocolo/
+!results/parkinsons/
+!results/parkinsons_grade_maior/
+!results/triagem_trabalhos_futuros/
 *.wdpkg
 .venv/

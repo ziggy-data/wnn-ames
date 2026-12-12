@@ -1,0 +1,13 @@
+modelo,parametro,valor,folds
+rew_quantis_numpy,bits,1024.0,48
+rew_quantis_numpy,bits,512.0,2
+rew_quantis_numpy,tupla,56.0,45
+rew_quantis_numpy,tupla,48.0,5
+rew_quantis_numpy,media,potencia2,50
+rew_p3_calibrada,bits,1024.0,46
+rew_p3_calibrada,bits,512.0,4
+rew_p3_calibrada,tupla,48.0,34
+rew_p3_calibrada,tupla,40.0,14
+rew_p3_calibrada,tupla,56.0,2
+rew_p3_calibrada,importancia,0.0,50
+rew_p3_calibrada,media,potencia2,50

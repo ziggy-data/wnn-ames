@@ -1,0 +1,52 @@
+Execucao ok: 7 modelos, 10 x 5-fold, mesmos exemplos de teste em todos.
+
+Resumo (media dos 50 folds):
+                                   rmse  rmse_dp     mae      r2  treino_s  predicao_us_por_amostra  busca_s   tamanho_kb  folds  sem_voto_pct
+modelo                                                                                                                                        
+MLP                              8.0159   0.2128  6.1543  0.4374    2.6953                   3.8794  15.3104     886.4806     50           NaN
+Random Forest                    8.3930   0.1726  6.5260  0.3837    4.1683                  61.0424  17.4214  119869.1464     50           NaN
+XGBoost                          8.5412   0.1494  6.7125  0.3616    0.7913                   9.2159   7.9432    2429.7326     50           NaN
+P3: calibracao isotonica         8.8470   0.1801  6.9107  0.3150    2.1166                 172.3929  70.5718   22715.6267     50        0.0000
+ReW termometro quantis (numpy)   9.0264   0.1530  7.2287  0.2872    1.2367                 183.1979  53.9803   23308.4790     50        0.0136
+Ridge                           10.1762   0.1733  8.3361  0.0943    0.0105                   0.8246   0.0000       1.6191     50           NaN
+Media (trivial)                 10.7006   0.1683  8.6581 -0.0013    0.0065                   0.5896   0.0000       1.2051     50           NaN
+
+Testes primarios (passo - rew_quantis_numpy; Holm sobre 1):
+          modelo  rmse     dif  ic95_inf  ic95_sup       t      p  melhor_em  pior_em  p_holm veredito
+rew_p3_calibrada 8.847 -0.1795   -0.2789     -0.08 -3.6254 0.0007         50        0  0.0007  melhora
+
+Pares com os passos (Holm sobre 21 pares):
+               A                 B  dif_media_A_menos_B  ic95_inf  ic95_sup  p_holm
+rew_p3_calibrada             media              -1.8536   -2.0758   -1.6313  0.0000
+rew_p3_calibrada               mlp               0.8311    0.6539    1.0083  0.0000
+rew_p3_calibrada     random_forest               0.4540    0.3250    0.5829  0.0000
+rew_p3_calibrada rew_quantis_numpy              -0.1795   -0.2789   -0.0800  0.0014
+rew_p3_calibrada             ridge              -1.3292   -1.5269   -1.1315  0.0000
+rew_p3_calibrada           xgboost               0.3058    0.1821    0.4295  0.0000
+
+Friedman: estatistica 299.2, p 1.2e-61, CD de Nemenyi 1.27
+modelo
+mlp                  1.00
+random_forest        2.04
+xgboost              2.96
+rew_p3_calibrada     4.00
+rew_quantis_numpy    5.00
+ridge                6.00
+media                7.00
+
+Quintis do alvo: 7.0-19.5, 19.5-25.8, 25.8-31.1, 31.1-39.2, 39.2-55.0
+modelo         mlp  random_forest  rew_p3_calibrada  rew_quantis_numpy  ridge  xgboost
+quintil                                                                               
+1o (menores)  63.9           74.2              78.8               96.3   97.2     71.0
+2o            18.3           21.5              20.6               26.9   27.4     21.2
+3o             3.9            5.6               4.2                7.9    6.6      5.8
+4o           -10.0          -10.6             -11.8               -9.5  -13.7    -10.1
+5o (maiores) -19.6          -24.8             -24.4              -24.8  -32.5    -24.4
+
+Custo (retreino no treino externo; x_ref = em relacao a referencia):
+                   treino_s  predicao_us_por_amostra  busca_s  tamanho_mb  treino_s_x_ref  predicao_us_por_amostra_x_ref  busca_s_x_ref  tamanho_mb_x_ref
+modelo                                                                                                                                                   
+rew_quantis_numpy     1.237                  183.198   53.980      22.762           1.000                          1.000          1.000             1.000
+rew_p3_calibrada      2.117                  172.393   70.572      22.183           1.712                          0.941          1.307             0.975
+
+Arquivos em results\parkinsons_grade_maior\analise

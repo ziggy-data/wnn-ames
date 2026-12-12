@@ -1,0 +1,15 @@
+modelo,rank_medio
+xgboost,1.24
+ridge,2.02
+mlp,2.76
+random_forest,3.98
+rew_p1_p3,5.32
+rew_p3_calibrada,6.5
+rew_p1_importancia,6.66
+rew_p2_comite,8.1
+rew_termo_quantis,9.24
+crew_termo_quantis,10.34
+rew_p4_minone,10.42
+rew_termo_linear,11.42
+rew_onehot_quantis,13.0
+media,14.0

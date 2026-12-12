@@ -1,0 +1,99 @@
+Pareamento ok: 10 x 5-fold, mesmos exemplos de teste.
+Referencia ok: ReW em numpy = wisardpkg em 50/50 folds (mesma escolha; dif. max. das predicoes 1.8e-15, do RMSE 0.0e+00).
+
+Resumo (media dos 50 folds):
+                                rmse_log  rmse_log_dp  mae_log      r2     mae_usd  treino_s  predicao_us_por_amostra  busca_s   tamanho_kb  folds  sem_voto_pct
+modelo                                                                                                                                                          
+P1 + P3                           0.1440       0.0150   0.0977  0.8730  16987.0470    0.9610                 153.4537  98.5704   19513.4312     50        0.0000
+P3: calibracao isotonica          0.1469       0.0145   0.1006  0.8679  17535.7201    1.1325                 198.4999  33.6686   20609.8552     50        0.0068
+P1: bits por importancia          0.1485       0.0167   0.0975  0.8651  16912.1366    0.6821                 200.9971  76.8390   24760.8885     50        0.0274
+P2: comite de 5 ReWs              0.1532       0.0164   0.1006  0.8565  17679.8881    3.0894                 897.0438  59.9706  132718.6183     50        0.0068
+ReW termometro quantis (numpy)    0.1547       0.0165   0.1015  0.8537  17850.5771    0.7234                 224.1820  25.4868   26178.7694     50        0.0718
+P4: minOne = 1                    0.1549       0.0166   0.1016  0.8532  17852.4003    0.7468                 239.5207  26.8279   26191.1273     50        0.0786
+
+Testes primarios (passo - referencia em numpy; Holm sobre 5):
+            modelo                   passo   rmse     dif  ic95_inf  ic95_sup       t      p  melhor_em  pior_em  p_holm      veredito
+rew_p1_importancia P1 bits por importancia 0.1485 -0.0062   -0.0093   -0.0032 -4.0894 0.0002         49        1  0.0007       melhora
+     rew_p2_comite     P2 comite de 5 ReWs 0.1532 -0.0015   -0.0030   -0.0001 -2.0838 0.0424         45        5  0.0848 sem diferenca
+  rew_p3_calibrada P3 calibracao isotonica 0.1469 -0.0078   -0.0131   -0.0025 -2.9595 0.0047         47        3  0.0142       melhora
+     rew_p4_minone           P4 minOne = 1 0.1549  0.0003   -0.0001    0.0006  1.3738 0.1757          2       48  0.1757 sem diferenca
+         rew_p1_p3                 P1 + P3 0.1440 -0.0107   -0.0160   -0.0055 -4.1275 0.0001         49        1  0.0007       melhora
+
+Secundarios (Holm sobre 91 pares, como nos slides):
+                 A                 B  dif_media_A_menos_B  ic95_inf  ic95_sup  p_holm
+rew_p1_importancia               mlp               0.0320    0.0223    0.0417  0.0000
+         rew_p1_p3               mlp               0.0275    0.0198    0.0352  0.0000
+     rew_p2_comite               mlp               0.0367    0.0269    0.0466  0.0000
+  rew_p3_calibrada               mlp               0.0304    0.0225    0.0383  0.0000
+     rew_p4_minone               mlp               0.0385    0.0285    0.0485  0.0000
+rew_p1_importancia     random_forest               0.0202    0.0154    0.0250  0.0000
+         rew_p1_p3     random_forest               0.0157    0.0121    0.0194  0.0000
+     rew_p2_comite     random_forest               0.0249    0.0200    0.0299  0.0000
+  rew_p3_calibrada     random_forest               0.0186    0.0147    0.0226  0.0000
+     rew_p4_minone     random_forest               0.0267    0.0217    0.0317  0.0000
+rew_p1_importancia rew_termo_quantis              -0.0062   -0.0093   -0.0032  0.0039
+rew_p1_importancia             ridge               0.0354    0.0274    0.0434  0.0000
+rew_p1_importancia           xgboost               0.0384    0.0294    0.0474  0.0000
+         rew_p1_p3 rew_termo_quantis              -0.0107   -0.0160   -0.0055  0.0035
+         rew_p1_p3             ridge               0.0309    0.0250    0.0368  0.0000
+         rew_p1_p3           xgboost               0.0339    0.0272    0.0406  0.0000
+     rew_p2_comite rew_termo_quantis              -0.0015   -0.0030   -0.0001  0.4655
+     rew_p2_comite             ridge               0.0401    0.0320    0.0483  0.0000
+     rew_p2_comite           xgboost               0.0431    0.0340    0.0523  0.0000
+  rew_p3_calibrada rew_termo_quantis              -0.0078   -0.0131   -0.0025  0.0853
+  rew_p3_calibrada             ridge               0.0338    0.0278    0.0398  0.0000
+  rew_p3_calibrada           xgboost               0.0368    0.0302    0.0435  0.0000
+     rew_p4_minone rew_termo_quantis               0.0003   -0.0001    0.0006  0.8787
+     rew_p4_minone             ridge               0.0419    0.0337    0.0501  0.0000
+     rew_p4_minone           xgboost               0.0449    0.0358    0.0540  0.0000
+
+Friedman: estatistica 623.9, p 6.0e-125, CD de Nemenyi 2.81
+modelo
+xgboost                1.24
+ridge                  2.02
+mlp                    2.76
+random_forest          3.98
+rew_p1_p3              5.32
+rew_p3_calibrada       6.50
+rew_p1_importancia     6.66
+rew_p2_comite          8.10
+rew_termo_quantis      9.24
+crew_termo_quantis    10.34
+rew_p4_minone         10.42
+rew_termo_linear      11.42
+rew_onehot_quantis    13.00
+media                 14.00
+
+Quintis de preco (mil US$): 13-124, 124-146, 146-178, 178-230, 230-625
+modelo             rew_p1_importancia  rew_p1_p3  rew_p2_comite  rew_p3_calibrada  rew_p4_minone  rew_quantis_numpy  rew_termo_quantis  ridge  xgboost
+quintil                                                                                                                                               
+1o (mais baratas)                12.2        6.5           13.8               6.5           14.0               13.9               13.9    4.2      4.5
+2o                               -1.7       -0.5           -1.1              -0.4           -1.1               -1.1               -1.1   -0.9     -0.3
+3o                               -1.7       -0.1           -1.6               0.1           -1.6               -1.6               -1.6   -0.4     -0.7
+4o                               -1.8       -0.7           -1.6              -0.5           -1.6               -1.6               -1.6   -0.1     -0.7
+5o (mais caras)                  -6.9       -4.9           -9.1              -5.3           -9.1               -9.2               -9.2   -2.7     -3.0
+
+Custo (refit no treino externo; x_ref = em relacao a ReW em numpy):
+                    treino_s  predicao_us_por_amostra  busca_s  tamanho_mb  sem_voto_pct  treino_s_x_ref  predicao_us_por_amostra_x_ref  busca_s_x_ref  tamanho_mb_x_ref
+modelo                                                                                                                                                                  
+rew_quantis_numpy      0.723                  224.182   25.487      25.565         0.072           1.000                          1.000          1.000             1.000
+rew_p1_importancia     0.682                  200.997   76.839      24.181         0.027           0.943                          0.897          3.015             0.946
+rew_p2_comite          3.089                  897.044   59.971     129.608         0.007           4.270                          4.001          2.353             5.070
+rew_p3_calibrada       1.132                  198.500   33.669      20.127         0.007           1.565                          0.885          1.321             0.787
+rew_p4_minone          0.747                  239.521   26.828      25.577         0.079           1.032                          1.068          1.053             1.000
+rew_p1_p3              0.961                  153.454   98.570      19.056         0.000           1.328                          0.685          3.868             0.745
+
+Passo 1: gamma > 0 em 50 folds; bits medios por variavel (top 10):
+variavel
+overallqual     1422.0
+grlivarea       1167.0
+garagecars      1105.0
+bsmtqual        1093.0
+exterqual       1066.0
+yearbuilt       1052.0
+kitchenqual     1016.0
+garagearea       995.0
+fullbath         926.0
+garagefinish     907.0
+
+Arquivos em results\proximos_passos_protocolo\analise

@@ -1,0 +1,479 @@
+16:24:54 INFO configuracao: configs\parkinsons.toml
+16:24:54 INFO dados | arquivo: parkinsons_updrs.data (5875 gravacoes, 42 pacientes)
+16:24:54 INFO dados | alvo: total_UPDRS em pontos da escala (sem log)
+16:24:54 INFO dados | preditores: as 16 medidas de voz; paciente, idade, sexo, tempo no estudo e o outro UPDRS fora
+16:24:54 INFO dados | amostras finais: 5875
+16:24:54 INFO protocolo: 10 x 5-fold externo (50 folds), 3-fold interno, semente 2026
+16:24:54 INFO fase 1: 450 tarefas, 4 processo(s), processo novo a cada 4 tarefa(s)
+16:24:55 INFO [   1/450] media                  rep  0 fold 0  RMSE 10.9633  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:24:55 INFO [   2/450] media                  rep  0 fold 1  RMSE 10.8898  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:55 INFO [   3/450] media                  rep  0 fold 2  RMSE 10.6473  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:55 INFO [   4/450] media                  rep  0 fold 3  RMSE 10.5604  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:56 INFO [   5/450] media                  rep  2 fold 4  RMSE 10.5362  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:56 INFO [   6/450] media                  rep  2 fold 0  RMSE 10.9459  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:56 INFO [   7/450] media                  rep  2 fold 3  RMSE 10.7477  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:56 INFO [   8/450] media                  rep  1 fold 0  RMSE 10.5394  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:56 INFO [   9/450] media                  rep  1 fold 1  RMSE 10.8568  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:56 INFO [  10/450] media                  rep  1 fold 2  RMSE 10.9310  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:56 INFO [  11/450] media                  rep  2 fold 1  RMSE 10.4885  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:56 INFO [  12/450] media                  rep  2 fold 2  RMSE 10.7805  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:24:56 INFO [  13/450] media                  rep  1 fold 3  RMSE 10.5626  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:24:56 INFO [  14/450] media                  rep  1 fold 4  RMSE 10.6117  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:56 INFO [  15/450] media                  rep  3 fold 0  RMSE 10.5018  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:56 INFO [  16/450] media                  rep  0 fold 4  RMSE 10.4535  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:24:58 INFO [  17/450] media                  rep  3 fold 1  RMSE 10.8158  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:24:58 INFO [  18/450] media                  rep  3 fold 2  RMSE 10.5481  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:58 INFO [  19/450] media                  rep  3 fold 3  RMSE 10.7952  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:58 INFO [  20/450] media                  rep  3 fold 4  RMSE 10.8367  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:59 INFO [  21/450] media                  rep  4 fold 0  RMSE 10.9573  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:24:59 INFO [  22/450] media                  rep  4 fold 4  RMSE 10.6467  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:24:59 INFO [  23/450] media                  rep  4 fold 1  RMSE 10.5985  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:59 INFO [  24/450] media                  rep  5 fold 0  RMSE 10.6873  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:59 INFO [  25/450] media                  rep  5 fold 3  RMSE 10.7485  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:24:59 INFO [  26/450] media                  rep  5 fold 4  RMSE 10.6015  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:59 INFO [  27/450] media                  rep  4 fold 2  RMSE 10.6679  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:59 INFO [  28/450] media                  rep  5 fold 1  RMSE 10.9138  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:59 INFO [  29/450] media                  rep  4 fold 3  RMSE 10.6602  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:59 INFO [  30/450] media                  rep  6 fold 0  RMSE 10.8284  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:59 INFO [  31/450] media                  rep  5 fold 2  RMSE 10.5480  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:24:59 INFO [  32/450] media                  rep  6 fold 1  RMSE 10.3640  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:00 INFO [  33/450] media                  rep  6 fold 2  RMSE 10.7117  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:00 INFO [  34/450] media                  rep  6 fold 3  RMSE 10.7466  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:00 INFO [  35/450] media                  rep  6 fold 4  RMSE 10.8393  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:00 INFO [  36/450] media                  rep  7 fold 0  RMSE 10.6339  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:01 INFO [  37/450] media                  rep  7 fold 1  RMSE 11.0946  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:01 INFO [  38/450] media                  rep  7 fold 2  RMSE 10.4616  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:01 INFO [  39/450] media                  rep  7 fold 3  RMSE 10.7467  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:01 INFO [  40/450] media                  rep  7 fold 4  RMSE 10.5540  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:01 INFO [  41/450] media                  rep  8 fold 0  RMSE 10.7035  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:01 INFO [  42/450] media                  rep  8 fold 4  RMSE 10.6956  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:01 INFO [  43/450] media                  rep  8 fold 1  RMSE 10.6185  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:01 INFO [  44/450] media                  rep  9 fold 0  RMSE 11.0441  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:01 INFO [  45/450] media                  rep  8 fold 2  RMSE 10.7027  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:01 INFO [  46/450] media                  rep  9 fold 1  RMSE 10.4542  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:01 INFO [  47/450] media                  rep  8 fold 3  RMSE 10.7851  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:01 INFO [  48/450] media                  rep  9 fold 2  RMSE 10.5066  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:02 INFO [  49/450] media                  rep  9 fold 3  RMSE 10.8821  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:02 INFO [  50/450] media                  rep  9 fold 4  RMSE 10.6130  -  busca 0.0s  treino 0.00s  faltam ~0 min
+16:25:02 INFO [  51/450] ridge                  rep  0 fold 0  RMSE 10.5626  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:02 INFO [  52/450] ridge                  rep  0 fold 1  RMSE 10.3026  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:03 INFO [  53/450] ridge                  rep  0 fold 2  RMSE 10.0959  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:03 INFO [  54/450] ridge                  rep  0 fold 3  RMSE 9.9193  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:03 INFO [  55/450] ridge                  rep  0 fold 4  RMSE 10.0163  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:03 INFO [  56/450] ridge                  rep  1 fold 0  RMSE 10.1928  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:03 INFO [  57/450] ridge                  rep  1 fold 1  RMSE 10.2730  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:03 INFO [  58/450] ridge                  rep  1 fold 2  RMSE 10.3344  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:03 INFO [  59/450] ridge                  rep  1 fold 3  RMSE 10.0153  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:03 INFO [  60/450] ridge                  rep  1 fold 4  RMSE 10.0766  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:03 INFO [  61/450] ridge                  rep  2 fold 1  RMSE 9.9544  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:03 INFO [  62/450] ridge                  rep  2 fold 0  RMSE 10.4441  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:03 INFO [  63/450] ridge                  rep  2 fold 2  RMSE 10.2241  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:03 INFO [  64/450] ridge                  rep  2 fold 3  RMSE 10.2442  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:04 INFO [  65/450] ridge                  rep  2 fold 4  RMSE 9.9724  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:04 INFO [  66/450] ridge                  rep  3 fold 0  RMSE 10.1197  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:04 INFO [  67/450] ridge                  rep  3 fold 1  RMSE 10.2164  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:04 INFO [  68/450] ridge                  rep  3 fold 2  RMSE 9.9601  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:05 INFO [  69/450] ridge                  rep  3 fold 3  RMSE 10.2938  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:05 INFO [  70/450] ridge                  rep  3 fold 4  RMSE 10.2846  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:05 INFO [  71/450] ridge                  rep  4 fold 0  RMSE 10.4932  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:05 INFO [  72/450] ridge                  rep  4 fold 1  RMSE 10.2187  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:05 INFO [  73/450] ridge                  rep  4 fold 2  RMSE 10.1869  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:05 INFO [  74/450] ridge                  rep  4 fold 3  RMSE 9.9357  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:05 INFO [  75/450] ridge                  rep  4 fold 4  RMSE 10.0591  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:05 INFO [  76/450] ridge                  rep  5 fold 0  RMSE 10.1122  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:06 INFO [  77/450] ridge                  rep  5 fold 2  RMSE 9.9787  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:06 INFO [  78/450] ridge                  rep  5 fold 1  RMSE 10.4614  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:06 INFO [  79/450] ridge                  rep  5 fold 4  RMSE 10.1287  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:06 INFO [  80/450] ridge                  rep  5 fold 3  RMSE 10.1779  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:06 INFO [  81/450] ridge                  rep  6 fold 0  RMSE 10.3203  -  busca 0.0s  treino 0.03s  faltam ~0 min
+16:25:06 INFO [  82/450] ridge                  rep  6 fold 1  RMSE 10.0621  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:06 INFO [  83/450] ridge                  rep  6 fold 2  RMSE 10.0583  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:06 INFO [  84/450] ridge                  rep  6 fold 3  RMSE 10.2293  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:07 INFO [  85/450] ridge                  rep  6 fold 4  RMSE 10.2644  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:07 INFO [  86/450] ridge                  rep  7 fold 0  RMSE 10.1223  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:07 INFO [  87/450] ridge                  rep  7 fold 1  RMSE 10.5473  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:07 INFO [  88/450] ridge                  rep  7 fold 2  RMSE 10.0544  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:07 INFO [  89/450] ridge                  rep  7 fold 3  RMSE 10.1506  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:08 INFO [  90/450] ridge                  rep  7 fold 4  RMSE 9.9703  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:08 INFO [  91/450] ridge                  rep  8 fold 0  RMSE 10.0786  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:08 INFO [  92/450] ridge                  rep  8 fold 1  RMSE 10.4244  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:08 INFO [  93/450] ridge                  rep  8 fold 2  RMSE 10.0422  -  busca 0.0s  treino 0.02s  faltam ~0 min
+16:25:08 INFO [  94/450] ridge                  rep  8 fold 3  RMSE 10.1570  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:08 INFO [  95/450] ridge                  rep  8 fold 4  RMSE 10.2155  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:08 INFO [  96/450] ridge                  rep  9 fold 0  RMSE 10.4359  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:08 INFO [  97/450] ridge                  rep  9 fold 1  RMSE 9.9264  -  busca 0.0s  treino 0.03s  faltam ~0 min
+16:25:08 INFO [  98/450] ridge                  rep  9 fold 2  RMSE 9.9162  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:08 INFO [  99/450] ridge                  rep  9 fold 3  RMSE 10.3883  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:08 INFO [ 100/450] ridge                  rep  9 fold 4  RMSE 10.1899  -  busca 0.0s  treino 0.01s  faltam ~0 min
+16:25:32 INFO [ 101/450] random_forest          rep  0 fold 0  RMSE 8.6999  max_features=0.5 min_samples_leaf=1  busca 18.0s  treino 4.28s  faltam ~5 min
+16:25:32 INFO [ 102/450] random_forest          rep  0 fold 4  RMSE 8.3134  max_features=0.5 min_samples_leaf=1  busca 17.9s  treino 4.21s  faltam ~5 min
+16:25:32 INFO [ 103/450] random_forest          rep  1 fold 3  RMSE 8.1364  max_features=0.5 min_samples_leaf=1  busca 18.1s  treino 4.29s  faltam ~5 min
+16:25:33 INFO [ 104/450] random_forest          rep  2 fold 2  RMSE 8.2643  max_features=0.5 min_samples_leaf=1  busca 17.9s  treino 4.23s  faltam ~5 min
+16:25:53 INFO [ 105/450] random_forest          rep  0 fold 1  RMSE 8.5687  max_features=0.5 min_samples_leaf=1  busca 17.2s  treino 4.15s  faltam ~5 min
+16:25:54 INFO [ 106/450] random_forest          rep  1 fold 0  RMSE 8.3795  max_features=0.5 min_samples_leaf=1  busca 17.4s  treino 4.16s  faltam ~6 min
+16:25:54 INFO [ 107/450] random_forest          rep  1 fold 4  RMSE 8.3741  max_features=0.5 min_samples_leaf=1  busca 17.1s  treino 4.13s  faltam ~6 min
+16:25:55 INFO [ 108/450] random_forest          rep  2 fold 3  RMSE 8.4818  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.20s  faltam ~6 min
+16:26:15 INFO [ 109/450] random_forest          rep  0 fold 2  RMSE 8.3206  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.10s  faltam ~6 min
+16:26:15 INFO [ 110/450] random_forest          rep  1 fold 1  RMSE 8.6940  max_features=0.5 min_samples_leaf=1  busca 17.1s  treino 4.13s  faltam ~6 min
+16:26:15 INFO [ 111/450] random_forest          rep  2 fold 0  RMSE 8.4613  max_features=0.5 min_samples_leaf=1  busca 17.2s  treino 4.09s  faltam ~6 min
+16:26:16 INFO [ 112/450] random_forest          rep  2 fold 4  RMSE 8.2680  max_features=0.5 min_samples_leaf=1  busca 17.0s  treino 4.10s  faltam ~6 min
+16:26:36 INFO [ 113/450] random_forest          rep  0 fold 3  RMSE 8.0984  max_features=0.5 min_samples_leaf=1  busca 17.2s  treino 4.12s  faltam ~6 min
+16:26:36 INFO [ 114/450] random_forest          rep  1 fold 2  RMSE 8.2956  max_features=0.5 min_samples_leaf=1  busca 17.1s  treino 4.05s  faltam ~7 min
+16:26:37 INFO [ 115/450] random_forest          rep  2 fold 1  RMSE 8.4530  max_features=0.5 min_samples_leaf=1  busca 17.0s  treino 4.09s  faltam ~7 min
+16:26:37 INFO [ 116/450] random_forest          rep  3 fold 0  RMSE 8.5130  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.19s  faltam ~7 min
+16:27:00 INFO [ 117/450] random_forest          rep  3 fold 1  RMSE 8.3419  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.26s  faltam ~7 min
+16:27:00 INFO [ 118/450] random_forest          rep  4 fold 0  RMSE 8.8297  max_features=0.5 min_samples_leaf=1  busca 17.5s  treino 4.42s  faltam ~7 min
+16:27:01 INFO [ 119/450] random_forest          rep  4 fold 4  RMSE 8.0899  max_features=0.5 min_samples_leaf=1  busca 17.5s  treino 4.37s  faltam ~7 min
+16:27:01 INFO [ 120/450] random_forest          rep  5 fold 3  RMSE 8.4559  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.43s  faltam ~7 min
+16:27:21 INFO [ 121/450] random_forest          rep  3 fold 2  RMSE 8.2785  max_features=0.5 min_samples_leaf=1  busca 17.1s  treino 4.06s  faltam ~7 min
+16:27:22 INFO [ 122/450] random_forest          rep  4 fold 1  RMSE 8.5080  max_features=0.5 min_samples_leaf=1  busca 17.1s  treino 4.11s  faltam ~7 min
+16:27:22 INFO [ 123/450] random_forest          rep  5 fold 0  RMSE 8.3028  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.19s  faltam ~7 min
+16:27:23 INFO [ 124/450] random_forest          rep  5 fold 4  RMSE 8.4454  max_features=0.5 min_samples_leaf=1  busca 17.2s  treino 4.21s  faltam ~8 min
+16:27:43 INFO [ 125/450] random_forest          rep  3 fold 3  RMSE 8.6055  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.12s  faltam ~8 min
+16:27:43 INFO [ 126/450] random_forest          rep  5 fold 1  RMSE 8.6997  max_features=0.5 min_samples_leaf=1  busca 17.0s  treino 4.07s  faltam ~8 min
+16:27:43 INFO [ 127/450] random_forest          rep  4 fold 2  RMSE 8.2616  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.11s  faltam ~8 min
+16:27:44 INFO [ 128/450] random_forest          rep  6 fold 0  RMSE 8.5564  max_features=0.5 min_samples_leaf=1  busca 17.0s  treino 4.08s  faltam ~8 min
+16:28:05 INFO [ 129/450] random_forest          rep  3 fold 4  RMSE 8.2903  max_features=0.5 min_samples_leaf=1  busca 17.6s  treino 4.22s  faltam ~8 min
+16:28:05 INFO [ 130/450] random_forest          rep  5 fold 2  RMSE 8.0651  max_features=0.5 min_samples_leaf=1  busca 17.4s  treino 4.14s  faltam ~8 min
+16:28:05 INFO [ 131/450] random_forest          rep  4 fold 3  RMSE 8.4151  max_features=0.5 min_samples_leaf=1  busca 17.5s  treino 4.18s  faltam ~8 min
+16:28:06 INFO [ 132/450] random_forest          rep  6 fold 1  RMSE 8.3315  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.20s  faltam ~8 min
+16:28:29 INFO [ 133/450] random_forest          rep  6 fold 2  RMSE 8.2998  max_features=0.5 min_samples_leaf=1  busca 17.8s  treino 4.19s  faltam ~8 min
+16:28:29 INFO [ 134/450] random_forest          rep  8 fold 0  RMSE 8.2277  max_features=0.5 min_samples_leaf=1  busca 17.5s  treino 4.09s  faltam ~8 min
+16:28:29 INFO [ 135/450] random_forest          rep  7 fold 1  RMSE 8.4547  max_features=0.5 min_samples_leaf=1  busca 17.8s  treino 4.19s  faltam ~8 min
+16:28:30 INFO [ 136/450] random_forest          rep  8 fold 4  RMSE 8.4623  max_features=0.5 min_samples_leaf=1  busca 17.7s  treino 4.17s  faltam ~8 min
+16:28:51 INFO [ 137/450] random_forest          rep  7 fold 2  RMSE 8.6368  max_features=0.5 min_samples_leaf=1  busca 17.1s  treino 4.11s  faltam ~8 min
+16:28:51 INFO [ 138/450] random_forest          rep  8 fold 1  RMSE 8.5561  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.11s  faltam ~9 min
+16:28:51 INFO [ 139/450] random_forest          rep  6 fold 3  RMSE 8.3549  max_features=0.5 min_samples_leaf=1  busca 17.5s  treino 4.23s  faltam ~9 min
+16:28:51 INFO [ 140/450] random_forest          rep  9 fold 0  RMSE 8.5835  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.23s  faltam ~9 min
+16:29:12 INFO [ 141/450] random_forest          rep  7 fold 3  RMSE 8.3586  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.06s  faltam ~9 min
+16:29:12 INFO [ 142/450] random_forest          rep  6 fold 4  RMSE 8.2674  max_features=0.5 min_samples_leaf=1  busca 17.2s  treino 4.07s  faltam ~9 min
+16:29:13 INFO [ 143/450] random_forest          rep  8 fold 2  RMSE 8.1390  max_features=0.5 min_samples_leaf=1  busca 17.5s  treino 4.15s  faltam ~9 min
+16:29:13 INFO [ 144/450] random_forest          rep  9 fold 1  RMSE 8.1950  max_features=0.5 min_samples_leaf=1  busca 17.1s  treino 4.04s  faltam ~9 min
+16:29:33 INFO [ 145/450] random_forest          rep  7 fold 4  RMSE 8.1841  max_features=0.5 min_samples_leaf=1  busca 17.0s  treino 4.06s  faltam ~9 min
+16:29:34 INFO [ 146/450] random_forest          rep  7 fold 0  RMSE 8.3932  max_features=0.5 min_samples_leaf=1  busca 17.3s  treino 4.21s  faltam ~9 min
+16:29:34 INFO [ 147/450] random_forest          rep  8 fold 3  RMSE 8.5710  max_features=0.5 min_samples_leaf=1  busca 17.2s  treino 4.24s  faltam ~9 min
+16:29:35 INFO [ 148/450] random_forest          rep  9 fold 2  RMSE 8.3424  max_features=0.5 min_samples_leaf=1  busca 17.1s  treino 4.16s  faltam ~9 min
+16:29:48 INFO [ 149/450] xgboost                rep  0 fold 2  RMSE 8.4519  max_depth=5 n_estimators=800  busca 10.6s  treino 0.95s  faltam ~10 min
+16:29:48 INFO [ 150/450] xgboost                rep  1 fold 1  RMSE 8.7071  max_depth=5 n_estimators=800  busca 10.6s  treino 0.94s  faltam ~10 min
+16:29:49 INFO [ 151/450] xgboost                rep  2 fold 0  RMSE 8.6679  max_depth=5 n_estimators=800  busca 10.8s  treino 0.93s  faltam ~10 min
+16:29:57 INFO [ 152/450] xgboost                rep  0 fold 3  RMSE 8.3146  max_depth=5 n_estimators=800  busca 8.1s  treino 0.66s  faltam ~10 min
+16:29:57 INFO [ 153/450] xgboost                rep  1 fold 2  RMSE 8.4248  max_depth=5 n_estimators=800  busca 7.9s  treino 0.64s  faltam ~10 min
+16:29:57 INFO [ 154/450] xgboost                rep  2 fold 1  RMSE 8.6118  max_depth=5 n_estimators=800  busca 7.8s  treino 0.62s  faltam ~9 min
+16:30:02 INFO [ 155/450] random_forest          rep  9 fold 3  RMSE 8.4720  max_features=0.5 min_samples_leaf=1  busca 21.4s  treino 4.25s  faltam ~9 min
+16:30:05 INFO [ 156/450] xgboost                rep  0 fold 4  RMSE 8.4797  max_depth=5 n_estimators=800  busca 7.2s  treino 0.64s  faltam ~9 min
+16:30:05 INFO [ 157/450] xgboost                rep  2 fold 2  RMSE 8.3732  max_depth=5 n_estimators=800  busca 7.3s  treino 0.63s  faltam ~9 min
+16:30:06 INFO [ 158/450] xgboost                rep  1 fold 3  RMSE 8.4716  max_depth=5 n_estimators=1500  busca 7.3s  treino 1.17s  faltam ~9 min
+16:30:12 INFO [ 159/450] xgboost                rep  1 fold 0  RMSE 8.6060  max_depth=5 n_estimators=800  busca 7.2s  treino 0.61s  faltam ~9 min
+16:30:13 INFO [ 160/450] xgboost                rep  2 fold 3  RMSE 8.6561  max_depth=5 n_estimators=800  busca 7.3s  treino 0.71s  faltam ~9 min
+16:30:13 INFO [ 161/450] xgboost                rep  1 fold 4  RMSE 8.5518  max_depth=5 n_estimators=800  busca 7.2s  treino 0.67s  faltam ~9 min
+16:30:23 INFO [ 162/450] xgboost                rep  2 fold 4  RMSE 8.5244  max_depth=5 n_estimators=800  busca 7.4s  treino 0.63s  faltam ~9 min
+16:30:23 INFO [ 163/450] random_forest          rep  9 fold 4  RMSE 8.3515  max_features=0.5 min_samples_leaf=1  busca 17.4s  treino 4.19s  faltam ~9 min
+16:30:23 INFO [ 164/450] xgboost                rep  4 fold 2  RMSE 8.3649  max_depth=5 n_estimators=800  busca 7.3s  treino 0.64s  faltam ~9 min
+16:30:24 INFO [ 165/450] xgboost                rep  3 fold 3  RMSE 8.7073  max_depth=5 n_estimators=1500  busca 7.3s  treino 1.22s  faltam ~9 min
+16:30:31 INFO [ 166/450] xgboost                rep  3 fold 0  RMSE 8.6393  max_depth=5 n_estimators=800  busca 7.7s  treino 0.70s  faltam ~9 min
+16:30:32 INFO [ 167/450] xgboost                rep  0 fold 0  RMSE 8.8832  max_depth=5 n_estimators=800  busca 8.0s  treino 0.64s  faltam ~9 min
+16:30:33 INFO [ 168/450] xgboost                rep  4 fold 3  RMSE 8.5110  max_depth=5 n_estimators=1500  busca 7.8s  treino 1.24s  faltam ~9 min
+16:30:33 INFO [ 169/450] xgboost                rep  3 fold 4  RMSE 8.2536  max_depth=5 n_estimators=1500  busca 7.8s  treino 1.16s  faltam ~9 min
+16:30:39 INFO [ 170/450] xgboost                rep  3 fold 1  RMSE 8.5239  max_depth=5 n_estimators=1500  busca 7.2s  treino 1.21s  faltam ~9 min
+16:30:40 INFO [ 171/450] xgboost                rep  0 fold 1  RMSE 8.6502  max_depth=5 n_estimators=800  busca 7.2s  treino 0.64s  faltam ~9 min
+16:30:40 INFO [ 172/450] xgboost                rep  4 fold 4  RMSE 8.3302  max_depth=5 n_estimators=800  busca 7.1s  treino 0.62s  faltam ~9 min
+16:30:41 INFO [ 173/450] xgboost                rep  4 fold 0  RMSE 8.8750  max_depth=5 n_estimators=800  busca 7.2s  treino 0.66s  faltam ~9 min
+16:30:47 INFO [ 174/450] xgboost                rep  3 fold 2  RMSE 8.3458  max_depth=5 n_estimators=800  busca 7.2s  treino 0.62s  faltam ~9 min
+16:30:48 INFO [ 175/450] xgboost                rep  5 fold 0  RMSE 8.5524  max_depth=5 n_estimators=800  busca 7.2s  treino 0.64s  faltam ~9 min
+16:30:48 INFO [ 176/450] xgboost                rep  4 fold 1  RMSE 8.7433  max_depth=5 n_estimators=800  busca 7.1s  treino 0.62s  faltam ~9 min
+16:30:50 INFO [ 177/450] xgboost                rep  5 fold 1  RMSE 8.8267  max_depth=5 n_estimators=800  busca 7.4s  treino 0.62s  faltam ~9 min
+16:30:58 INFO [ 178/450] xgboost                rep  5 fold 2  RMSE 8.3260  max_depth=5 n_estimators=800  busca 7.2s  treino 0.65s  faltam ~9 min
+16:30:58 INFO [ 179/450] xgboost                rep  6 fold 0  RMSE 8.6843  max_depth=5 n_estimators=1500  busca 7.4s  treino 1.20s  faltam ~8 min
+16:30:58 INFO [ 180/450] xgboost                rep  7 fold 3  RMSE 8.4929  max_depth=5 n_estimators=800  busca 7.3s  treino 0.65s  faltam ~8 min
+16:30:59 INFO [ 181/450] xgboost                rep  6 fold 4  RMSE 8.3063  max_depth=5 n_estimators=1500  busca 7.3s  treino 1.18s  faltam ~8 min
+16:31:05 INFO [ 182/450] xgboost                rep  5 fold 3  RMSE 8.6364  max_depth=5 n_estimators=800  busca 7.2s  treino 0.62s  faltam ~8 min
+16:31:06 INFO [ 183/450] xgboost                rep  6 fold 1  RMSE 8.5765  max_depth=5 n_estimators=1500  busca 7.2s  treino 1.19s  faltam ~8 min
+16:31:06 INFO [ 184/450] xgboost                rep  7 fold 4  RMSE 8.3101  max_depth=5 n_estimators=800  busca 7.3s  treino 0.71s  faltam ~8 min
+16:31:07 INFO [ 185/450] xgboost                rep  7 fold 0  RMSE 8.5844  max_depth=5 n_estimators=800  busca 7.1s  treino 0.77s  faltam ~8 min
+16:31:17 INFO [ 186/450] xgboost                rep  5 fold 4  RMSE 8.5794  max_depth=5 n_estimators=800  busca 10.4s  treino 0.69s  faltam ~8 min
+16:31:17 INFO [ 187/450] xgboost                rep  6 fold 2  RMSE 8.4475  max_depth=5 n_estimators=800  busca 10.3s  treino 0.62s  faltam ~8 min
+16:31:17 INFO [ 188/450] xgboost                rep  8 fold 0  RMSE 8.4089  max_depth=5 n_estimators=800  busca 10.4s  treino 0.62s  faltam ~8 min
+16:31:17 INFO [ 189/450] xgboost                rep  7 fold 1  RMSE 8.5684  max_depth=5 n_estimators=800  busca 10.2s  treino 0.62s  faltam ~8 min
+16:31:25 INFO [ 190/450] xgboost                rep  6 fold 3  RMSE 8.6149  max_depth=5 n_estimators=800  busca 7.3s  treino 0.66s  faltam ~8 min
+16:31:26 INFO [ 191/450] xgboost                rep  8 fold 1  RMSE 8.6140  max_depth=5 n_estimators=800  busca 7.4s  treino 0.65s  faltam ~8 min
+16:31:26 INFO [ 192/450] xgboost                rep  7 fold 2  RMSE 8.7165  max_depth=5 n_estimators=800  busca 7.4s  treino 0.67s  faltam ~8 min
+16:31:27 INFO [ 193/450] xgboost                rep  8 fold 2  RMSE 8.4891  max_depth=5 n_estimators=1500  busca 7.5s  treino 1.24s  faltam ~8 min
+16:31:35 INFO [ 194/450] xgboost                rep  8 fold 3  RMSE 8.5423  max_depth=5 n_estimators=800  busca 7.4s  treino 0.67s  faltam ~8 min
+16:31:36 INFO [ 195/450] xgboost                rep  9 fold 1  RMSE 8.4077  max_depth=5 n_estimators=1500  busca 7.5s  treino 1.23s  faltam ~8 min
+16:31:45 INFO [ 196/450] mlp                    rep  0 fold 4  RMSE 8.1268  hidden_layer_sizes=[256, 128] alpha=0.1  busca 15.0s  treino 1.69s  faltam ~10 min
+16:31:45 INFO [ 197/450] xgboost                rep  8 fold 4  RMSE 8.6180  max_depth=5 n_estimators=800  busca 8.5s  treino 0.88s  faltam ~10 min
+16:31:46 INFO [ 198/450] xgboost                rep  9 fold 2  RMSE 8.4563  max_depth=5 n_estimators=800  busca 8.9s  treino 1.04s  faltam ~10 min
+16:31:46 INFO [ 199/450] mlp                    rep  0 fold 0  RMSE 8.2309  hidden_layer_sizes=[256, 128] alpha=0.1  busca 16.3s  treino 2.40s  faltam ~10 min
+16:31:55 INFO [ 200/450] xgboost                rep  9 fold 0  RMSE 8.6347  max_depth=5 n_estimators=800  busca 9.3s  treino 0.68s  faltam ~10 min
+16:31:56 INFO [ 201/450] xgboost                rep  9 fold 3  RMSE 8.5814  max_depth=5 n_estimators=800  busca 9.1s  treino 0.64s  faltam ~10 min
+16:32:02 INFO [ 202/450] mlp                    rep  1 fold 0  RMSE 7.8954  hidden_layer_sizes=[256, 128] alpha=0.1  busca 14.1s  treino 3.32s  faltam ~10 min
+16:32:03 INFO [ 203/450] mlp                    rep  0 fold 1  RMSE 8.1004  hidden_layer_sizes=[256, 128] alpha=0.1  busca 13.9s  treino 2.89s  faltam ~10 min
+16:32:04 INFO [ 204/450] xgboost                rep  9 fold 4  RMSE 8.4143  max_depth=5 n_estimators=800  busca 7.5s  treino 0.63s  faltam ~10 min
+16:32:13 INFO [ 205/450] mlp                    rep  1 fold 3  RMSE 7.9982  hidden_layer_sizes=[256, 128] alpha=0.1  busca 13.1s  treino 2.07s  faltam ~10 min
+16:32:15 INFO [ 206/450] mlp                    rep  0 fold 2  RMSE 8.1688  hidden_layer_sizes=[256, 128] alpha=0.1  busca 9.8s  treino 1.61s  faltam ~9 min
+16:32:18 INFO [ 207/450] mlp                    rep  1 fold 1  RMSE 8.2019  hidden_layer_sizes=[256, 128] alpha=0.1  busca 13.2s  treino 2.48s  faltam ~9 min
+16:32:18 INFO [ 208/450] mlp                    rep  2 fold 2  RMSE 7.6105  hidden_layer_sizes=[256, 128] alpha=0.1  busca 9.9s  treino 2.40s  faltam ~9 min
+16:32:29 INFO [ 209/450] mlp                    rep  1 fold 4  RMSE 8.0839  hidden_layer_sizes=[256, 128] alpha=0.1  busca 14.2s  treino 2.62s  faltam ~9 min
+16:32:30 INFO [ 210/450] mlp                    rep  0 fold 3  RMSE 7.9144  hidden_layer_sizes=[256, 128] alpha=0.1  busca 14.0s  treino 1.76s  faltam ~9 min
+16:32:35 INFO [ 211/450] mlp                    rep  1 fold 2  RMSE 7.5727  hidden_layer_sizes=[256, 128] alpha=0.1  busca 12.7s  treino 4.29s  faltam ~9 min
+16:32:35 INFO [ 212/450] mlp                    rep  2 fold 3  RMSE 8.4208  hidden_layer_sizes=[256, 128] alpha=0.1  busca 15.1s  treino 1.27s  faltam ~9 min
+16:32:45 INFO [ 213/450] mlp                    rep  2 fold 0  RMSE 8.2092  hidden_layer_sizes=[256, 128] alpha=0.1  busca 12.9s  treino 2.76s  faltam ~9 min
+16:32:50 INFO [ 214/450] mlp                    rep  3 fold 1  RMSE 8.0675  hidden_layer_sizes=[256, 128] alpha=0.1  busca 13.5s  treino 4.29s  faltam ~9 min
+16:32:54 INFO [ 215/450] mlp                    rep  2 fold 4  RMSE 7.8331  hidden_layer_sizes=[256, 128] alpha=0.1  busca 16.0s  treino 3.11s  faltam ~9 min
+16:32:55 INFO [ 216/450] mlp                    rep  4 fold 0  RMSE 8.3526  hidden_layer_sizes=[256, 128] alpha=0.1  busca 15.6s  treino 2.27s  faltam ~9 min
+16:33:07 INFO [ 217/450] mlp                    rep  2 fold 1  RMSE 8.0907  hidden_layer_sizes=[256, 128] alpha=0.1  busca 19.1s  treino 2.59s  faltam ~9 min
+16:33:11 INFO [ 218/450] mlp                    rep  3 fold 2  RMSE 7.8838  hidden_layer_sizes=[256, 128] alpha=0.1  busca 17.3s  treino 3.23s  faltam ~9 min
+16:33:13 INFO [ 219/450] mlp                    rep  4 fold 1  RMSE 8.1725  hidden_layer_sizes=[256, 128] alpha=0.1  busca 15.4s  treino 3.17s  faltam ~9 min
+16:33:18 INFO [ 220/450] mlp                    rep  3 fold 0  RMSE 7.8382  hidden_layer_sizes=[256, 128] alpha=0.1  busca 20.8s  treino 3.22s  faltam ~9 min
+16:33:29 INFO [ 221/450] mlp                    rep  4 fold 4  RMSE 7.7436  hidden_layer_sizes=[256, 128] alpha=0.1  busca 17.1s  treino 2.46s  faltam ~9 min
+16:33:30 INFO [ 222/450] mlp                    rep  3 fold 3  RMSE 8.3901  hidden_layer_sizes=[256, 128] alpha=0.1  busca 16.4s  treino 3.10s  faltam ~9 min
+16:33:34 INFO [ 223/450] mlp                    rep  4 fold 2  RMSE 8.2202  hidden_layer_sizes=[256, 128] alpha=0.1  busca 19.0s  treino 1.75s  faltam ~9 min
+16:33:42 INFO [ 224/450] mlp                    rep  5 fold 3  RMSE 8.1429  hidden_layer_sizes=[256, 128] alpha=0.1  busca 18.1s  treino 3.58s  faltam ~9 min
+16:33:51 INFO [ 225/450] mlp                    rep  5 fold 0  RMSE 7.7151  hidden_layer_sizes=[256, 128] alpha=0.1  busca 17.0s  treino 5.02s  faltam ~9 min
+16:33:51 INFO [ 226/450] mlp                    rep  3 fold 4  RMSE 7.6986  hidden_layer_sizes=[256, 128] alpha=0.1  busca 16.2s  treino 4.45s  faltam ~9 min
+16:33:59 INFO [ 227/450] mlp                    rep  4 fold 3  RMSE 7.8480  hidden_layer_sizes=[256, 128] alpha=0.1  busca 22.7s  treino 2.70s  faltam ~9 min
+16:34:02 INFO [ 228/450] mlp                    rep  5 fold 4  RMSE 8.2664  hidden_layer_sizes=[256, 128] alpha=0.1  busca 16.8s  treino 2.70s  faltam ~9 min
+16:34:13 INFO [ 229/450] mlp                    rep  5 fold 1  RMSE 8.2971  hidden_layer_sizes=[256, 128] alpha=0.1  busca 20.2s  treino 2.23s  faltam ~9 min
+16:34:14 INFO [ 230/450] mlp                    rep  6 fold 2  RMSE 7.6413  hidden_layer_sizes=[256, 128] alpha=0.1  busca 17.1s  treino 3.62s  faltam ~9 min
+16:34:22 INFO [ 231/450] mlp                    rep  6 fold 0  RMSE 8.0946  hidden_layer_sizes=[256, 128] alpha=0.1  busca 17.6s  treino 2.58s  faltam ~9 min
+16:34:23 INFO [ 232/450] mlp                    rep  7 fold 1  RMSE 8.1485  hidden_layer_sizes=[256, 128] alpha=0.1  busca 17.2s  treino 3.62s  faltam ~9 min
+16:34:32 INFO [ 233/450] mlp                    rep  5 fold 2  RMSE 7.7386  hidden_layer_sizes=[256, 128] alpha=0.1  busca 15.6s  treino 3.27s  faltam ~9 min
+16:34:34 INFO [ 234/450] mlp                    rep  6 fold 3  RMSE 8.0162  hidden_layer_sizes=[256, 128] alpha=0.1  busca 17.6s  treino 2.12s  faltam ~9 min
+16:34:42 INFO [ 235/450] mlp                    rep  6 fold 1  RMSE 8.1561  hidden_layer_sizes=[256, 128] alpha=0.1  busca 18.2s  treino 2.04s  faltam ~9 min
+16:34:44 INFO [ 236/450] mlp                    rep  7 fold 2  RMSE 8.0031  hidden_layer_sizes=[256, 128] alpha=0.1  busca 17.8s  treino 3.12s  faltam ~9 min
+16:34:52 INFO [ 237/450] mlp                    rep  8 fold 0  RMSE 8.0875  hidden_layer_sizes=[256, 128] alpha=0.1  busca 15.1s  treino 2.04s  faltam ~9 min
+16:34:52 INFO [ 238/450] mlp                    rep  6 fold 4  RMSE 7.7429  hidden_layer_sizes=[256, 128] alpha=0.1  busca 15.9s  treino 1.85s  faltam ~9 min
+16:34:57 INFO [ 239/450] mlp                    rep  8 fold 4  RMSE 7.9233  hidden_layer_sizes=[256, 128] alpha=0.1  busca 10.3s  treino 1.88s  faltam ~9 min
+16:34:59 INFO [ 240/450] mlp                    rep  7 fold 3  RMSE 7.8137  hidden_layer_sizes=[256, 128] alpha=0.1  busca 12.5s  treino 2.84s  faltam ~9 min
+16:35:06 INFO [ 241/450] mlp                    rep  8 fold 1  RMSE 8.3829  hidden_layer_sizes=[256, 128] alpha=0.1  busca 12.5s  treino 1.76s  faltam ~9 min
+16:35:08 INFO [ 242/450] mlp                    rep  7 fold 0  RMSE 7.9774  hidden_layer_sizes=[256, 128] alpha=0.1  busca 14.3s  treino 2.10s  faltam ~9 min
+16:35:14 INFO [ 243/450] mlp                    rep  9 fold 0  RMSE 7.8273  hidden_layer_sizes=[256, 128] alpha=0.1  busca 13.8s  treino 3.70s  faltam ~8 min
+16:35:16 INFO [ 244/450] mlp                    rep  7 fold 4  RMSE 7.8778  hidden_layer_sizes=[256, 128] alpha=0.1  busca 14.4s  treino 2.20s  faltam ~8 min
+16:35:22 INFO [ 245/450] mlp                    rep  8 fold 2  RMSE 7.9031  hidden_layer_sizes=[256, 128] alpha=0.1  busca 13.7s  treino 2.63s  faltam ~8 min
+16:35:26 INFO [ 246/450] mlp                    rep  9 fold 3  RMSE 8.1011  hidden_layer_sizes=[256, 128] alpha=0.1  busca 14.2s  treino 1.66s  faltam ~8 min
+16:35:31 INFO [ 247/450] mlp                    rep  9 fold 1  RMSE 7.9720  hidden_layer_sizes=[256, 128] alpha=0.1  busca 14.0s  treino 2.67s  faltam ~8 min
+16:35:36 INFO [ 248/450] mlp                    rep  8 fold 3  RMSE 8.0825  hidden_layer_sizes=[256, 128] alpha=0.1  busca 11.2s  treino 2.27s  faltam ~8 min
+16:35:36 INFO [ 249/450] rew_quantis_numpy      rep  0 fold 2  RMSE 9.0764  bits=512 tupla=48 media=potencia2  busca 17.4s  treino 0.53s  sem voto 0/1175  faltam ~10 min
+16:35:40 INFO [ 250/450] mlp                    rep  9 fold 4  RMSE 8.0067  hidden_layer_sizes=[256, 128] alpha=0.1  busca 11.6s  treino 2.63s  faltam ~10 min
+16:35:49 INFO [ 251/450] mlp                    rep  9 fold 2  RMSE 8.2015  hidden_layer_sizes=[256, 128] alpha=0.1  busca 15.8s  treino 2.74s  faltam ~10 min
+16:35:54 INFO [ 252/450] rew_quantis_numpy      rep  0 fold 3  RMSE 8.8960  bits=512 tupla=48 media=potencia2  busca 17.1s  treino 0.59s  sem voto 0/1175  faltam ~10 min
+16:35:56 INFO [ 253/450] rew_quantis_numpy      rep  1 fold 1  RMSE 9.3906  bits=512 tupla=48 media=potencia2  busca 17.3s  treino 0.60s  sem voto 0/1175  faltam ~10 min
+16:35:59 INFO [ 254/450] rew_quantis_numpy      rep  0 fold 0  RMSE 9.4152  bits=512 tupla=48 media=potencia2  busca 17.7s  treino 0.59s  sem voto 0/1175  faltam ~10 min
+16:36:10 INFO [ 255/450] rew_quantis_numpy      rep  2 fold 0  RMSE 9.2583  bits=512 tupla=48 media=potencia2  busca 17.5s  treino 0.59s  sem voto 0/1175  faltam ~10 min
+16:36:12 INFO [ 256/450] rew_quantis_numpy      rep  0 fold 4  RMSE 8.9021  bits=512 tupla=48 media=potencia2  busca 17.4s  treino 0.60s  sem voto 0/1175  faltam ~9 min
+16:36:14 INFO [ 257/450] rew_quantis_numpy      rep  1 fold 2  RMSE 9.1164  bits=512 tupla=48 media=potencia2  busca 17.3s  treino 0.60s  sem voto 0/1175  faltam ~9 min
+16:36:17 INFO [ 258/450] rew_quantis_numpy      rep  0 fold 1  RMSE 9.2350  bits=512 tupla=48 media=potencia2  busca 17.3s  treino 0.59s  sem voto 0/1175  faltam ~9 min
+16:36:28 INFO [ 259/450] rew_quantis_numpy      rep  2 fold 1  RMSE 8.9873  bits=512 tupla=48 media=potencia2  busca 17.1s  treino 0.60s  sem voto 0/1175  faltam ~9 min
+16:36:29 INFO [ 260/450] rew_quantis_numpy      rep  1 fold 0  RMSE 9.0465  bits=256 tupla=48 media=potencia2  busca 17.1s  treino 0.23s  sem voto 1/1175  faltam ~9 min
+16:36:32 INFO [ 261/450] rew_quantis_numpy      rep  1 fold 3  RMSE 8.9880  bits=512 tupla=48 media=potencia2  busca 17.1s  treino 0.55s  sem voto 0/1175  faltam ~9 min
+16:36:37 INFO [ 262/450] rew_quantis_numpy      rep  2 fold 4  RMSE 9.0844  bits=512 tupla=48 media=potencia2  busca 17.3s  treino 0.60s  sem voto 0/1175  faltam ~9 min
+16:36:46 INFO [ 263/450] rew_quantis_numpy      rep  2 fold 2  RMSE 8.8999  bits=512 tupla=48 media=potencia2  busca 17.9s  treino 0.65s  sem voto 0/1175  faltam ~9 min
+16:36:52 INFO [ 264/450] rew_quantis_numpy      rep  3 fold 3  RMSE 9.2989  bits=512 tupla=48 media=potencia2  busca 19.8s  treino 0.67s  sem voto 0/1175  faltam ~9 min
+16:36:52 INFO [ 265/450] rew_quantis_numpy      rep  1 fold 4  RMSE 9.0702  bits=512 tupla=48 media=potencia2  busca 19.7s  treino 0.70s  sem voto 0/1175  faltam ~9 min
+16:36:58 INFO [ 266/450] rew_quantis_numpy      rep  3 fold 0  RMSE 9.0902  bits=512 tupla=48 media=potencia2  busca 20.2s  treino 0.62s  sem voto 0/1175  faltam ~9 min
+16:37:07 INFO [ 267/450] rew_quantis_numpy      rep  2 fold 3  RMSE 9.2428  bits=256 tupla=48 media=potencia2  busca 20.6s  treino 0.25s  sem voto 2/1175  faltam ~9 min
+16:37:13 INFO [ 268/450] rew_quantis_numpy      rep  3 fold 4  RMSE 8.9766  bits=512 tupla=48 media=potencia2  busca 20.1s  treino 0.62s  sem voto 0/1175  faltam ~9 min
+16:37:16 INFO [ 269/450] rew_quantis_numpy      rep  4 fold 2  RMSE 8.9155  bits=512 tupla=48 media=potencia2  busca 20.1s  treino 0.69s  sem voto 0/1175  faltam ~9 min
+16:37:19 INFO [ 270/450] rew_quantis_numpy      rep  3 fold 1  RMSE 9.2253  bits=512 tupla=48 media=potencia2  busca 20.5s  treino 0.64s  sem voto 0/1175  faltam ~9 min
+16:37:31 INFO [ 271/450] rew_quantis_numpy      rep  5 fold 1  RMSE 9.2584  bits=512 tupla=48 media=potencia2  busca 20.2s  treino 0.58s  sem voto 0/1175  faltam ~9 min
+16:37:34 INFO [ 272/450] rew_quantis_numpy      rep  4 fold 0  RMSE 9.3670  bits=512 tupla=48 media=potencia2  busca 20.4s  treino 0.63s  sem voto 0/1175  faltam ~9 min
+16:37:37 INFO [ 273/450] rew_quantis_numpy      rep  4 fold 3  RMSE 9.1986  bits=512 tupla=48 media=potencia2  busca 20.3s  treino 0.62s  sem voto 0/1175  faltam ~9 min
+16:37:40 INFO [ 274/450] rew_quantis_numpy      rep  3 fold 2  RMSE 8.9706  bits=512 tupla=48 media=potencia2  busca 20.3s  treino 0.65s  sem voto 0/1175  faltam ~9 min
+16:37:51 INFO [ 275/450] rew_quantis_numpy      rep  5 fold 2  RMSE 8.8996  bits=512 tupla=48 media=potencia2  busca 20.0s  treino 0.62s  sem voto 0/1175  faltam ~9 min
+16:37:55 INFO [ 276/450] rew_quantis_numpy      rep  4 fold 1  RMSE 9.0756  bits=512 tupla=48 media=potencia2  busca 19.9s  treino 0.68s  sem voto 0/1175  faltam ~9 min
+16:37:58 INFO [ 277/450] rew_quantis_numpy      rep  4 fold 4  RMSE 9.0241  bits=512 tupla=48 media=potencia2  busca 20.3s  treino 0.60s  sem voto 0/1175  faltam ~9 min
+16:38:04 INFO [ 278/450] rew_quantis_numpy      rep  6 fold 0  RMSE 9.1962  bits=512 tupla=48 media=potencia2  busca 19.6s  treino 0.62s  sem voto 0/1175  faltam ~8 min
+16:38:11 INFO [ 279/450] rew_quantis_numpy      rep  5 fold 3  RMSE 9.1360  bits=512 tupla=48 media=potencia2  busca 19.1s  treino 0.56s  sem voto 0/1175  faltam ~8 min
+16:38:18 INFO [ 280/450] rew_quantis_numpy      rep  6 fold 4  RMSE 9.1496  bits=512 tupla=48 media=potencia2  busca 20.2s  treino 0.66s  sem voto 0/1175  faltam ~8 min
+16:38:18 INFO [ 281/450] rew_quantis_numpy      rep  5 fold 0  RMSE 9.0309  bits=512 tupla=48 media=potencia2  busca 19.6s  treino 0.62s  sem voto 0/1175  faltam ~8 min
+16:38:25 INFO [ 282/450] rew_quantis_numpy      rep  6 fold 1  RMSE 9.0751  bits=512 tupla=48 media=potencia2  busca 20.2s  treino 0.68s  sem voto 0/1175  faltam ~8 min
+16:38:32 INFO [ 283/450] rew_quantis_numpy      rep  5 fold 4  RMSE 9.1407  bits=512 tupla=48 media=potencia2  busca 19.9s  treino 0.60s  sem voto 0/1175  faltam ~8 min
+16:38:39 INFO [ 284/450] rew_quantis_numpy      rep  7 fold 0  RMSE 9.1947  bits=512 tupla=48 media=potencia2  busca 20.1s  treino 0.62s  sem voto 0/1175  faltam ~8 min
+16:38:42 INFO [ 285/450] rew_quantis_numpy      rep  7 fold 3  RMSE 8.9049  bits=512 tupla=48 media=potencia2  busca 20.1s  treino 0.61s  sem voto 0/1175  faltam ~8 min
+16:38:45 INFO [ 286/450] rew_quantis_numpy      rep  6 fold 2  RMSE 8.9527  bits=512 tupla=48 media=potencia2  busca 19.6s  treino 0.61s  sem voto 0/1175  faltam ~8 min
+16:38:55 INFO [ 287/450] rew_quantis_numpy      rep  8 fold 2  RMSE 8.9784  bits=512 tupla=48 media=potencia2  busca 19.7s  treino 0.57s  sem voto 1/1175  faltam ~8 min
+16:39:00 INFO [ 288/450] rew_quantis_numpy      rep  7 fold 1  RMSE 9.2632  bits=512 tupla=48 media=potencia2  busca 20.3s  treino 0.62s  sem voto 0/1175  faltam ~8 min
+16:39:02 INFO [ 289/450] rew_quantis_numpy      rep  7 fold 4  RMSE 8.9824  bits=512 tupla=48 media=potencia2  busca 19.9s  treino 0.65s  sem voto 0/1175  faltam ~8 min
+16:39:05 INFO [ 290/450] rew_quantis_numpy      rep  6 fold 3  RMSE 9.0082  bits=512 tupla=48 media=potencia2  busca 19.8s  treino 0.64s  sem voto 0/1175  faltam ~8 min
+16:39:15 INFO [ 291/450] rew_quantis_numpy      rep  8 fold 3  RMSE 9.3450  bits=512 tupla=48 media=potencia2  busca 19.5s  treino 0.60s  sem voto 0/1175  faltam ~8 min
+16:39:20 INFO [ 292/450] rew_quantis_numpy      rep  7 fold 2  RMSE 9.2188  bits=512 tupla=48 media=potencia2  busca 19.8s  treino 0.63s  sem voto 0/1175  faltam ~8 min
+16:39:23 INFO [ 293/450] rew_quantis_numpy      rep  8 fold 0  RMSE 8.8711  bits=512 tupla=48 media=potencia2  busca 19.6s  treino 0.57s  sem voto 0/1175  faltam ~8 min
+16:39:28 INFO [ 294/450] rew_quantis_numpy      rep  9 fold 1  RMSE 9.1051  bits=512 tupla=48 media=potencia2  busca 18.7s  treino 0.60s  sem voto 0/1175  faltam ~8 min
+16:39:35 INFO [ 295/450] rew_quantis_numpy      rep  8 fold 4  RMSE 9.0144  bits=512 tupla=48 media=potencia2  busca 19.2s  treino 0.57s  sem voto 0/1175  faltam ~7 min
+16:39:43 INFO [ 296/450] rew_quantis_numpy      rep  8 fold 1  RMSE 9.2036  bits=512 tupla=48 media=potencia2  busca 19.9s  treino 0.58s  sem voto 0/1175  faltam ~7 min
+16:39:48 INFO [ 297/450] rew_quantis_numpy      rep  9 fold 2  RMSE 9.2478  bits=512 tupla=48 media=potencia2  busca 19.5s  treino 0.56s  sem voto 0/1175  faltam ~7 min
+16:39:55 INFO [ 298/450] rew_quantis_numpy      rep  9 fold 0  RMSE 9.2371  bits=256 tupla=48 media=potencia2  busca 19.4s  treino 0.23s  sem voto 1/1175  faltam ~7 min
+16:40:08 INFO [ 299/450] rew_quantis_numpy      rep  9 fold 3  RMSE 9.1313  bits=512 tupla=48 media=potencia2  busca 19.4s  treino 0.55s  sem voto 0/1175  faltam ~7 min
+16:40:22 INFO [ 300/450] rew_p1_importancia     rep  0 fold 0  RMSE 9.4513  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 58.6s  treino 0.53s  sem voto 0/1175  faltam ~17 min
+16:40:29 INFO [ 301/450] rew_quantis_numpy      rep  9 fold 4  RMSE 8.9541  bits=512 tupla=48 media=potencia2  busca 20.3s  treino 0.58s  sem voto 0/1175  faltam ~17 min
+16:40:47 INFO [ 302/450] rew_p1_importancia     rep  0 fold 4  RMSE 8.8409  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 60.2s  treino 0.59s  sem voto 0/1175  faltam ~17 min
+16:40:59 INFO [ 303/450] rew_p1_importancia     rep  1 fold 3  RMSE 8.9845  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 60.4s  treino 0.65s  sem voto 0/1175  faltam ~17 min
+16:41:24 INFO [ 304/450] rew_p1_importancia     rep  0 fold 1  RMSE 9.2659  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 60.8s  treino 0.64s  sem voto 0/1175  faltam ~17 min
+16:41:33 INFO [ 305/450] rew_p1_importancia     rep  2 fold 2  RMSE 8.7996  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 60.7s  treino 0.64s  sem voto 0/1175  faltam ~16 min
+16:41:49 INFO [ 306/450] rew_p1_importancia     rep  1 fold 0  RMSE 9.0465  bits=256 tupla=48 importancia=0.0 media=potencia2  busca 61.7s  treino 0.24s  sem voto 1/1175  faltam ~16 min
+16:42:00 INFO [ 307/450] rew_p1_importancia     rep  1 fold 4  RMSE 9.0702  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 60.3s  treino 0.61s  sem voto 0/1175  faltam ~16 min
+16:42:26 INFO [ 308/450] rew_p1_importancia     rep  0 fold 2  RMSE 9.0442  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 61.1s  treino 0.64s  sem voto 0/1175  faltam ~16 min
+16:42:35 INFO [ 309/450] rew_p1_importancia     rep  2 fold 3  RMSE 9.1348  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 61.0s  treino 0.55s  sem voto 0/1175  faltam ~16 min
+16:42:51 INFO [ 310/450] rew_p1_importancia     rep  1 fold 1  RMSE 9.2257  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 61.2s  treino 0.67s  sem voto 0/1175  faltam ~16 min
+16:43:01 INFO [ 311/450] rew_p1_importancia     rep  2 fold 0  RMSE 9.2500  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 60.7s  treino 0.64s  sem voto 0/1175  faltam ~15 min
+16:43:28 INFO [ 312/450] rew_p1_importancia     rep  0 fold 3  RMSE 8.8468  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 61.5s  treino 0.75s  sem voto 0/1175  faltam ~15 min
+16:43:37 INFO [ 313/450] rew_p1_importancia     rep  2 fold 4  RMSE 9.1361  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 61.6s  treino 0.64s  sem voto 0/1175  faltam ~15 min
+16:43:53 INFO [ 314/450] rew_p1_importancia     rep  1 fold 2  RMSE 9.0891  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 61.4s  treino 0.61s  sem voto 0/1175  faltam ~15 min
+16:44:02 INFO [ 315/450] rew_p1_importancia     rep  2 fold 1  RMSE 8.9643  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 60.4s  treino 0.63s  sem voto 0/1175  faltam ~15 min
+16:44:32 INFO [ 316/450] rew_p1_importancia     rep  3 fold 1  RMSE 9.2253  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 59.8s  treino 0.62s  sem voto 0/1175  faltam ~15 min
+16:44:38 INFO [ 317/450] rew_p1_importancia     rep  3 fold 0  RMSE 9.0039  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 59.7s  treino 0.56s  sem voto 0/1175  faltam ~14 min
+16:44:56 INFO [ 318/450] rew_p1_importancia     rep  4 fold 0  RMSE 9.3164  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 59.1s  treino 0.62s  sem voto 1/1175  faltam ~14 min
+16:45:06 INFO [ 319/450] rew_p1_importancia     rep  4 fold 4  RMSE 8.9450  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 60.8s  treino 0.67s  sem voto 0/1175  faltam ~14 min
+16:45:32 INFO [ 320/450] rew_p1_importancia     rep  3 fold 2  RMSE 8.9901  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 59.9s  treino 0.57s  sem voto 0/1175  faltam ~14 min
+16:45:40 INFO [ 321/450] rew_p1_importancia     rep  5 fold 3  RMSE 9.1371  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 59.2s  treino 0.58s  sem voto 0/1175  faltam ~13 min
+16:45:56 INFO [ 322/450] rew_p1_importancia     rep  4 fold 1  RMSE 9.0993  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 59.6s  treino 0.63s  sem voto 0/1175  faltam ~13 min
+16:46:08 INFO [ 323/450] rew_p1_importancia     rep  5 fold 0  RMSE 9.0309  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 60.4s  treino 0.59s  sem voto 0/1175  faltam ~13 min
+16:46:34 INFO [ 324/450] rew_p1_importancia     rep  3 fold 3  RMSE 9.2062  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 61.6s  treino 0.60s  sem voto 1/1175  faltam ~13 min
+16:46:42 INFO [ 325/450] rew_p1_importancia     rep  5 fold 4  RMSE 9.0919  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 61.1s  treino 0.63s  sem voto 0/1175  faltam ~13 min
+16:46:56 INFO [ 326/450] rew_p1_importancia     rep  4 fold 2  RMSE 8.8753  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 59.5s  treino 0.62s  sem voto 0/1175  faltam ~13 min
+16:47:08 INFO [ 327/450] rew_p1_importancia     rep  5 fold 1  RMSE 9.2584  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 59.8s  treino 0.61s  sem voto 0/1175  faltam ~12 min
+16:47:35 INFO [ 328/450] rew_p1_importancia     rep  3 fold 4  RMSE 8.9630  bits=256 tupla=48 importancia=2.0 media=potencia2  busca 60.2s  treino 0.26s  sem voto 0/1175  faltam ~12 min
+16:47:42 INFO [ 329/450] rew_p1_importancia     rep  6 fold 0  RMSE 9.2024  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 59.2s  treino 0.62s  sem voto 0/1175  faltam ~12 min
+16:47:59 INFO [ 330/450] rew_p1_importancia     rep  4 fold 3  RMSE 9.1872  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 61.6s  treino 0.69s  sem voto 0/1175  faltam ~12 min
+16:48:11 INFO [ 331/450] rew_p1_importancia     rep  5 fold 2  RMSE 8.8996  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 61.8s  treino 0.61s  sem voto 0/1175  faltam ~12 min
+16:48:41 INFO [ 332/450] rew_p1_importancia     rep  6 fold 2  RMSE 9.0309  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 62.9s  treino 0.63s  sem voto 0/1175  faltam ~11 min
+16:48:44 INFO [ 333/450] rew_p1_importancia     rep  6 fold 1  RMSE 9.1617  bits=256 tupla=48 importancia=1.0 media=potencia2  busca 61.4s  treino 0.25s  sem voto 0/1175  faltam ~11 min
+16:49:03 INFO [ 334/450] rew_p1_importancia     rep  7 fold 1  RMSE 9.2632  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 61.2s  treino 0.58s  sem voto 0/1175  faltam ~11 min
+16:49:14 INFO [ 335/450] rew_p1_importancia     rep  8 fold 0  RMSE 8.8612  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 59.8s  treino 0.60s  sem voto 0/1175  faltam ~11 min
+16:49:42 INFO [ 336/450] rew_p1_importancia     rep  6 fold 3  RMSE 8.9762  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 59.6s  treino 0.61s  sem voto 0/1175  faltam ~11 min
+16:49:46 INFO [ 337/450] rew_p1_importancia     rep  8 fold 4  RMSE 9.0257  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 59.3s  treino 0.58s  sem voto 0/1175  faltam ~10 min
+16:50:04 INFO [ 338/450] rew_p1_importancia     rep  7 fold 2  RMSE 9.2188  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 59.9s  treino 0.61s  sem voto 0/1175  faltam ~10 min
+16:50:14 INFO [ 339/450] rew_p1_importancia     rep  8 fold 1  RMSE 9.2036  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 58.9s  treino 0.59s  sem voto 0/1175  faltam ~10 min
+16:50:42 INFO [ 340/450] rew_p1_importancia     rep  6 fold 4  RMSE 9.0454  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 59.5s  treino 0.61s  sem voto 0/1175  faltam ~10 min
+16:50:46 INFO [ 341/450] rew_p1_importancia     rep  9 fold 0  RMSE 9.1386  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 59.1s  treino 0.54s  sem voto 0/1175  faltam ~10 min
+16:51:05 INFO [ 342/450] rew_p1_importancia     rep  7 fold 3  RMSE 8.8699  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 60.3s  treino 0.59s  sem voto 0/1175  faltam ~9 min
+16:51:14 INFO [ 343/450] rew_p1_importancia     rep  8 fold 2  RMSE 8.7898  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 59.4s  treino 0.65s  sem voto 0/1175  faltam ~9 min
+16:51:42 INFO [ 344/450] rew_p1_importancia     rep  7 fold 0  RMSE 9.1290  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 59.1s  treino 0.64s  sem voto 0/1175  faltam ~9 min
+16:51:46 INFO [ 345/450] rew_p1_importancia     rep  9 fold 1  RMSE 9.0774  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 59.3s  treino 0.55s  sem voto 0/1175  faltam ~9 min
+16:52:06 INFO [ 346/450] rew_p1_importancia     rep  7 fold 4  RMSE 8.8738  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 60.2s  treino 0.61s  sem voto 0/1175  faltam ~9 min
+16:52:13 INFO [ 347/450] rew_p1_importancia     rep  8 fold 3  RMSE 9.3435  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 58.4s  treino 0.59s  sem voto 1/1175  faltam ~8 min
+16:52:37 INFO [ 348/450] rew_p3_calibrada       rep  0 fold 2  RMSE 8.7951  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.6s  treino 1.14s  sem voto 0/1175  faltam ~10 min
+16:52:44 INFO [ 349/450] rew_p1_importancia     rep  9 fold 3  RMSE 9.0534  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 58.6s  treino 0.67s  sem voto 0/1175  faltam ~10 min
+16:52:44 INFO [ 350/450] rew_p3_calibrada       rep  1 fold 1  RMSE 9.1792  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 27.4s  treino 1.13s  sem voto 0/1175  faltam ~10 min
+16:52:46 INFO [ 351/450] rew_p1_importancia     rep  9 fold 2  RMSE 9.1529  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 59.8s  treino 0.55s  sem voto 0/1175  faltam ~10 min
+16:53:05 INFO [ 352/450] rew_p3_calibrada       rep  0 fold 3  RMSE 8.6348  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.7s  treino 1.13s  sem voto 0/1175  faltam ~10 min
+16:53:12 INFO [ 353/450] rew_p3_calibrada       rep  1 fold 2  RMSE 8.8139  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.4s  treino 1.19s  sem voto 0/1175  faltam ~9 min
+16:53:17 INFO [ 354/450] rew_p3_calibrada       rep  2 fold 0  RMSE 9.0158  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 26.6s  treino 1.14s  sem voto 0/1175  faltam ~9 min
+16:53:32 INFO [ 355/450] rew_p3_calibrada       rep  0 fold 4  RMSE 8.6711  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.0s  treino 1.19s  sem voto 0/1175  faltam ~9 min
+16:53:40 INFO [ 356/450] rew_p3_calibrada       rep  1 fold 3  RMSE 8.8740  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 27.0s  treino 1.18s  sem voto 0/1175  faltam ~9 min
+16:53:42 INFO [ 357/450] rew_p1_importancia     rep  9 fold 4  RMSE 8.8396  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 57.6s  treino 0.54s  sem voto 0/1175  faltam ~9 min
+16:53:45 INFO [ 358/450] rew_p3_calibrada       rep  2 fold 1  RMSE 8.8641  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 26.5s  treino 1.21s  sem voto 0/1175  faltam ~9 min
+16:53:59 INFO [ 359/450] rew_p3_calibrada       rep  1 fold 0  RMSE 8.8070  bits=256 tupla=40 importancia=0.0 media=potencia2  busca 26.5s  treino 0.45s  sem voto 0/1175  faltam ~9 min
+16:54:08 INFO [ 360/450] rew_p3_calibrada       rep  1 fold 4  RMSE 8.8473  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 26.7s  treino 1.12s  sem voto 0/1175  faltam ~9 min
+16:54:09 INFO [ 361/450] rew_p3_calibrada       rep  0 fold 0  RMSE 9.2673  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 26.1s  treino 1.06s  sem voto 0/1175  faltam ~8 min
+16:54:12 INFO [ 362/450] rew_p3_calibrada       rep  2 fold 2  RMSE 8.4569  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.1s  treino 1.11s  sem voto 0/1175  faltam ~8 min
+16:54:29 INFO [ 363/450] rew_p3_calibrada       rep  2 fold 4  RMSE 8.9328  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.7s  treino 1.20s  sem voto 0/1175  faltam ~8 min
+16:54:37 INFO [ 364/450] rew_p3_calibrada       rep  0 fold 1  RMSE 9.1034  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.1s  treino 1.16s  sem voto 0/1175  faltam ~8 min
+16:54:39 INFO [ 365/450] rew_p3_calibrada       rep  3 fold 3  RMSE 8.9949  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 27.1s  treino 1.05s  sem voto 0/1175  faltam ~8 min
+16:54:40 INFO [ 366/450] rew_p3_calibrada       rep  2 fold 3  RMSE 9.0067  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.6s  treino 1.01s  sem voto 0/1175  faltam ~8 min
+16:54:57 INFO [ 367/450] rew_p3_calibrada       rep  3 fold 0  RMSE 8.8482  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.0s  treino 1.16s  sem voto 0/1175  faltam ~8 min
+16:55:06 INFO [ 368/450] rew_p3_calibrada       rep  3 fold 4  RMSE 8.6424  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.2s  treino 1.14s  sem voto 0/1175  faltam ~8 min
+16:55:07 INFO [ 369/450] rew_p3_calibrada       rep  4 fold 2  RMSE 8.8029  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.6s  treino 1.11s  sem voto 0/1175  faltam ~8 min
+16:55:10 INFO [ 370/450] rew_p3_calibrada       rep  5 fold 1  RMSE 9.1739  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.1s  treino 1.19s  sem voto 0/1175  faltam ~7 min
+16:55:24 INFO [ 371/450] rew_p3_calibrada       rep  3 fold 1  RMSE 9.0239  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 26.3s  treino 1.20s  sem voto 0/1175  faltam ~7 min
+16:55:35 INFO [ 372/450] rew_p3_calibrada       rep  4 fold 0  RMSE 9.1163  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 27.1s  treino 1.15s  sem voto 0/1175  faltam ~7 min
+16:55:35 INFO [ 373/450] rew_p3_calibrada       rep  4 fold 3  RMSE 8.8697  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.6s  treino 1.17s  sem voto 0/1175  faltam ~7 min
+16:55:37 INFO [ 374/450] rew_p3_calibrada       rep  5 fold 2  RMSE 8.5255  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.3s  treino 1.17s  sem voto 0/1175  faltam ~7 min
+16:55:52 INFO [ 375/450] rew_p3_calibrada       rep  3 fold 2  RMSE 8.8373  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.8s  treino 1.25s  sem voto 0/1175  faltam ~7 min
+16:56:03 INFO [ 376/450] rew_p3_calibrada       rep  4 fold 4  RMSE 8.7584  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.3s  treino 1.21s  sem voto 0/1175  faltam ~7 min
+16:56:03 INFO [ 377/450] rew_p3_calibrada       rep  4 fold 1  RMSE 8.9654  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.9s  treino 1.18s  sem voto 0/1175  faltam ~7 min
+16:56:05 INFO [ 378/450] rew_p3_calibrada       rep  5 fold 3  RMSE 8.9300  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.6s  treino 1.04s  sem voto 0/1175  faltam ~7 min
+16:56:23 INFO [ 379/450] rew_p3_calibrada       rep  6 fold 0  RMSE 8.9414  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 26.4s  treino 1.12s  sem voto 0/1175  faltam ~6 min
+16:56:30 INFO [ 380/450] rew_p3_calibrada       rep  5 fold 0  RMSE 8.7930  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 26.3s  treino 1.15s  sem voto 0/1175  faltam ~6 min
+16:56:34 INFO [ 381/450] rew_p3_calibrada       rep  6 fold 4  RMSE 8.8809  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 26.9s  treino 1.25s  sem voto 0/1175  faltam ~6 min
+16:56:34 INFO [ 382/450] rew_p3_calibrada       rep  5 fold 4  RMSE 8.9071  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 27.2s  treino 1.29s  sem voto 0/1175  faltam ~6 min
+16:56:50 INFO [ 383/450] rew_p3_calibrada       rep  6 fold 1  RMSE 9.0157  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 26.1s  treino 1.13s  sem voto 0/1175  faltam ~6 min
+16:57:00 INFO [ 384/450] rew_p3_calibrada       rep  7 fold 3  RMSE 8.6432  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 25.9s  treino 1.14s  sem voto 0/1175  faltam ~6 min
+16:57:01 INFO [ 385/450] rew_p3_calibrada       rep  7 fold 0  RMSE 8.8834  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.4s  treino 1.15s  sem voto 0/1175  faltam ~6 min
+16:57:04 INFO [ 386/450] rew_p3_calibrada       rep  8 fold 2  RMSE 8.7573  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.6s  treino 1.21s  sem voto 0/1175  faltam ~6 min
+16:57:19 INFO [ 387/450] rew_p3_calibrada       rep  6 fold 2  RMSE 8.9263  bits=256 tupla=40 importancia=0.0 media=potencia2  busca 28.3s  treino 0.52s  sem voto 0/1175  faltam ~6 min
+16:57:30 INFO [ 388/450] rew_p3_calibrada       rep  7 fold 4  RMSE 8.7379  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 28.5s  treino 1.16s  sem voto 0/1175  faltam ~5 min
+16:57:31 INFO [ 389/450] rew_p3_calibrada       rep  7 fold 1  RMSE 8.9408  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 28.4s  treino 1.15s  sem voto 0/1175  faltam ~5 min
+16:57:34 INFO [ 390/450] rew_p3_calibrada       rep  8 fold 3  RMSE 9.0960  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 28.6s  treino 1.25s  sem voto 0/1175  faltam ~5 min
+16:57:49 INFO [ 391/450] rew_p3_calibrada       rep  6 fold 3  RMSE 8.8035  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 28.5s  treino 1.17s  sem voto 0/1175  faltam ~5 min
+16:57:58 INFO [ 392/450] rew_p3_calibrada       rep  8 fold 0  RMSE 8.7152  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 27.1s  treino 1.20s  sem voto 0/1175  faltam ~5 min
+16:57:59 INFO [ 393/450] rew_p3_calibrada       rep  7 fold 2  RMSE 9.1103  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 27.3s  treino 1.18s  sem voto 0/1175  faltam ~5 min
+16:58:02 INFO [ 394/450] rew_p3_calibrada       rep  8 fold 4  RMSE 8.8002  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.7s  treino 1.12s  sem voto 0/1175  faltam ~5 min
+16:58:19 INFO [ 395/450] rew_p3_calibrada       rep  9 fold 1  RMSE 8.8823  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 26.3s  treino 1.09s  sem voto 0/1175  faltam ~5 min
+16:58:25 INFO [ 396/450] rew_p3_calibrada       rep  8 fold 1  RMSE 8.9806  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 26.1s  treino 1.15s  sem voto 0/1175  faltam ~5 min
+16:58:30 INFO [ 397/450] rew_p3_calibrada       rep  9 fold 0  RMSE 8.9292  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 26.5s  treino 1.06s  sem voto 0/1175  faltam ~4 min
+16:58:47 INFO [ 398/450] rew_p3_calibrada       rep  9 fold 2  RMSE 9.1698  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 26.7s  treino 1.25s  sem voto 0/1175  faltam ~4 min
+16:59:14 INFO [ 399/450] rew_p3_calibrada       rep  9 fold 3  RMSE 8.8625  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 25.8s  treino 1.11s  sem voto 0/1175  faltam ~4 min
+16:59:22 INFO [ 400/450] rew_p1_p3              rep  0 fold 0  RMSE 9.3049  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 78.3s  treino 1.15s  sem voto 0/1175  faltam ~16 min
+16:59:37 INFO [ 401/450] rew_p3_calibrada       rep  9 fold 4  RMSE 8.6913  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 22.3s  treino 1.08s  sem voto 0/1175  faltam ~16 min
+16:59:43 INFO [ 402/450] rew_p1_p3              rep  0 fold 4  RMSE 8.6367  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 73.8s  treino 1.09s  sem voto 0/1175  faltam ~15 min
+16:59:47 INFO [ 403/450] rew_p1_p3              rep  1 fold 3  RMSE 8.8461  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 73.9s  treino 1.05s  sem voto 0/1175  faltam ~15 min
+17:00:30 INFO [ 404/450] rew_p1_p3              rep  0 fold 1  RMSE 9.1034  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 67.2s  treino 1.05s  sem voto 0/1175  faltam ~14 min
+17:00:48 INFO [ 405/450] rew_p1_p3              rep  2 fold 2  RMSE 8.4092  bits=512 tupla=40 importancia=1.0 media=potencia2  busca 67.2s  treino 1.10s  sem voto 0/1175  faltam ~14 min
+17:00:52 INFO [ 406/450] rew_p1_p3              rep  1 fold 0  RMSE 8.8070  bits=256 tupla=40 importancia=0.0 media=potencia2  busca 68.1s  treino 0.49s  sem voto 0/1175  faltam ~13 min
+17:00:56 INFO [ 407/450] rew_p1_p3              rep  1 fold 4  RMSE 8.8473  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 67.7s  treino 1.07s  sem voto 0/1175  faltam ~13 min
+17:01:39 INFO [ 408/450] rew_p1_p3              rep  0 fold 2  RMSE 8.7783  bits=512 tupla=32 importancia=2.0 media=potencia2  busca 67.9s  treino 1.08s  sem voto 0/1175  faltam ~13 min
+17:01:59 INFO [ 409/450] rew_p1_p3              rep  2 fold 3  RMSE 9.0020  bits=512 tupla=32 importancia=1.0 media=potencia2  busca 69.6s  treino 1.12s  sem voto 0/1175  faltam ~12 min
+17:02:04 INFO [ 410/450] rew_p1_p3              rep  1 fold 1  RMSE 8.9997  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 71.2s  treino 1.10s  sem voto 0/1175  faltam ~12 min
+17:02:08 INFO [ 411/450] rew_p1_p3              rep  2 fold 0  RMSE 9.1249  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 70.8s  treino 1.06s  sem voto 0/1175  faltam ~12 min
+17:02:56 INFO [ 412/450] rew_p1_p3              rep  0 fold 3  RMSE 8.6265  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 75.9s  treino 1.07s  sem voto 0/1175  faltam ~11 min
+17:03:17 INFO [ 413/450] rew_p1_p3              rep  2 fold 4  RMSE 8.9328  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 76.8s  treino 1.15s  sem voto 0/1175  faltam ~11 min
+17:03:23 INFO [ 414/450] rew_p1_p3              rep  1 fold 2  RMSE 8.8715  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 78.2s  treino 1.13s  sem voto 0/1175  faltam ~11 min
+17:03:26 INFO [ 415/450] rew_p1_p3              rep  2 fold 1  RMSE 8.8264  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 76.8s  treino 1.02s  sem voto 0/1175  faltam ~11 min
+17:04:16 INFO [ 416/450] rew_p1_p3              rep  3 fold 1  RMSE 9.0239  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 76.5s  treino 1.02s  sem voto 0/1175  faltam ~10 min
+17:04:35 INFO [ 417/450] rew_p1_p3              rep  3 fold 0  RMSE 8.9104  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 76.8s  treino 1.13s  sem voto 0/1175  faltam ~10 min
+17:04:44 INFO [ 418/450] rew_p1_p3              rep  4 fold 0  RMSE 9.0941  bits=512 tupla=40 importancia=1.0 media=potencia2  busca 76.8s  treino 1.08s  sem voto 0/1175  faltam ~10 min
+17:04:47 INFO [ 419/450] rew_p1_p3              rep  4 fold 4  RMSE 8.7067  bits=512 tupla=40 importancia=1.0 media=potencia2  busca 77.4s  treino 1.15s  sem voto 0/1175  faltam ~10 min
+17:05:35 INFO [ 420/450] rew_p1_p3              rep  3 fold 2  RMSE 8.8829  bits=512 tupla=40 importancia=1.0 media=potencia2  busca 77.2s  treino 1.13s  sem voto 0/1175  faltam ~9 min
+17:05:55 INFO [ 421/450] rew_p1_p3              rep  5 fold 3  RMSE 8.9040  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 76.6s  treino 1.10s  sem voto 0/1175  faltam ~9 min
+17:06:02 INFO [ 422/450] rew_p1_p3              rep  4 fold 1  RMSE 8.9833  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 77.0s  treino 1.09s  sem voto 0/1175  faltam ~9 min
+17:06:08 INFO [ 423/450] rew_p1_p3              rep  5 fold 0  RMSE 8.8668  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 79.1s  treino 1.18s  sem voto 0/1175  faltam ~8 min
+17:06:58 INFO [ 424/450] rew_p1_p3              rep  3 fold 3  RMSE 9.0118  bits=512 tupla=40 importancia=1.0 media=potencia2  busca 82.4s  treino 1.30s  sem voto 0/1175  faltam ~8 min
+17:07:20 INFO [ 425/450] rew_p1_p3              rep  5 fold 4  RMSE 8.8973  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 83.3s  treino 1.22s  sem voto 0/1175  faltam ~8 min
+17:07:27 INFO [ 426/450] rew_p1_p3              rep  4 fold 2  RMSE 8.7834  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 84.2s  treino 1.11s  sem voto 0/1175  faltam ~8 min
+17:07:33 INFO [ 427/450] rew_p1_p3              rep  5 fold 1  RMSE 9.1739  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 83.6s  treino 1.22s  sem voto 0/1175  faltam ~7 min
+17:08:22 INFO [ 428/450] rew_p1_p3              rep  3 fold 4  RMSE 8.6424  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 82.7s  treino 1.19s  sem voto 0/1175  faltam ~7 min
+17:08:41 INFO [ 429/450] rew_p1_p3              rep  6 fold 0  RMSE 8.9469  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 79.9s  treino 1.17s  sem voto 0/1175  faltam ~7 min
+17:08:50 INFO [ 430/450] rew_p1_p3              rep  4 fold 3  RMSE 8.9038  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 81.4s  treino 1.22s  sem voto 0/1175  faltam ~6 min
+17:08:55 INFO [ 431/450] rew_p1_p3              rep  5 fold 2  RMSE 8.5255  bits=512 tupla=40 importancia=0.0 media=potencia2  busca 80.8s  treino 1.17s  sem voto 0/1175  faltam ~6 min
+17:09:45 INFO [ 432/450] rew_p1_p3              rep  6 fold 2  RMSE 8.9263  bits=256 tupla=40 importancia=0.0 media=potencia2  busca 79.0s  treino 0.44s  sem voto 0/1175  faltam ~6 min
+17:10:01 INFO [ 433/450] rew_p1_p3              rep  6 fold 1  RMSE 9.0288  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 78.5s  treino 1.09s  sem voto 0/1175  faltam ~5 min
+17:10:12 INFO [ 434/450] rew_p1_p3              rep  7 fold 1  RMSE 8.9408  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 78.2s  treino 1.09s  sem voto 0/1175  faltam ~5 min
+17:10:16 INFO [ 435/450] rew_p1_p3              rep  8 fold 0  RMSE 8.6581  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 77.2s  treino 1.11s  sem voto 0/1175  faltam ~5 min
+17:11:03 INFO [ 436/450] rew_p1_p3              rep  6 fold 3  RMSE 8.7312  bits=512 tupla=40 importancia=1.0 media=potencia2  busca 77.1s  treino 1.05s  sem voto 0/1175  faltam ~5 min
+17:11:23 INFO [ 437/450] rew_p1_p3              rep  8 fold 4  RMSE 8.7370  bits=512 tupla=40 importancia=1.0 media=potencia2  busca 78.1s  treino 1.36s  sem voto 0/1175  faltam ~4 min
+17:11:31 INFO [ 438/450] rew_p1_p3              rep  7 fold 2  RMSE 9.1103  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 77.4s  treino 1.07s  sem voto 0/1175  faltam ~4 min
+17:11:36 INFO [ 439/450] rew_p1_p3              rep  8 fold 1  RMSE 9.0265  bits=512 tupla=40 importancia=1.0 media=potencia2  busca 78.8s  treino 1.12s  sem voto 0/1175  faltam ~4 min
+17:15:36 INFO configuracao: configs\parkinsons.toml
+17:15:36 INFO dados | arquivo: parkinsons_updrs.data (5875 gravacoes, 42 pacientes)
+17:15:36 INFO dados | alvo: total_UPDRS em pontos da escala (sem log)
+17:15:36 INFO dados | preditores: as 16 medidas de voz; paciente, idade, sexo, tempo no estudo e o outro UPDRS fora
+17:15:36 INFO dados | amostras finais: 5875
+17:15:36 INFO protocolo: 10 x 5-fold externo (50 folds), 3-fold interno, semente 2026
+17:15:36 INFO retomando: 439 tarefas ja concluidas em results\parkinsons\resultados
+17:15:36 INFO fase 1: 11 tarefas, 4 processo(s), processo novo a cada 4 tarefa(s)
+17:16:47 INFO [   1/11] rew_p1_p3              rep  9 fold 2  RMSE 8.9892  bits=512 tupla=48 importancia=1.0 media=potencia2  busca 68.3s  treino 1.04s  sem voto 0/1175  faltam ~3 min
+17:16:49 INFO [   2/11] rew_p1_p3              rep  6 fold 4  RMSE 8.7843  bits=512 tupla=48 importancia=2.0 media=potencia2  busca 70.7s  treino 0.90s  sem voto 0/1175  faltam ~3 min
+17:16:51 INFO [   3/11] rew_p1_p3              rep  8 fold 2  RMSE 8.7161  bits=512 tupla=40 importancia=1.0 media=potencia2  busca 72.1s  treino 0.99s  sem voto 0/1175  faltam ~2 min
+17:17:57 INFO [   4/11] rew_p1_p3              rep  8 fold 3  RMSE 9.0960  bits=512 tupla=48 importancia=0.0 media=potencia2  busca 65.2s  treino 0.99s  sem voto 0/1175  faltam ~2 min
+17:17:58 INFO [   5/11] rew_p1_p3              rep  9 fold 3  RMSE 8.9103  bits=512 tupla=40 importancia=1.0 media=potencia2  busca 69.8s  treino 0.99s  sem voto 0/1175  faltam ~2 min
+17:17:59 INFO [   6/11] rew_p1_p3              rep  7 fold 0  RMSE 8.8470  bits=512 tupla=40 importancia=1.0 media=potencia2  busca 69.2s  treino 0.93s  sem voto 0/1175  faltam ~1 min
+17:19:04 INFO [   7/11] rew_p1_p3              rep  9 fold 0  RMSE 8.9966  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 66.3s  treino 0.88s  sem voto 0/1175  faltam ~1 min
+17:19:05 INFO [   8/11] rew_p1_p3              rep  9 fold 4  RMSE 8.6398  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 66.6s  treino 0.95s  sem voto 0/1175  faltam ~1 min
+17:19:07 INFO [   9/11] rew_p1_p3              rep  7 fold 3  RMSE 8.7189  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 66.6s  treino 0.92s  sem voto 0/1175  faltam ~1 min
+17:20:16 INFO [  10/11] rew_p1_p3              rep  9 fold 1  RMSE 8.8353  bits=512 tupla=40 importancia=1.0 media=potencia2  busca 70.9s  treino 0.97s  sem voto 0/1175  faltam ~0 min
+17:20:18 INFO [  11/11] rew_p1_p3              rep  7 fold 4  RMSE 8.7686  bits=512 tupla=40 importancia=2.0 media=potencia2  busca 70.5s  treino 0.71s  sem voto 0/1175  faltam ~0 min
+17:20:18 INFO fase 2 (CReW): nada a fazer (tudo concluido)
+17:20:18 INFO resultados por fold: results\parkinsons\resultados.csv
+17:20:18 INFO resumo (media sobre os folds externos):
+                                 rmse_log  rmse_log_dp   mae_log        r2  mae_usd  treino_s  predicao_us_por_amostra       busca_s     tamanho_kb  folds  sem_voto_pct
+modelo                                                                                                                                                                  
+MLP                              8.015850     0.212808  6.154312  0.437414      NaN  2.695315                 3.879408  1.531040e+01     886.480586     50           NaN
+Random Forest                    8.392981     0.172580  6.526007  0.383656      NaN  4.168339                61.042414  1.742136e+01  119869.146367     50           NaN
+XGBoost                          8.541156     0.149393  6.712470  0.361636      NaN  0.791337                 9.215860  7.943156e+00    2429.732578     50           NaN
+P1 + P3                          8.876696     0.174959  6.952780  0.310458      NaN  1.056384                76.111246  7.478763e+01   11644.253281     50      0.000000
+P3: calibracao isotonica         8.884518     0.170082  6.953254  0.309215      NaN  1.127233                84.978955  2.663350e+01   11419.838047     50      0.000000
+P1: bits por importancia         9.072729     0.154456  7.295902  0.279779      NaN  0.590111                82.484975  6.019066e+01   11946.531875     50      0.006809
+ReW termometro quantis (numpy)   9.105019     0.145064  7.328264  0.274700      NaN  0.588264                79.580744  1.922047e+01   11654.243184     50      0.008511
+Ridge                           10.176182     0.173287  8.336124  0.094334      NaN  0.010542                 0.824628  6.700000e-07       1.619141     50           NaN
+Media (trivial)                 10.700562     0.168334  8.658098 -0.001287      NaN  0.006539                 0.589586  6.280000e-07       1.205078     50           NaN

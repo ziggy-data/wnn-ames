@@ -1,0 +1,87 @@
+23:00:47 50 folds (10 x 5), 2 processo(s)
+23:01:48 [ 1/50] rep 0 fold 0  base 0.1751  calib_iso_loo -0.0058  imp2_calib -0.0024  residuo_arit -0.0451  boost10 -0.0164  ridge 0.1308
+23:01:49 [ 2/50] rep 0 fold 4  base 0.1539  calib_iso_loo -0.0112  imp2_calib -0.0213  residuo_arit -0.0527  boost10 -0.0171  ridge 0.1030
+23:02:43 [ 3/50] rep 0 fold 1  base 0.1527  calib_iso_loo -0.0046  imp2_calib -0.0023  residuo_arit -0.0334  boost10 -0.0081  ridge 0.1200
+23:02:48 [ 4/50] rep 1 fold 0  base 0.1669  calib_iso_loo -0.0103  imp2_calib -0.0097  residuo_arit -0.0507  boost10 -0.0154  ridge 0.1169
+23:03:41 [ 5/50] rep 0 fold 2  base 0.1468  calib_iso_loo -0.0084  imp2_calib -0.0120  residuo_arit -0.0407  boost10 -0.0152  ridge 0.1074
+23:03:45 [ 6/50] rep 1 fold 1  base 0.1511  calib_iso_loo -0.0044  imp2_calib -0.0049  residuo_arit -0.0437  boost10 -0.0123  ridge 0.1095
+23:04:43 [ 7/50] rep 0 fold 3  base 0.1458  calib_iso_loo -0.0015  imp2_calib -0.0028  residuo_arit -0.0417  boost10 -0.0136  ridge 0.1054
+23:04:45 [ 8/50] rep 1 fold 2  base 0.1419  calib_iso_loo -0.0143  imp2_calib -0.0119  residuo_arit -0.0378  boost10 -0.0198  ridge 0.1054
+23:05:35 [ 9/50] rep 2 fold 2  base 0.1421  calib_iso_loo +0.0020  imp2_calib -0.0068  residuo_arit -0.0357  boost10 -0.0086  ridge 0.1066
+23:05:37 [10/50] rep 1 fold 3  base 0.1666  calib_iso_loo -0.0038  imp2_calib -0.0087  residuo_arit -0.0355  boost10 -0.0179  ridge 0.1317
+23:06:25 [11/50] rep 2 fold 3  base 0.1425  calib_iso_loo +0.0014  imp2_calib -0.0050  residuo_arit -0.0401  boost10 -0.0037  ridge 0.1036
+23:06:30 [12/50] rep 1 fold 4  base 0.1457  calib_iso_loo -0.0087  imp2_calib -0.0129  residuo_arit -0.0414  boost10 -0.0123  ridge 0.1054
+23:07:22 [13/50] rep 2 fold 4  base 0.1717  calib_iso_loo -0.0154  imp2_calib -0.0203  residuo_arit -0.0519  boost10 -0.0277  ridge 0.1208
+23:07:29 [14/50] rep 2 fold 0  base 0.1491  calib_iso_loo -0.0094  imp2_calib -0.0183  residuo_arit -0.0443  boost10 -0.0132  ridge 0.1060
+23:08:10 [15/50] rep 3 fold 0  base 0.1847  calib_iso_loo -0.0107  imp2_calib -0.0141  residuo_arit -0.0569  boost10 -0.0138  ridge 0.1289
+23:08:17 [16/50] rep 2 fold 1  base 0.1734  calib_iso_loo -0.0094  imp2_calib -0.0121  residuo_arit -0.0498  boost10 -0.0150  ridge 0.1248
+23:09:09 [17/50] rep 3 fold 1  base 0.1387  calib_iso_loo -0.0020  imp2_calib -0.0054  residuo_arit -0.0295  boost10 -0.0029  ridge 0.1096
+23:09:17 [18/50] rep 4 fold 0  base 0.1415  calib_iso_loo -0.0038  imp2_calib -0.0027  residuo_arit -0.0364  boost10 -0.0118  ridge 0.1061
+23:10:04 [19/50] rep 3 fold 2  base 0.1376  calib_iso_loo -0.0019  imp2_calib -0.0078  residuo_arit -0.0361  boost10 +0.0039  ridge 0.1028
+23:10:12 [20/50] rep 4 fold 1  base 0.1489  calib_iso_loo -0.0028  imp2_calib -0.0093  residuo_arit -0.0373  boost10 -0.0117  ridge 0.1122
+23:10:51 [21/50] rep 3 fold 3  base 0.1534  calib_iso_loo -0.0093  imp2_calib -0.0092  residuo_arit -0.0463  boost10 -0.0159  ridge 0.1079
+23:11:03 [22/50] rep 4 fold 2  base 0.1263  calib_iso_loo -0.0013  imp2_calib -0.0029  residuo_arit -0.0342  boost10 -0.0110  ridge 0.0930
+23:11:42 [23/50] rep 3 fold 4  base 0.1566  calib_iso_loo -0.0091  imp2_calib -0.0118  residuo_arit -0.0401  boost10 -0.0153  ridge 0.1179
+23:11:57 [24/50] rep 4 fold 3  base 0.2087  calib_iso_loo -0.0168  imp2_calib -0.0197  residuo_arit -0.0675  boost10 -0.0180  ridge 0.1430
+23:13:07 [25/50] rep 4 fold 4  base 0.1404  calib_iso_loo -0.0026  imp2_calib -0.0019  residuo_arit -0.0288  boost10 -0.0088  ridge 0.1121
+23:13:35 [26/50] rep 5 fold 3  base 0.1852  calib_iso_loo -0.0113  imp2_calib -0.0136  residuo_arit -0.0513  boost10 -0.0122  ridge 0.1350
+23:14:09 [27/50] rep 5 fold 0  base 0.1319  calib_iso_loo -0.0055  imp2_calib -0.0063  residuo_arit -0.0412  boost10 -0.0019  ridge 0.0915
+23:14:20 [28/50] rep 5 fold 4  base 0.1691  calib_iso_loo -0.0104  imp2_calib -0.0154  residuo_arit -0.0531  boost10 -0.0217  ridge 0.1177
+23:14:54 [29/50] rep 5 fold 1  base 0.1354  calib_iso_loo -0.0022  imp2_calib -0.0004  residuo_arit -0.0298  boost10 -0.0047  ridge 0.1058
+23:15:03 [30/50] rep 6 fold 0  base 0.1419  calib_iso_loo -0.0032  imp2_calib -0.0069  residuo_arit -0.0401  boost10 -0.0158  ridge 0.1027
+23:15:39 [31/50] rep 5 fold 2  base 0.1478  calib_iso_loo -0.0060  imp2_calib -0.0050  residuo_arit -0.0361  boost10 -0.0163  ridge 0.1125
+23:15:48 [32/50] rep 6 fold 1  base 0.1328  calib_iso_loo -0.0055  imp2_calib -0.0076  residuo_arit -0.0353  boost10 -0.0062  ridge 0.0987
+23:16:26 [33/50] rep 6 fold 2  base 0.1573  calib_iso_loo -0.0135  imp2_calib -0.0211  residuo_arit -0.0427  boost10 -0.0182  ridge 0.1154
+23:16:39 [34/50] rep 7 fold 1  base 0.1686  calib_iso_loo -0.0085  imp2_calib -0.0117  residuo_arit -0.0522  boost10 -0.0185  ridge 0.1169
+23:17:34 [35/50] rep 6 fold 3  base 0.1686  calib_iso_loo -0.0064  imp2_calib -0.0105  residuo_arit -0.0471  boost10 -0.0185  ridge 0.1225
+23:17:55 [36/50] rep 7 fold 2  base 0.1463  calib_iso_loo -0.0079  imp2_calib -0.0190  residuo_arit -0.0481  boost10 -0.0189  ridge 0.0992
+23:18:33 [37/50] rep 6 fold 4  base 0.1734  calib_iso_loo -0.0102  imp2_calib -0.0146  residuo_arit -0.0532  boost10 -0.0140  ridge 0.1211
+23:19:06 [38/50] rep 7 fold 3  base 0.1748  calib_iso_loo -0.0050  imp2_calib -0.0034  residuo_arit -0.0377  boost10 -0.0098  ridge 0.1379
+23:19:36 [39/50] rep 7 fold 0  base 0.1464  calib_iso_loo -0.0093  imp2_calib -0.0101  residuo_arit -0.0379  boost10 -0.0143  ridge 0.1101
+23:20:03 [40/50] rep 7 fold 4  base 0.1396  calib_iso_loo -0.0025  imp2_calib -0.0133  residuo_arit -0.0385  boost10 -0.0049  ridge 0.1022
+23:20:27 [41/50] rep 8 fold 0  base 0.1728  calib_iso_loo -0.0045  imp2_calib -0.0107  residuo_arit -0.0453  boost10 -0.0174  ridge 0.1285
+23:21:00 [42/50] rep 8 fold 4  base 0.1453  calib_iso_loo -0.0055  imp2_calib -0.0076  residuo_arit -0.0439  boost10 -0.0063  ridge 0.1022
+23:21:30 [43/50] rep 8 fold 1  base 0.1542  calib_iso_loo -0.0084  imp2_calib -0.0096  residuo_arit -0.0414  boost10 -0.0161  ridge 0.1137
+23:21:55 [44/50] rep 9 fold 0  base 0.1581  calib_iso_loo -0.0032  imp2_calib -0.0030  residuo_arit -0.0382  boost10 -0.0110  ridge 0.1200
+23:23:06 [45/50] rep 8 fold 2  base 0.1448  calib_iso_loo -0.0086  imp2_calib -0.0065  residuo_arit -0.0376  boost10 -0.0092  ridge 0.1084
+23:23:39 [46/50] rep 9 fold 1  base 0.1638  calib_iso_loo -0.0135  imp2_calib -0.0175  residuo_arit -0.0515  boost10 -0.0189  ridge 0.1137
+23:24:48 [47/50] rep 8 fold 3  base 0.1576  calib_iso_loo -0.0095  imp2_calib -0.0126  residuo_arit -0.0475  boost10 -0.0155  ridge 0.1114
+23:25:50 [48/50] rep 9 fold 2  base 0.1699  calib_iso_loo -0.0118  imp2_calib -0.0117  residuo_arit -0.0508  boost10 -0.0182  ridge 0.1200
+23:26:15 [49/50] rep 9 fold 3  base 0.1433  calib_iso_loo -0.0028  imp2_calib -0.0038  residuo_arit -0.0330  boost10 -0.0086  ridge 0.1116
+23:27:05 [50/50] rep 9 fold 4  base 0.1360  calib_iso_loo -0.0066  imp2_calib -0.0094  residuo_arit -0.0327  boost10 -0.0082  ridge 0.1043
+23:27:05 Ridge igual ao do experimento principal em todos os folds (dif. max. 0.0e+00)
+23:27:05 resumo (dif < 0 = melhor):
+               variante   rmse  dif_vs_base  melhor_que_base  vies_baratas  vies_caras  tempo_s      p  ic95_inf  ic95_sup  dif_vs_ridge  p_vs_ridge  dif_vs_xgboost  p_vs_xgboost  p_holm  p_holm_vs_ridge  p_holm_vs_xgboost
+                simples 0.1661       0.0116                0        0.1490     -0.1131      NaN 0.0000    0.0090    0.0141        0.0530      0.0000          0.0560        0.0000  0.0000           0.0000             0.0000
+              potencia2 0.1553       0.0007               11        0.1492     -0.0953      NaN 0.1912   -0.0004    0.0018        0.0422      0.0000          0.0452        0.0000  0.6397           0.0000             0.0000
+              harmonica 0.1557       0.0012               10        0.1420     -0.0988      NaN 0.1034   -0.0003    0.0026        0.0427      0.0000          0.0457        0.0000  0.6201           0.0000             0.0000
+            exponencial 0.1545       0.0000                0        0.1722     -0.0817   1.1556    NaN       NaN       NaN        0.0415      0.0000          0.0445        0.0000     NaN           0.0000             0.0000
+             aritmetica 0.1554       0.0009               11        0.1468     -0.0965      NaN 0.1588   -0.0004    0.0021        0.0423      0.0000          0.0453        0.0000  0.6397           0.0000             0.0000
+    exponencial_correta 0.1545       0.0000                0        0.1722     -0.0817      NaN 0.0293    0.0000    0.0000        0.0415      0.0000          0.0445        0.0000  0.2053           0.0000             0.0000
+                mediana 0.1600       0.0054                0        0.1707     -0.0990      NaN 0.0000    0.0038    0.0070        0.0469      0.0000          0.0499        0.0000  0.0000           0.0000             0.0000
+              aparada10 0.1569       0.0024                0        0.1604     -0.0975      NaN 0.0000    0.0013    0.0035        0.0439      0.0000          0.0469        0.0000  0.0005           0.0000             0.0000
+              aparada25 0.1585       0.0040                0        0.1671     -0.0983      NaN 0.0000    0.0027    0.0052        0.0455      0.0000          0.0485        0.0000  0.0000           0.0000             0.0000
+             geometrica 0.1556       0.0010               10        0.1445     -0.0976      NaN 0.1293   -0.0003    0.0023        0.0425      0.0000          0.0455        0.0000  0.6397           0.0000             0.0000
+          calib_iso_loo 0.1476      -0.0069               48        0.0972     -0.0445   1.8047 0.0032   -0.0114   -0.0024        0.0345      0.0000          0.0376        0.0000  0.0285           0.0000             0.0000
+          calib_lin_loo 0.1505      -0.0041               48        0.1252     -0.0306   1.7819 0.0006   -0.0063   -0.0018        0.0374      0.0000          0.0404        0.0000  0.0067           0.0000             0.0000
+          calib_iso_oof 0.1478      -0.0068               48        0.0977     -0.0448   6.5269 0.0050   -0.0114   -0.0021        0.0347      0.0000          0.0377        0.0000  0.0400           0.0000             0.0000
+                   imp2 0.1475      -0.0070               49        0.1467     -0.0556   0.9378 0.0001   -0.0104   -0.0036        0.0344      0.0000          0.0375        0.0000  0.0014           0.0000             0.0000
+     imp2_calib_iso_loo 0.1448      -0.0097               50        0.1019     -0.0384   1.8263 0.0014   -0.0155   -0.0040        0.0317      0.0000          0.0347        0.0000  0.0140           0.0000             0.0000
+                  ridge 0.1131      -0.0415               50        0.0597     -0.0220   0.2133 0.0000   -0.0496   -0.0333        0.0000      1.0000          0.0030        0.0611  0.0000           1.0000             0.4275
+        residuo_simples 0.1119      -0.0426               50        0.0572     -0.0191      NaN 0.0000   -0.0510   -0.0343       -0.0012      0.0000          0.0018        0.2303  0.0000           0.0000             1.0000
+     residuo_aritmetica 0.1121      -0.0425               50        0.0579     -0.0194   3.2864 0.0000   -0.0508   -0.0342       -0.0010      0.0000          0.0020        0.2037  0.0000           0.0002             1.0000
+        residuo_mediana 0.1120      -0.0426               50        0.0613     -0.0195      NaN 0.0000   -0.0507   -0.0344       -0.0011      0.0000          0.0019        0.2231  0.0000           0.0002             1.0000
+   imp2_residuo_simples 0.1116      -0.0430               50        0.0573     -0.0198      NaN 0.0000   -0.0514   -0.0346       -0.0015      0.0004          0.0015        0.3519  0.0000           0.0012             1.0000
+imp2_residuo_aritmetica 0.1118      -0.0427               50        0.0579     -0.0200   3.2735 0.0000   -0.0511   -0.0343       -0.0013      0.0033          0.0018        0.2803  0.0000           0.0066             1.0000
+   imp2_residuo_mediana 0.1118      -0.0428               50        0.0607     -0.0199      NaN 0.0000   -0.0511   -0.0344       -0.0013      0.0003          0.0017        0.2775  0.0000           0.0012             1.0000
+                 boost1 0.2589       0.1044                0        0.4252     -0.2919      NaN 0.0000    0.0959    0.1129        0.1459      0.0000          0.1489        0.0000  0.0000           0.0000             0.0000
+                 boost2 0.1921       0.0376                0        0.2677     -0.1980      NaN 0.0000    0.0329    0.0422        0.0790      0.0000          0.0820        0.0000  0.0000           0.0000             0.0000
+                 boost3 0.1630       0.0084                0        0.1894     -0.1384      NaN 0.0000    0.0058    0.0110        0.0499      0.0000          0.0529        0.0000  0.0000           0.0000             0.0000
+                 boost5 0.1440      -0.0106               49        0.1248     -0.0784      NaN 0.0000   -0.0136   -0.0075        0.0309      0.0000          0.0339        0.0000  0.0000           0.0000             0.0000
+                boost10 0.1416      -0.0129               49        0.0905     -0.0362  15.3693 0.0001   -0.0190   -0.0069        0.0285      0.0000          0.0315        0.0000  0.0011           0.0000             0.0000
+            imp2_boost1 0.2485       0.0940                0        0.4090     -0.2779      NaN 0.0000    0.0863    0.1016        0.1354      0.0000          0.1384        0.0000  0.0000           0.0000             0.0000
+            imp2_boost2 0.1811       0.0265                0        0.2511     -0.1776      NaN 0.0000    0.0227    0.0304        0.0680      0.0000          0.0710        0.0000  0.0000           0.0000             0.0000
+            imp2_boost3 0.1549       0.0004               23        0.1760     -0.1172      NaN 0.8069   -0.0026    0.0033        0.0418      0.0000          0.0448        0.0000  0.8069           0.0000             0.0000
+            imp2_boost5 0.1417      -0.0129               50        0.1178     -0.0606      NaN 0.0000   -0.0173   -0.0085        0.0286      0.0000          0.0316        0.0000  0.0000           0.0000             0.0000
+           imp2_boost10 0.1488      -0.0057               39        0.0905     -0.0235  16.3204 0.1279   -0.0131    0.0017        0.0358      0.0000          0.0388        0.0000  0.6397           0.0000             0.0000
+23:27:05 inclinacao da calibracao (LOO) na base: 1.105

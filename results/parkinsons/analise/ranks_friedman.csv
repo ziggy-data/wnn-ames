@@ -1,0 +1,10 @@
+modelo,rank_medio
+mlp,1.0
+random_forest,2.04
+xgboost,2.96
+rew_p1_p3,4.44
+rew_p3_calibrada,4.58
+rew_p1_importancia,6.27
+rew_quantis_numpy,6.71
+ridge,8.0
+media,9.0
