@@ -1,7 +1,7 @@
 <!-- wnn-ames/CHANGELOG.md -->
 # Histórico de mudanças
 
-## Não lançado (branch experimentos-proximos-passos)
+## Não lançado
 
 - Triagem exploratória dos próximos passos da ReW (`experimentos/proximos_passos.py`,
   resultados em `docs/proximos-passos.md`); nada entra no pacote nem no relatório.
@@ -40,6 +40,15 @@
 - Tipos de modelo `rew_calibrada`, `rew_residuo` e `rew_boost`; ClusReW própria (`ClusReWNumpy`);
   `configs/trabalhos_futuros.toml` e `experimentos/comparar_com_referencia.py`. Resultados em
   `docs/trabalhos-futuros.md` e resumo geral em `docs/resumo-extensoes.md`.
+- Retorno da professora sobre a apresentação de 10 minutos (`docs/apresentacao.md`). Triagem dos especialistas
+  nas pontas (`experimentos/triagem_especialistas.py`): nenhum supera a calibração (os de 20% pioram,
+  Δ +0,0052, Holm p = 0,017; os de 40% empatam); o gargalo é o acionamento, e o protocolo completo não foi
+  rodado. Estatísticas da apresentação (`experimentos/estatisticas_apresentacao.py`): estatísticas dos 50
+  folds, desvios padrão (do RMSE, dos tempos, do viés por faixa e das diferenças fold a fold), Ames ×
+  Parkinson's e a calibração num fold, conferidos contra as análises de cada experimento.
+- Versionadas também as execuções que a apresentação usa: `results/proximos_passos_protocolo`,
+  `results/parkinsons`, `results/parkinsons_grade_maior`, `results/triagem_trabalhos_futuros`,
+  `results/triagem_especialistas` e `results/estatisticas_apresentacao` (`.gitignore`).
 
 ## 0.2.0 — 29/11/2026
 

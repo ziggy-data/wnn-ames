@@ -34,12 +34,14 @@ wnn-ames/
 │   ├── online.md          # aprendizado online (prequencial)
 │   ├── proximos-passos.md # próximos passos aprovados: triagem e protocolo completo
 │   ├── confirmacao-parkinsons.md # os passos 1 e 3 fora do Ames
+│   ├── apresentacao.md    # a apresentação de 10 minutos, o retorno da professora e os especialistas
 │   ├── relatos-wisardpkg.md # relatos da wisardpkg: contexto e status
 │   └── issues-wisardpkg/  # as 8 issues prontas para publicar (reproduções independentes)
 ├── experimentos/          # scripts exploratórios: protocolo do artigo, triagens, online,
 │                          #   conferência da ReW em numpy, reproduções dos relatos, comparação
 ├── notebooks/relatorio.ipynb
-├── results/experimento/   # execução de referência do relatório (as outras ficam fora do git)
+├── results/               # execuções versionadas: a de referência do relatório (experimento/) e as
+│                          #   que a apresentação usa (as outras ficam fora do git)
 ├── tests/                 # pytest: dados, configuração, binarização, wrappers da wisardpkg, estatística,
 │                          #         execução paralela (pool e ponta a ponta) e funções da triagem
 ├── wnn_ames/
@@ -114,6 +116,12 @@ antes dos comandos abaixo.
 e o notebook `notebooks/relatorio.ipynb` já vem executado sobre ela (versão HTML:
 `jupyter nbconvert --to html notebooks/relatorio.ipynb`).
 Para analisar ou abrir o notebook não é preciso o CSV nem a wisardpkg.
+
+Também estão no git as execuções que a apresentação de 10 minutos usa: `results/proximos_passos_protocolo/`
+(as propostas no Ames), `results/parkinsons/` e `results/parkinsons_grade_maior/` (a confirmação no
+Parkinson's), `results/triagem_trabalhos_futuros/` (as calibrações), `results/triagem_especialistas/`
+(os especialistas nas pontas) e `results/estatisticas_apresentacao/` (estatísticas dos folds e desvios
+padrão, de `experimentos/estatisticas_apresentacao.py`). Detalhes em `docs/apresentacao.md`.
 
 Para rodar de novo na sua máquina, use outra pasta e aponte o notebook para ela:
 

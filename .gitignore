@@ -15,5 +15,6 @@ results/*
 !results/parkinsons_grade_maior/
 !results/triagem_trabalhos_futuros/
 !results/triagem_especialistas/
+!results/estatisticas_apresentacao/
 *.wdpkg
 .venv/

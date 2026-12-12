@@ -1,0 +1,26 @@
+12:15:36 Parkinson's: o paciente explica 93% da variacao do UPDRS; dimensao efetiva 1.9 (Ames 14.3); vizinho do mesmo paciente em 46% das gravacoes
+12:15:38 calibracao no fold 1: 2340 casas de treino, 189 degraus, inclinacao da reta 1.1021 (igual a triagem)
+12:15:38 proximos_passos_protocolo: propostas recalculadas iguais a analise/testes_primarios.csv
+12:15:38 parkinsons: propostas recalculadas iguais a analise/testes_primarios.csv
+12:15:38 parkinsons_grade_maior: propostas recalculadas iguais a analise/testes_primarios.csv
+12:15:38 gravado results/estatisticas_apresentacao/estatisticas_folds.csv (31 linhas)
+12:15:38 gravado results/estatisticas_apresentacao/propostas_folds.csv (9 linhas)
+12:15:38 gravado results/estatisticas_apresentacao/ames_x_parkinsons.csv (22 linhas)
+12:15:38 gravado results/estatisticas_apresentacao/variaveis_ames_parkinsons.csv (68 linhas)
+12:15:38 gravado results/estatisticas_apresentacao/calibracao_fold_pontos.csv (2340 linhas)
+12:15:38 gravado results/estatisticas_apresentacao/calibracao_fold_escada.csv (189 linhas)
+12:15:38 gravado results/estatisticas_apresentacao/desvios_tempo.csv (9 linhas)
+12:15:38 gravado results/estatisticas_apresentacao/desvios_vies.csv (20 linhas)
+12:15:38 gravado results/estatisticas_apresentacao/desvios_pares.csv (15 linhas)
+12:15:38 gravado results/estatisticas_apresentacao/desvios_rmse_triagens.csv (12 linhas)
+12:15:38 conferido com /home/claude/results: estatisticas_folds.csv
+12:15:38 conferido com /home/claude/results: propostas_folds.csv
+12:15:38 conferido com /home/claude/results: ames_x_parkinsons.csv
+12:15:38 conferido com /home/claude/results: variaveis_ames_parkinsons.csv
+12:15:38 conferido com /home/claude/results: calibracao_fold_pontos.csv
+12:15:38 conferido com /home/claude/results: calibracao_fold_escada.csv
+12:15:38 conferido com /home/claude/results: desvios_tempo.csv
+12:15:38 conferido com /home/claude/results: desvios_vies.csv
+12:15:38 conferido com /home/claude/results: desvios_pares.csv
+12:15:38 conferido com /home/claude/results: desvios_rmse_triagens.csv
+12:15:38 pronto
